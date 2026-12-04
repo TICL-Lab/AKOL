@@ -4,8 +4,8 @@
 
 This file is the record of each fix made to the harness after the
 independent reviews. The review reports are in
-[`reviews/`](reviews/) (their index is
-[`reviews/README.md`](reviews/README.md)). Fixes are listed in
+[`../reviews/`](../reviews/) (their index is
+[`../reviews/README.md`](../reviews/README.md)). Fixes are listed in
 the order they were made, and each one says what changed for the agent. The
 current behaviour is described in [harness/README.md](../harness/README.md) and
 [MEASUREMENTS.md](../harness/MEASUREMENTS.md); this file only says how it got there.
@@ -143,7 +143,7 @@ the measurement extension). Fixes for the first Claude audit
      the call's repetition count); see the table in MEASUREMENTS.md, section
      3. It is judged time, so it is not excluded from the wall-time stop.
 
-7. **Second review fixes (4 Dec, `reviews/review_overnight_harness_1.md`, and
+7. **Second review fixes (4 Dec, `../reviews/review_overnight_harness_1.md`, and
    earlier open #7, #8, #11).**
    - **Request time limit (all tasks).** A `run` or `submit` is answered
      within about 14.5 minutes: waiting for the machine lock and evaluating
@@ -223,7 +223,7 @@ the measurement extension). Fixes for the first Claude audit
    feedback text of every request that finishes within the limit (apart
    from the SOL value and the regime lines above).
 
-8. **Astra's review of the working copy of the harness (4 Dec, `reviews/review_overnight_harness_astra.md`,
+8. **Astra's review of the working copy of the harness (4 Dec, `../reviews/review_overnight_harness_astra.md`,
    section 2, items 1-8).**
    - **A broken oracle rule on a hidden case (all tasks with a `check`).**
      When the candidate fails a hidden case, the judge now runs the starter
@@ -264,7 +264,7 @@ the measurement extension). Fixes for the first Claude audit
    profiles are computed after both calls of a repetition, not between them),
    and the feedback function.
 
-9. **Overnight review 2 fixes (4 Dec, `reviews/review_overnight_harness_2.md`).**
+9. **Overnight review 2 fixes (4 Dec, `../reviews/review_overnight_harness_2.md`).**
    - **Exact family (p6-deposit and any task with the marker).** A passing
      hidden case is also run in a fresh candidate process (new scratch) on
      the same inputs; output differing in any bit from the hidden call fails
@@ -287,7 +287,7 @@ the measurement extension). Fixes for the first Claude audit
      unchanged.
    Unchanged: prompt, caps, score rule, feedback text of a normal request.
 
-10. **Astra's second review (4 Dec, `reviews/review_overnight_harness_astra2.md`,
+10. **Astra's second review (4 Dec, `../reviews/review_overnight_harness_astra2.md`,
     section 2, defects 1-5; §2.3; original #6).**
     - **The judge's own work no longer costs the agent (all tasks).** The
       seconds the judge spends on its own work in a run or submit (the
@@ -395,7 +395,7 @@ The current list of open defects, one line each, is in
 [harness/README.md](../harness/README.md#known-open-defects). This section keeps the detail, per
 review, in review order.
 
-### First Astra audit (`reviews/harness_review_astra.md`)
+### First Astra audit (`../reviews/harness_review_astra.md`)
 
 Not fixed at the time of this review round. Numbers are the review's.
 
@@ -491,7 +491,7 @@ Limits of the fixes made here (numbers #2 and #5 of this review):
   order). Remaining: 10 evaluations give rough p05/p95 only; the default
   costs about 10 x (15 repetitions x every regime) baseline pairs.
 
-### Overnight review 1 (`reviews/review_overnight_harness_1.md`)
+### Overnight review 1 (`../reviews/review_overnight_harness_1.md`)
 
 Still open after the round-2 fixes:
 
@@ -521,7 +521,7 @@ Still open after the round-2 fixes:
 - **`PricedModel.query` re-implements mini-SWE-agent 2.4's `query`**; a
   scaffold upgrade could diverge silently. No pin test yet.
 
-### Overnight Astra review (`reviews/review_overnight_harness_astra.md`)
+### Overnight Astra review (`../reviews/review_overnight_harness_astra.md`)
 
 Still open after the round-2 fixes (two of them fixed later):
 
@@ -539,7 +539,7 @@ Still open after the round-2 fixes (two of them fixed later):
 - **Submission A/A** uses the first five calls of a balanced final-length
   run (Astra #11 remainder).
 
-### Overnight review 2 (`reviews/review_overnight_harness_2.md`)
+### Overnight review 2 (`../reviews/review_overnight_harness_2.md`)
 
 Fixed: #1 (measurement-only failures), #2 (session vs batch evaluator), #3
 (exact-family replay), #5 (compaction thinking, against a scripted provider
@@ -562,7 +562,7 @@ share from the earlier draft. Still open:
 - **Unchanged open items** #9, #10, #12, #13, #15-#17 and the prepare/apply
   split (above); machine files not regenerated.
 
-### Second Astra review (`reviews/review_overnight_harness_astra2.md`)
+### Second Astra review (`../reviews/review_overnight_harness_astra2.md`)
 
 Fixed: #1 (one judged input tree; changed, unverified or unknown session
 identities not eligible), #2 (one reply deadline over judge work), #3 (the

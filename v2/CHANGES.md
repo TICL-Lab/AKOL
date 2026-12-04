@@ -47,7 +47,7 @@ The judge runs in a separate process, and its files are never in the workspace.
 **How it was checked.** Two independent reviewers audited the harness in three rounds: Claude Opus 5.5, and "Astra", an OpenAI GPT model run through the Codex CLI.
 - More than 30 defects were found and fixed. Each fix came with a test that fails before the fix.
 - In the last round, both reviewers scored the harness 7/10.
-- The reports are in `archive/reviews/`, indexed in its README.
+- The reports are in `reviews/`, indexed in its README.
 - `archive/harness-fix-history.md` lists every fix in order. `harness/README.md`, "Known open defects", lists what is still open.
 - The suite has 619 tests: 618 pass and 1 is an expected failure.
 
@@ -106,7 +106,7 @@ Three problems are built as CPU (C++) versions. Each has:
 - an expert solution;
 - kernels that must be rejected (known cheats and races, in `authoring/wrong/`);
 - correct variants that must be accepted (in `authoring/pass/` or `authoring/mustpass/`);
-- an independent review of at least 7/10 (`archive/reviews/README.md`).
+- an independent review of at least 7/10 (`reviews/README.md`).
 
 | Task | What it is | Regimes |
 |---|---|---|

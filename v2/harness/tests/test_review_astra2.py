@@ -1,5 +1,5 @@
 """Regression tests for Astra's second review of the harness
-(archive/reviews/review_overnight_harness_astra2.md, section 2, defects 1-5; section 1
+(reviews/review_overnight_harness_astra2.md, section 2, defects 1-5; section 1
 §2.3 and original #6).
 
 Each test names the defect it reproduces (b1 = defect 1, ...; p3 = §2.3;

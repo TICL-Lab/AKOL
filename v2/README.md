@@ -29,6 +29,7 @@ This folder is the second version of the study. The first, v1 (agents optimizing
 | how to add a task or run a screen | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | what needs doing next | [`OPEN_WORK.md`](OPEN_WORK.md) |
 | which GPU toolchain features were checked | [`gpu_probes/README.md`](gpu_probes/README.md) |
+| how each part was reviewed, and the scores | [`reviews/README.md`](reviews/README.md) |
 | what earlier versions looked like | [`archive/`](archive/README.md) |
 
 ## Before you quote a number
@@ -74,6 +75,7 @@ v2/
   results/       session data, the tables, and the scripts that build them
   literature/    working notes from the literature searches (unverified)
   gpu_probes/    toolchain checks on a GPU (CUDA C++, CUDA.jl, Triton)
+  reviews/       every independent review, with scores
   archive/       earlier states, kept for the record
 ```
 
@@ -102,4 +104,4 @@ The raw session records (about 100 MB) are not in the repository. Ask the author
 
 - **Author:** Abdullah Madoun (GitHub `AbdullahMadoun`). Questions go in a GitHub issue.
 - **How it was built:** Claude Code agents (Claude Opus 5.5) wrote the code and documents, under the author's direction.
-- **How it was reviewed:** by new Claude Opus 5.5 sessions that had not seen the work (the same model family as the builder) and by Astra (a different vendor). See `archive/reviews/README.md`.
+- **How it was reviewed:** by new Claude Opus 5.5 sessions that had not seen the work (the same model family as the builder) and by Astra (a different vendor). See `reviews/README.md`.

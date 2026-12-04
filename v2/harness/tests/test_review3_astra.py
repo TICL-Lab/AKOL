@@ -1,5 +1,5 @@
 """Regression tests for Astra's review of v2-fix
-(archive/reviews/review_overnight_harness_astra.md, section 2, items 1-8).
+(reviews/review_overnight_harness_astra.md, section 2, items 1-8).
 
 Each test names the item it reproduces (a1 = item 1, ...). Each failed
 against the tree as reviewed (checked against a copy taken before these

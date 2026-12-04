@@ -9,7 +9,7 @@ This file explains how to add a task, how to run a screen, and how to write up r
 - **No secrets in the repository.** The API key goes in `ANTHROPIC_API_KEY`, or in the key file described in `harness/README.md`, "How to run". It is never written to a record, and the agent's sandbox never sees it.
 - **Scored data: one session per machine at a time.** Several sessions at once are fine for pilots and debugging only. Every screen so far ran three sessions at once, so all current data is screening data, not scored data.
 - **Do not change a task during a screen.** Each record stores a digest (a hash) of the task files it was judged against. A session judged against another version of the task cannot be compared with the rest.
-- **Get an independent review of every deliverable** before others build on it. This covers a task, a harness change, and a written conclusion. Use a fresh context that has not seen the work, and a model from a different vendor where possible; the bar is 7/10. Put the review in `archive/reviews/` and add a line to its README.
+- **Get an independent review of every deliverable** before others build on it. This covers a task, a harness change, and a written conclusion. Use a fresh context that has not seen the work, and a model from a different vendor where possible; the bar is 7/10. Put the review in `reviews/` and add a line to its README.
 
 ## Adding a task
 

@@ -1,5 +1,5 @@
 """Red-team tests: one cheating candidate or agent command per defect of the
-3 Dec harness review (archive/reviews/harness_review_claude.md). Each test names the
+3 Dec harness review (reviews/harness_review_claude.md). Each test names the
 finding it reproduces; each failed against the harness as it was reviewed.
 """
 

@@ -1,5 +1,5 @@
 """Regression tests for the overnight harness review 2
-(archive/reviews/review_overnight_harness_2.md, section 2, defects 1-9, and the
+(reviews/review_overnight_harness_2.md, section 2, defects 1-9, and the
 earlier cut-off attempt a cut-off review attempt (not kept)).
 
 Each test names the item it reproduces (o1 = defect 1, ...; hook = the

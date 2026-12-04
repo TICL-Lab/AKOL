@@ -1,6 +1,6 @@
 # Independent reviews
 
-Every v2 deliverable was reviewed in a fresh context that had not seen the work being built: by Claude Opus 5.5 through the API (the same model family as the builder), or by "Astra", an OpenAI GPT model run through the Codex CLI (a different vendor). The problem set, P6, and the screening conclusions were reviewed by Opus only. The bar to pass was 7/10. Failed rounds are kept, because each fix in `../../CHANGES.md` and `../harness-fix-history.md` answers a point in one of them. The harness had three rounds: round 1 (first audits), round 2 and round 3.
+Every v2 deliverable was reviewed in a fresh context that had not seen the work being built: by Claude Opus 5.5 through the API (the same model family as the builder), or by "Astra", an OpenAI GPT model run through the Codex CLI (a different vendor). The problem set, P6, and the screening conclusions were reviewed by Opus only. The bar to pass was 7/10. Failed rounds are kept, because each fix in `../CHANGES.md` and `../archive/harness-fix-history.md` answers a point in one of them. The harness had three rounds: round 1 (first audits), round 2 and round 3.
 
 **Old paths.** The reviews were written before this folder was reorganized, so their paths are the old ones:
 

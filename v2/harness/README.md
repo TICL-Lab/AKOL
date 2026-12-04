@@ -29,7 +29,7 @@ Related documents:
 | [`../archive/harness-fix-history.md`](../archive/harness-fix-history.md) | each fix after the independent reviews, in order, and the open defects in detail |
 | [`../RESULTS.md`](../RESULTS.md) | what the runs found, and their limits |
 | [`../CHANGES.md`](../CHANGES.md) | why v2 exists and what changed, step by step |
-| [`../archive/reviews/`](../archive/reviews/) | the review reports, by Claude Opus 5.5 and by Astra (an OpenAI GPT model run through the Codex CLI) |
+| [`../reviews/`](../reviews/) | the review reports, by Claude Opus 5.5 and by Astra (an OpenAI GPT model run through the Codex CLI) |
 | [`../results/`](../results/) | summaries of the runs (raw records stay local) |
 
 ## Platform: macOS only
@@ -687,7 +687,7 @@ aa/aa-<task>-<track>.json         the A/A report
   comment. Cache-write prices are assumptions (1.25x of input), marked as
   such in the file.
 - **JIT time** (Numba compiling during warmup and the first hidden call)
-  still counts as active wall time (first Claude audit, `../archive/reviews/harness_review_claude.md`, minor 6).
+  still counts as active wall time (first Claude audit, `../reviews/harness_review_claude.md`, minor 6).
 - **Judge calls per step.** One tool call may run several `./bench`
   requests; the caps still bind (same audit, minor 7).
 - **Model parameters.** No temperature, top_p, top_k, thinking or forced
@@ -741,7 +741,7 @@ each one, is in [archive/harness-fix-history.md](../archive/harness-fix-history.
 - **`PricedModel.query`** re-implements mini-SWE-agent 2.4's `query` with no pin test, so a scaffold upgrade could diverge silently.
 - **Fetch backend.** On a GPU `fetch` backend (not written) the stop comes after `fetch`, so `stable` becomes the only check of late writes.
 - **Decision coder** (`post/code_trajectory.py`) codes the final workspace, not the judged versions, and accepts comment-only edits, so its labels are rough.
-- **Prompt note not wired.** The design plans a randomized note in the prompt for some sessions (a treatment; see `../archive/reviews/harness_review_astra.md`, #10). The prompt builder has no input for it and records none, so all sessions so far were all run without the planned prompt note (no session received it).
+- **Prompt note not wired.** The design plans a randomized note in the prompt for some sessions (a treatment; see `../reviews/harness_review_astra.md`, #10). The prompt builder has no input for it and records none, so all sessions so far were all run without the planned prompt note (no session received it).
 - **p7n-satrows sampler** reuses `tau` across repetitions, so later repetitions can leave the declared input domain.
 - **Term checks** miss several terms and compare fixed cells numerically, so some spec terms are not proven to matter.
 - **GPU simulation.** static-llm reviews sources that fail `check`, may use the contestant model as reviewer, and leaves its cost out of `study_spend`.

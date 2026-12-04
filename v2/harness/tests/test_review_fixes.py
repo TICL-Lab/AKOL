@@ -1,4 +1,4 @@
-"""Regression tests for the independent harness review (archive/reviews/harness_review_astra.md).
+"""Regression tests for the independent harness review (reviews/harness_review_astra.md).
 
 Each test names the finding it reproduces (r1 = finding 1, ...). Each failed
 against the harness as reviewed. No test reads ~/ant.env or calls a model:

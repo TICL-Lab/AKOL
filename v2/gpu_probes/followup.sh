@@ -7,13 +7,13 @@ apt-get update -qq >/dev/null && apt-get install -y -qq python3-pip python-is-py
 el pip
 timeout 600 pip install -q --no-cache-dir numpy torch --index-url https://download.pytorch.org/whl/cu126 2>&1 | grep -v "Running pip as" | tail -2
 el p7
-echo "### p7_followup_triton_fp64_literal"; timeout 300 python p7_followup_triton_fp64_literal.py 2>&1
+echo "### probe7_followup_triton_fp64_literal"; timeout 300 python probe7_followup_triton_fp64_literal.py 2>&1
 el julia
 ( timeout 600 bash -c '
   curl -fsSL https://install.julialang.org | sh -s -- --yes >/dev/null 2>&1
   export PATH="$HOME/.juliaup/bin:$PATH"
   julia --project=$HOME/jlenv -e "using Pkg; Pkg.add(\"CUDA\"); Pkg.precompile()" 2>&1 | tail -2
-  echo "### p8_followup_julia_wmma_int8_lowlevel"
-  julia --project=$HOME/jlenv p8_followup_julia_wmma_int8_lowlevel.jl 2>&1
+  echo "### probe8_followup_julia_wmma_int8_lowlevel"
+  julia --project=$HOME/jlenv probe8_followup_julia_wmma_int8_lowlevel.jl 2>&1
 ' ) || echo "JULIA PART FAILED OR TIMED OUT"
 el "job end"

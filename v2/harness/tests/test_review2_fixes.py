@@ -1,6 +1,6 @@
 """Regression tests for the second independent harness review
-(archive/reviews/review_overnight_harness_1.md) and three earlier open findings of
-archive/reviews/harness_review_astra.md (#7 SpMV order, #8 calibration, #11 A/A).
+(reviews/review_overnight_harness_1.md) and three earlier open findings of
+reviews/harness_review_astra.md (#7 SpMV order, #8 calibration, #11 A/A).
 
 Each test names the defect it reproduces (d1 = defect 1, ...; e7, e8, e11 =
 earlier findings). Each failed against the harness as reviewed (checked
