@@ -1,86 +1,103 @@
 # AKOL v2
 
-AKOL asks whether LLM coding agents can optimize HPC kernels, and whether the programming language matters. v2 is the second version of the study. It sits next to the first study (v1, the Gray-Scott runs in the repository root), and it does not change any v1 file.
+**The question.** Can AI coding agents make high-performance computing (HPC) kernels faster? And does the programming language they write in matter? The language question needs GPUs and has not been tested yet: every run so far is on CPU, in C++.
 
-**Status on 4 Dec 2026:**
-- the harness works and has passed independent review;
-- three of the ten problems are built for CPU (C++);
-- 151 agent sessions are in the record: 76 in a design that was dropped, and 75 in screening. 24 earlier Fable sessions that never reached the judge are not counted (`CHANGES.md` §2);
-- the first differences between models are suggestive, not confirmed;
-- nothing has run on a GPU yet.
+**How we test it.** An agent gets a slow but correct kernel and a fixed number of steps to speed it up. A hidden judge checks every version for correctness and times it. Each task is timed on several hidden kinds of input: the well-known optimization wins on some and loses on others. So the agent has to look at its data and decide.
 
-## Main parts
+This folder is the second version of the study. The first, v1 (agents optimizing a Gray-Scott reaction-diffusion kernel), is in the repository root and is unchanged.
 
-| Part | Start here | Then |
-|---|---|---|
-| **Design**: what is asked, measured and how | [`DESIGN.md`](DESIGN.md) | [`docs/OVERVIEW.md`](docs/OVERVIEW.md), a one-page summary for outsiders |
-| **Harness**: the judge, sandbox and agent runner | [`harness/README.md`](harness/README.md) | [`harness/MEASUREMENTS.md`](harness/MEASUREMENTS.md), every recorded field |
-| **Problems**: the current set, the built tasks, and every earlier formulation | [`problems/README.md`](problems/README.md) | [`problems/PROBLEM_SET.md`](problems/PROBLEM_SET.md) (the set), `problems/proposals/` (full cards), [`harness/tasks/`](harness/tasks/README.md) (built tasks) |
-| **Results**: what has been found and how firm it is | [`RESULTS.md`](RESULTS.md) | [`results/TABLES.md`](results/TABLES.md), all data tables |
-| **History**: why things changed | [`CHANGES.md`](CHANGES.md) | [`archive/`](archive/README.md), older states: design draft, proposals, earlier task texts, reviews |
-| **Working on it**: how to add a task, run a screen, write up | [`CONTRIBUTING.md`](CONTRIBUTING.md) | [`OPEN_WORK.md`](OPEN_WORK.md), what is open, in order |
+## Where things stand (4 Dec 2026)
 
-**New to the project?** Read `docs/OVERVIEW.md` (10 minutes), then `DESIGN.md`, `RESULTS.md` and `CHANGES.md`.
+| | |
+|---|---|
+| **Built** | The harness (judge, sandbox, agent runner), tested and reviewed. Three of the ten planned problems (P5, P6, P7), for CPU in C++. |
+| **Run** | 75 screening sessions with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5, on one laptop. |
+| **Found** | **P5** (mixed-precision sparse matrix-vector product): Opus scored above Haiku in every screen that ran it. In the last screen, all four Opus sessions beat all four Haiku sessions (p = 0.029). **P7** (sparse triangular solve): Haiku scored below the other two in the last screen. **P6** (charge deposition): no clear order. None of this is confirmed: no difference survives a correction for the six comparisons made. |
+| **Not yet done** | A confirmatory run, GPU runs, and the other seven problems. |
 
-## Folder layout
+## Where to find things
 
-```
-v2/
-  README.md  DESIGN.md  RESULTS.md  CHANGES.md  CONTRIBUTING.md  OPEN_WORK.md
-  harness/     the akolbench package, tasks/, tests/, scripts/
-  problems/    the problem set, and an index of every formulation so far
-  results/     sessions.jsonl (one line per session), recall/, TABLES.md and its scripts
-  docs/        OVERVIEW.md, literature/ (unverified notes)
-  gpu_probes/  toolchain checks on an L4 GPU for CUDA C++, CUDA.jl and Triton
-  archive/     older states, kept for the record; not current
-```
+**First time here?** Read [`docs/OVERVIEW.md`](docs/OVERVIEW.md), a one-page summary (10 minutes). Then read `DESIGN.md`, then `RESULTS.md`.
 
-The current files describe the study as it is now. `archive/` keeps what was true earlier, so that every change in `CHANGES.md` can be checked against its source.
+| I want to know… | Read |
+|---|---|
+| what the study asks and measures | [`DESIGN.md`](DESIGN.md) |
+| how the judge and the agent runner work | [`harness/README.md`](harness/README.md) |
+| which problems there are, and how each one changed | [`problems/README.md`](problems/README.md) |
+| what was found, and how firm it is | [`RESULTS.md`](RESULTS.md) (all numbers: [`results/TABLES.md`](results/TABLES.md)) |
+| why the design and the tasks changed | [`CHANGES.md`](CHANGES.md) |
+| how to add a task or run a screen | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| what needs doing next | [`OPEN_WORK.md`](OPEN_WORK.md) |
+| what earlier versions looked like | [`archive/`](archive/README.md) |
+
+## Before you quote a number
+
+- Every timing was taken on one laptop with three sessions running at once, so the numbers are noisy.
+- There were at most 4 sessions per model and task.
+- There is no correction for multiple comparisons, and no difference survives one.
+- Quote regime scores, not harness scores.
+
+`RESULTS.md` §5 lists the limits, and §6 says what a confirmatory run needs.
 
 ## Words used
 
 | Word | Meaning |
 |---|---|
-| Session | One agent run on one task: a fixed number of steps (40 or 60), at most 10 test runs and 5 scored submissions. The code and records call it a **trial**. |
-| Step | One model reply, including one with no valid command. |
-| Starter | The correct but slow kernel the agent is given. The code calls it the **baseline**. |
-| Expert | Our own best solution for a task. It is not an upper bound. |
-| Regime | One hidden input family a task is timed on (for example clustered or already-sorted particles). Current tasks have 5. The code calls a regime a **workload**. `results/TABLES.md` defines them. |
-| Speedup | Starter time divided by the agent's kernel time, from interleaved repetitions in the same evaluation. 2.0 = twice as fast; below 1.0 = slower than the starter. |
-| Regime score | The geometric mean of a submission's regime speedups. Not floored. A session's regime score is that of its best correct submission. Used in all screen tables. |
-| Harness score | What the harness reports during a session: max(1, speedup), or max(1, regime score) for a task with regimes. A failure counts as the starter's speed. Used in the signal-test and recall tables. |
-| Study | One named batch of sessions; its records go to `harness/trials/<study>/`. |
-| Signal test | The 3 Dec run of the dropped twin design (`CHANGES.md` §3). |
-| Twin | A textbook task with one stated change that makes the memorized optimization wrong. The code marks twins `role: novel`. The twin folders `p1t…p7n` are numbered apart from the problem set P1–P10. |
-| Screen 1–4 | The four screening runs of 4 Dec (`RESULTS.md`). Screen 4 is the last and largest. |
-| Recall | One model call with no tools and no testing: how much of the result comes from memory. |
-| Q1–Q3 | The group's three research questions: precision under an error bound, small and irregular shapes, races and rounding errors. |
-| Astra | Our name for the second reviewer: an OpenAI GPT model run through the Codex CLI. |
-| Haiku, Sonnet, Opus, Fable | Anthropic's Claude models Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 (API ids such as `anthropic/claude-haiku-5-5`). |
+| **Session** | One agent working on one task, for 40 or 60 steps. The code calls it a *trial*. |
+| **Step** | One reply from the model. |
+| **Starter** | The slow, correct kernel the agent begins with. The code calls it the *baseline*. |
+| **Expert** | Our own best solution. Agents have beaten it, so it is not an upper bound. |
+| **Regime** | One hidden kind of input a task is timed on, for example clustered or already-sorted particles. The code calls it a *workload*. |
+| **Speedup** | Starter time divided by the agent's time. 2.0 means twice as fast; below 1.0 means slower. |
+| **Regime score** | The geometric mean of the speedups over all regimes. This is the number in the screen tables. |
+| **Harness score** | The score shown to the agent during a session. It is never below 1.0, and a failed session counts as 1.0. |
+| **Screen 1–4** | The four test runs of 4 Dec. Screen 4 is the last and largest. |
+| **Recall** | One model call with no tools and no testing. It measures how much of the speedup comes from memory. |
+| **Twin, signal test** | An earlier design, dropped on 3 Dec (`CHANGES.md` §3). |
+| **Astra** | Our name for the second reviewer, an OpenAI model. |
 
-**Noise.** Every timing so far is an in-session `submit` timing on one laptop with three sessions running at once. No noise floor has been measured under those conditions. Read the limits in `RESULTS.md` §5 before quoting a number.
+More terms (study, Q1–Q3, model ids) are defined where they are used.
 
-## Reproduce
+## Folder layout
 
-Regenerate the tables from the committed data (needs only Python 3):
+```
+v2/
+  README.md      this file
+  DESIGN.md      the design
+  RESULTS.md     the findings
+  CHANGES.md     the history and its reasons
+  CONTRIBUTING.md, OPEN_WORK.md
+  harness/       the judge and agent runner (Python package akolbench), the tasks, the tests
+  problems/      the problem set and every earlier formulation
+  results/       session data, the tables, and the scripts that build them
+  docs/          the one-page overview, literature notes
+  gpu_probes/    toolchain checks on a GPU (CUDA C++, CUDA.jl, Triton)
+  archive/       earlier states, kept for the record
+```
+
+## Run it
+
+**Rebuild the tables from the data** (needs only Python 3):
 
 ```sh
 cd v2/results && python3 make_tables.py
 ```
 
-Run the harness tests. You need macOS (the sandbox uses `sandbox-exec`), the Xcode Command Line Tools (for `clang++`), `uv`, and Python 3.12:
+**Run the harness tests.** You need macOS, the Xcode Command Line Tools, `uv` and Python 3.12. The tests make no API calls and take about 15 minutes.
 
 ```sh
 cd v2/harness
 uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -e '.[dev]'
 uv venv .track-envs/cpu-python --python 3.12 && uv pip install --python .track-envs/cpu-python/bin/python numpy numba
-.venv/bin/python -m pytest -q      # no API calls; about 15 minutes
+.venv/bin/python -m pytest -q
 ```
 
-To run agent sessions, see `harness/README.md`, "How to run": API key, an example session on P5, and how to open a session's record. The raw session records (every step, code version and timing sample, about 100 MB) are not in the repository. `results/sessions.jsonl` was made from them by `results/export_sessions.py`, and the author can share them on request.
+**Run an agent session:** see `harness/README.md`, "How to run".
+
+The raw session records (about 100 MB) are not in the repository. Ask the author for them.
 
 ## Who made this
 
-- **Author:** Abdullah Madoun (GitHub `AbdullahMadoun`). Questions go to the pull request or an issue.
-- **How it was built:** the code and the documents were written by Claude Code agents (Claude Opus 5.5) under the author's direction.
-- **How it was reviewed:** by fresh Claude Opus 5.5 contexts through the API, and by Astra, an OpenAI model. The Opus reviewers are the same model family as the builder; Astra is from a different vendor. See `archive/reviews/README.md`.
+- **Author:** Abdullah Madoun (GitHub `AbdullahMadoun`). Questions go in a GitHub issue.
+- **How it was built:** Claude Code agents (Claude Opus 5.5) wrote the code and documents, under the author's direction.
+- **How it was reviewed:** by new Claude Opus 5.5 sessions that had not seen the work (the same model family as the builder) and by Astra (a different vendor). See `archive/reviews/README.md`.
