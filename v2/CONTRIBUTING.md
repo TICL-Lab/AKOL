@@ -46,7 +46,7 @@ A new problem starts from its row in `problems/PROBLEM_SET.md` §3 and its full 
    - **S4, regimes:** in at least one regime, the recipe loses to the starter or reaches less than half of the expert's speedup. Record the numbers in `authoring/gaps.md`.
    - **S5, not too hard:** the strongest model screened (today Opus 5.5) gets a correct kernel that is faster than the starter in at least 1 of 3 sessions.
 8. **Run the harness checks:**
-   - `akol termcheck --task <task>`: every term of the specification must change the output. It compares with rtol/atol, not with the task's own `check`, so it can misjudge tasks that have one (`OPEN_WORK.md` item 8);
+   - `akol termcheck --task <task>`: every term of the specification must change the output enough that the task's own rule rejects it (the `check` hook when the oracle has one, else rtol/atol);
    - `akol aa --task <task> --track cpu-cpp`: the noise floor, which is the starter timed against itself. No pass threshold is fixed yet; record the spread in `authoring/gaps.md`;
    - the full test suite: `.venv/bin/python -m pytest -q`.
 9. **Get the task reviewed** (bar 7/10). Then add it to the tables in `harness/tasks/README.md` and in `harness/README.md`, "Task format", and to `problems/README.md`.
@@ -72,7 +72,7 @@ A new problem starts from its row in `problems/PROBLEM_SET.md` §3 and its full 
 - `--max-usd` per session and `--study-max-usd` per study are hard money stops.
 
 **After:**
-1. Re-time every correct submission under the same conditions: `akol final-batch trials/<study>`. Note: `export_sessions.py` does not yet read the re-timed results, so the tables still show in-session timings.
+1. Re-time every correct submission under the same conditions: `akol final-batch trials/<study>`. It writes `final.json` in each session folder and `final_batch.json` in the study folder. Step 2 then carries the re-timed regime speedups into `sessions.jsonl`, and step 5 adds re-timed tables next to the in-session ones.
 2. Add the sessions to the committed data:
    ```sh
    cd ../results && python3 export_sessions.py <study name>=../harness/trials/<study>

@@ -27,3 +27,4 @@ Every v2 deliverable was reviewed in a fresh context that had not seen the work 
 | `review_overnight_p7_3.md` | P7 after the redesign (chained solves, mirrored coupling) | Opus | 7 (pass) |
 | `review_overnight_screening_1.md`, `_2.md` | conclusions from screens 1–3 | Opus | 5, then 7 (pass) |
 | `review_screening4_1.md`, `_2.md` | conclusions from screen 4 | Opus | 6, then 7 (pass) |
+| `review_changes_4dec_astra1.md` to `_astra3.md`, `review_changes_4dec_opus.md` | changes after the screens: P7 last-row check, P6 `sparse` size drawn per call, `termcheck` using the task's `check` rule, re-timed results in the tables | Astra (rounds 1–3), then Opus (round 4; Astra's quota had run out) | 6, 6, 6, then 7 (pass) |

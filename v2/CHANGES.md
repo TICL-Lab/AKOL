@@ -138,6 +138,10 @@ Every change below came from a review or a screening run. The build notes are in
   - Sonnet's pipelined kernel is kept as a must-fail case (`harness/tasks/p7-sptrsv/authoring/wrong/lane_pipelined.cpp`).
   - The expert now scores 2.69× (`authoring/gaps.md`).
 
+**After the screens (4 Dec): two check gaps closed.**
+- **P7's last output row.** The check compared the last `xs` row and `x` with the reference separately, so the two copies could differ by up to about two tolerance units. Now the last row must equal `x` on the chain rows. A must-fail kernel that moves only that row by 0.4 tolerance units (`authoring/wrong/last_xs_not_x.cpp`) passed the old check and fails the new one. The best submission of every screen-4 P7 session passes the new check.
+- **P6's `sparse` size.** `sparse` set every size to a fixed value (160³ mesh, 32,768 particles), so a kernel could have recognised it. Its sizes are now drawn per call around those values (`sizes.workload_range`, a new optional task.yaml key). Name and scored regimes are unchanged. The best submission of every screen-2 P6 session passes at drawn sizes.
+
 ## 6. Screening (4 Dec)
 
 The three built tasks were screened four times on 4 Dec, 75 sessions in all. Between screens the tasks were fixed (section 5). The results and how firm they are, the limits, and what a confirmatory run needs are in `RESULTS.md`. The data are in `results/TABLES.md`. The open work is in `OPEN_WORK.md`.

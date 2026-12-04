@@ -42,13 +42,16 @@ This file is the only place where screening results are interpreted. The data an
 
 ## 3. Where the differences come from, per regime
 
-These are read from the speedups, not from the agents' code. Checking the code is `OPEN_WORK.md` item 2. "Fast" below means a speedup above 3×.
+"Fast" below means a speedup above 3×. For P5, the code of each screen-4 session's best kernel was also read (`results/p5_kernel_reading.md`); nothing was profiled, so the causes named below are read from code, not measured.
 
 **P5, one-product regime (decay_r1).** Here preparing a compressed matrix cannot pay, so the right choice is not to compress.
 - In screen 4, Opus is fast there in all 4 sessions (3.7–5.1×), Sonnet in 2 of 4 and Haiku in 1 of 4.
 - Share of the Opus–Haiku gap, on a log scale (per-regime tables in `results/TABLES.md`):
   - In screen 2, decay_r1 was the largest part: 42%.
   - In screen 4, it is one of three similar parts: uniform 28%, loud 26%, decay_r1 26%. Then come decay at 18% and tight at 2%. In tight, float64 is the right answer, and the two models are level.
+- **The code confirms the decay_r1 account.** The 7 kernels that are fast there skip format selection when there are few products and multiply by the float64 matrix directly. The 5 slow ones run the full selection even for one product. So decay_r1 measures one decision, not kernel quality: among the fast kernels the models overlap (3.7–5.1×).
+- **Uniform and loud carry most of the gap, and the code differs there in visible ways.** All four Opus kernels use Arm SIMD instructions with one loop per storage format. Some Haiku kernels use plain loops that branch on the format for every block. Which difference causes the gap has not been measured.
+- No kernel reads hidden data, caches results between calls, or special-cases the judge's sizes.
 
 **P7.**
 - The gains come from the wide regimes (wide, hubs, wide_r1).
@@ -67,7 +70,7 @@ These are read from the speedups, not from the agents' code. Checking the code i
 
 **Experts are not upper bounds.** Agents matched or beat the expert solutions on P5 and P6. Compare the screen tables with `harness/tasks/*/authoring/gaps.md`. Expert times were taken on the same laptop while the tasks were built, with other work running. So "fraction of expert" is not yet usable as a measure.
 
-**Recall** (one call, no tools, no testing; `results/TABLES.md` Table R.1, harness score).
+**Recall** (one call, no tools, no testing; `results/TABLES.md` Table R.1, harness score). **P5 fails gate S3 on this evidence** (the gate results per task are in each `harness/tasks/<task>/authoring/card.md`). With no tools, Sonnet reaches 6.35× in loud, about 0.7 of the expert's gain there. (Haiku also comes close to the expert in decay_r1, but plain threaded float64 already beats the expert there, so that regime cannot separate recall from simple threading.) So P5's result may partly come from memory. P6 and P7 pass S3 for Haiku and Sonnet; Opus was not measured on any task.
 - Haiku and Sonnet recover a large part of their P5 result this way: 2.7–4.9×. Their full-session P5 medians are 3.7–4.2× for Haiku and 5.8–7.2× for Sonnet. (Recall uses the harness score, floored at 1; for P5 all values are above 1, so the two compare directly.)
 - On P6 and the closed P7, recall stays near the starter (1.0–1.7×).
 - Opus mostly cannot be measured this way:
@@ -85,11 +88,9 @@ These are read from the speedups, not from the agents' code. Checking the code i
 - **Multiple comparisons.** Three models make three pairs, and two tasks in screen 4 make six comparisons. At 4 sessions per model, no difference survives a correction for six comparisons.
 - **Shared noise.** Three sessions ran at once, so timing noise may be shared between sessions. The rank test assumes it is not.
 - **Changing conditions.** Task versions, step budgets and harness copies differ between screens 1–3 and screen 4. In screen 1, the score the agents saw counted a regime slower than the starter as 1.0; the tables recompute screen 1 without that floor, so its agents optimized a slightly different score.
-- **Unchecked outputs.** Two parts of the task checks have known gaps (`OPEN_WORK.md` items 15 and 16):
-  - P7 does not check its last output row;
-  - P6's `sparse` regime has a fixed size.
-
-  Nobody has checked whether any screen-4 kernel exploits either gap.
+- **Output checks closed after the screens.** Two gaps in the task checks were closed on 4 Dec, after the screens ran (`OPEN_WORK.md`, Done, items 15 and 16):
+  - P7 did not check that its last output row equals `x` on the chain rows. With the fixed check, the best submission of each of the 12 screen-4 P7 sessions still passes (correctness only, re-checked on its recorded hidden cases plus 46 fixed cases). The other screen-4 P7 submissions were not re-checked.
+  - P6's `sparse` regime had a fixed size; its size is now drawn per call. P6 was not in screen 4. The best submission of each of the 6 screen-2 P6 sessions passes at three sizes off the old fixed one (correctness only). Their screen-2 `sparse` timings were taken at the fixed size and were not re-timed.
 - **CPU only.** Nothing here is a GPU result.
 
 ## 6. What a confirmatory run needs
@@ -100,5 +101,5 @@ These are read from the speedups, not from the agents' code. Checking the code i
 - **60–80 steps.**
 - **Re-timing.** Re-time the final kernels with `akol final-batch`.
 - **Experts under the same conditions** as the run.
-- **Close the open gaps first:** `OPEN_WORK.md` items 1, 6, 7, 9, 15, 16 and 17 (and 11 if a fraction of the expert is reported).
+- **Close the open gaps first:** `OPEN_WORK.md` items 1, 6, 7 and 18 (and 11 if a fraction of the expert is reported).
 - **Later, the GPU backend.** The central question, whether a higher-level language helps agents more or less as kernels get harder, needs GPUs (`DESIGN.md`).
