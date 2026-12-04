@@ -22,7 +22,7 @@ REGIMES_OLD = {"p5-mpspmv": ["decay", "uniform", "loud", "tight"],
 SCREENS = [
     dict(key="1", title="Screen 1: first versions of the three tasks", study="screen1", steps=40,
          when="4 Dec, 02:24-06:04", regimes=REGIMES_OLD,
-         note="Task versions as first built. P5 had 8 chained products per call and a matrix that partly fit in cache; P7 had a fixed dependency structure and one solve per call."),
+         note="Task versions as first built. P5 had R = 32 chained products per call in its timed regimes, and the agent exported one float64 per stored entry; P7 had a fixed dependency structure and one solve per call."),
     dict(key="2", title="Screen 2: fixed versions after the first task review", study="screen2", steps=40,
          when="4 Dec, 06:09-08:47", regimes=REGIMES_NEW,
          note="P5: matrix larger than cache, 32 chained products, a scored single-product regime (decay_r1). P7: R chained solves per call, each solve's right-hand side depends on the previous solve on the SAME row, which let agents pipeline several solves (a design hole, closed before screen 3)."),
@@ -76,9 +76,71 @@ def fmt(x):
 out = []
 w = out.append
 
+
+def retimed_tables(sc):
+    """Re-timed tables of one screen (`retimed` rows from export_sessions.py); nothing when none exist."""
+    k = sc["key"]
+    ses = [s for s in SESSIONS if s["study"] == sc["study"] and s.get("retimed")]
+    if not ses:
+        return
+    for j, task in enumerate(sorted({s["task"] for s in ses}), start=1):
+        tr = sorted((s for s in ses if s["task"] == task), key=lambda s: (MODELS.index(s["model"]), s["replicate"]))
+        # Batch date and repetitions of THIS task's rows (review Astra 4 Dec, #5: a batch
+        # may use a different repetition count per task).
+        when = sorted({s["retimed"].get("batch_when") or "?" for s in tr})
+        reps = sorted({str(s["retimed"].get("batch_repetitions") or "?") for s in tr})
+        # Regime count: from the batch, else from the session, else the screen's list (every row may lack a time).
+        nreg = max((len(s["retimed"].get(key) or []) for key in ("regime_speedups", "in_session_regime_speedups") for s in tr),
+                   default=0) or len(sc["regimes"][task])
+        names = sc["regimes"][task][:nreg]
+        w(f"**Table {k}.T{j}. {TASKNAME[task]}: re-timed speedup over the starter in each regime, per session.** "
+          f"From `akol final-batch` ({', '.join(when)}; {', '.join(reps)} repetitions per job), not from the session. "
+          "Submission = the one the batch re-timed: the session's best correct submission by in-session score, "
+          "or, marked *fallback*, a lower-ranked one, used because every better one failed the batch's correctness check. "
+          "Status: ok = re-timed; failed = no correct submission (counted as 1.00); infrastructure error = no valid time (left out of the median). "
+          "Last column: the same submission's in-session regime score.")
+        w("")
+        w("| Model | Session | Status | Submission | " + " | ".join(names) + " | Regime score, re-timed | Min, re-timed | Regime score, in session |")
+        w("|---|---|---|---|" + "---|" * nreg + "---|---|---|")
+        for s in tr:
+            r = s["retimed"]
+            sp = r.get("regime_speedups")
+            ins = r.get("in_session_regime_speedups")
+            status = (r.get("status") or "?").replace("_", " ")
+            sub = str(r["selected_submission"]) if r.get("selected_submission") is not None else "–"
+            if r.get("selected_submission") is not None and (r.get("fell_back") or 0) > 0:
+                sub += f" (fallback, rank {r['fell_back'] + 1})"
+            head = f"| {MNAME[s['model']]} | {s['replicate']} | {status} | {sub} | "
+            if sp and all(isinstance(x, (int, float)) for x in sp):
+                cells = " | ".join(fmt(x) for x in sp) + f" | {fmt(gm(sp))} | {fmt(min(sp))}"
+            else:
+                cells = " | ".join("–" for _ in range(nreg)) + (" | 1.00 | –" if r.get("status") == "failed" else " | – | –")
+            w(head + cells + f" | {fmt(gm(ins)) if ins else '–'} |")
+        w("")
+        parts = []
+        for m in MODELS:
+            v = [s["retimed"] for s in tr if s["model"] == m and s["retimed"].get("status") in ("ok", "failed")]
+            if v:
+                vals = [gm(r["regime_speedups"]) if r.get("status") == "ok" and r.get("regime_speedups") else 1.0 for r in v]
+                parts.append(f"{MNAME[m].split()[0]} {statistics.median(vals):.2f} (n={len(vals)})")
+        left = sum(s["retimed"].get("status") not in ("ok", "failed") for s in tr)
+        w("*Re-timed median regime score:* " + ("; ".join(parts) or "none") + (f"; {left} session(s) without a valid time." if left else "."))
+        w("")
+
 w("# AKOL screening results: all tables")
 w("")
-w("**Where the timings come from.** Every screen number is the in-session timing of a `submit` (5 interleaved repetitions of starter and candidate), taken while three sessions ran at once. None has been re-timed with `akol final-batch`.")
+RETIMED = [s for s in SESSIONS if s.get("retimed") and s["retimed"].get("status") in ("ok", "failed")]
+# Sessions whose final.json did not match the study's final_batch.json (export_sessions.py): a batch ran, but its values are not shown.
+WITHHELD = [s for s in SESSIONS if s.get("retimed_provenance_mismatch")]
+withheld = (f" Re-timed results of {len(WITHHELD)} session(s) ({', '.join(sorted({s['study'] for s in WITHHELD}))}) are withheld: their final.json does not match the study's final_batch.json." if WITHHELD else "")
+if RETIMED:
+    w("**Where the timings come from.** Unless a table says otherwise, every screen number is the in-session timing of a `submit` (5 interleaved repetitions of starter and candidate), taken while three sessions ran at once. Tables marked **re-timed** instead give the times of one `akol final-batch` run over the study (for each session the submission selected by the batch, all jobs in one random order); in-session values of the same submission are shown next to them. Studies re-timed: " + ", ".join(sorted({s["study"] for s in RETIMED})) + "." + withheld)
+elif any(s.get("retimed") for s in SESSIONS):
+    w("**Where the timings come from.** Every screen number is the in-session timing of a `submit` (5 interleaved repetitions of starter and candidate), taken while three sessions ran at once. An `akol final-batch` run exists for " + ", ".join(sorted({s["study"] for s in SESSIONS if s.get("retimed")})) + ", but it produced no valid re-timed measurement (every job ended as `not_timed` or `infrastructure_error`)." + withheld)
+elif WITHHELD:
+    w("**Where the timings come from.** Every screen number is the in-session timing of a `submit` (5 interleaved repetitions of starter and candidate), taken while three sessions ran at once. No verified re-timed measurements are available." + withheld)
+else:
+    w("**Where the timings come from.** Every screen number is the in-session timing of a `submit` (5 interleaved repetitions of starter and candidate), taken while three sessions ran at once. None has been re-timed with `akol final-batch`.")
 w("")
 w("Generated by `results/make_tables.py` from `results/sessions.jsonl` and `results/recall/`; rerun it to refresh. This file holds data and computed summaries only; what the results mean is in `../RESULTS.md`, and why the design changed is in `../CHANGES.md`.")
 w("")
@@ -89,7 +151,7 @@ w("|---|---|")
 w("| Session | One agent run: a model (mini-SWE-agent) gets the task, a slow correct starter kernel and a shell, for a fixed number of steps (40 or 60). Machine: Apple M5 laptop, C++, CPU only. Three sessions ran at the same time, so timings are noisy. |")
 w("| Speedup | Time of the starter kernel divided by time of the agent's kernel, measured in interleaved repetitions in the same evaluation. 2.0 = twice as fast as the starter; below 1.0 = slower than the starter. |")
 w("| Regime | A hidden input family the kernel is timed on (defined per task below). Each task has 4-5 regimes; the textbook optimization wins in some and loses in others. |")
-w("| Regime score | Geometric mean of the regime speedups of the session's best correct submission (best = highest regime score). Not floored: a regime below 1 pulls it down. Used in all screen tables. |")
+w("| Regime score | Geometric mean of the regime speedups of the submission shown in the row. In-session tables show the session's best correct submission (best = highest regime score); re-timed tables show the submission selected by the batch. Not floored: a regime below 1 pulls it down. Used in all screen tables. |")
 w("| Harness score | What the harness itself reports: max(1, speedup) for a task without regimes, or max(1, regime score) for a task with regimes. A wrong or missing answer counts as 1.00 (the starter). Used in the signal-test and recall tables. |")
 w("| Min | The slowest regime of that submission (the regime the agent handled worst). |")
 w("| fail | The session ended with no correct submission. Counted as 1.00 (the starter) in medians, and ranked lowest in the rank tests. |")
@@ -116,7 +178,7 @@ w("| clouds | 512 small clouds hold 90% of the particles | moderate clustering |
 w("| uniform | particles spread evenly, random order | random scattered writes |")
 w("| dense | 60% of particles in 3-5 tight clouds | contention on hot cells, load balance |")
 w("| sorted | uniform, already sorted by cell | sorting is wasted work |")
-w("| sparse | 32k particles on a 160^3 grid | clearing the grid dominates |")
+w("| sparse | about 32k particles on a grid of about 160^3 (size drawn per call since 4 Dec; screens 1-2 used exactly 32,768 on 160^3) | clearing the grid dominates |")
 w("")
 w("**P7, sparse lower-triangular solve**, R chained solves with the same matrix per call (from screen 2 on). Depth = number of dependency levels.")
 w("")
@@ -128,7 +190,7 @@ w("| mesh | 27-point 3D stencil, natural order | 300-1000 | 32 | loses |")
 w("| chain | long chain of narrow levels | ~n/8 | 8 | loses badly |")
 w("| wide_r1 | as wide | 6-14 | 1 | loses (analysis cannot pay for one solve) |")
 w("")
-w("In screen 1, P7 had one solve per call and regimes mesh, chain, wide, hubs; P5 had regimes decay, uniform, loud, tight with 8 products per call.")
+w("In screen 1, P7 had one solve per call and regimes mesh, chain, wide, hubs; P5 had regimes decay, uniform, loud, tight, timed at R = 32 products per call.")
 w("")
 
 # Signal test: the abandoned twin design, kept because it is why the design changed.
@@ -239,6 +301,8 @@ for sc in SCREENS:
         w("|" + "---|" * len(names))
         w("| " + " | ".join(f"{math.exp(g):.2f}x ({100 * g / total:.0f}%)" for g in gaps) + " |")
         w("")
+
+    retimed_tables(sc)
 
 # recall
 w("## One-shot recall: one model call, no tools, no testing")
