@@ -17,7 +17,7 @@ This folder is the second version of the study. The first, v1 (agents optimizing
 
 ## Where to find things
 
-**First time here?** Read [`docs/OVERVIEW.md`](docs/OVERVIEW.md), a one-page summary (10 minutes). Then read `DESIGN.md`, then `RESULTS.md`.
+**First time here?** Read [`OVERVIEW.md`](OVERVIEW.md), a one-page summary (10 minutes). Then read `DESIGN.md`, then `RESULTS.md`.
 
 | I want to know… | Read |
 |---|---|
@@ -28,6 +28,7 @@ This folder is the second version of the study. The first, v1 (agents optimizing
 | why the design and the tasks changed | [`CHANGES.md`](CHANGES.md) |
 | how to add a task or run a screen | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | what needs doing next | [`OPEN_WORK.md`](OPEN_WORK.md) |
+| which GPU toolchain features were checked | [`gpu_probes/README.md`](gpu_probes/README.md) |
 | what earlier versions looked like | [`archive/`](archive/README.md) |
 
 ## Before you quote a number
@@ -63,6 +64,7 @@ More terms (study, Q1–Q3, model ids) are defined where they are used.
 ```
 v2/
   README.md      this file
+  OVERVIEW.md    one-page summary for newcomers
   DESIGN.md      the design
   RESULTS.md     the findings
   CHANGES.md     the history and its reasons
@@ -70,7 +72,7 @@ v2/
   harness/       the judge and agent runner (Python package akolbench), the tasks, the tests
   problems/      the problem set and every earlier formulation
   results/       session data, the tables, and the scripts that build them
-  docs/          the one-page overview, literature notes
+  literature/    working notes from the literature searches (unverified)
   gpu_probes/    toolchain checks on a GPU (CUDA C++, CUDA.jl, Triton)
   archive/       earlier states, kept for the record
 ```

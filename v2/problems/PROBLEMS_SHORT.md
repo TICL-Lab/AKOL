@@ -1,6 +1,6 @@
 # AKOL problems in two sentences each
 
-Full cards: `PROBLEM_SET.md`. Level L1 is easiest, L4 hardest. Q1 = precision under an error bound, Q2 = small and irregular shapes, Q3 = races and rounding errors that tests miss.
+The set: `PROBLEM_SET.md` §3. Full cards: `proposals/`, linked per problem from `README.md`. Level L1 is easiest, L4 hardest. Q1 = precision under an error bound, Q2 = small and irregular shapes, Q3 = races and rounding errors that tests miss.
 
 **P1. Gray-Scott 3D (L1, built earlier).** Two coupled fields evolve on a 3D grid by a reaction-diffusion stencil. The work is fusing passes and tiling for cache; it anchors the easy end of the scale.
 

@@ -1,5 +1,7 @@
 # AKOL benchmark harness, v2
 
+**Contents:** [What the harness is](#what-the-harness-is) · [Platform: macOS only](#platform-macos-only) · [The parts](#the-parts) · [Task format](#task-format) · [The judge and timing protocol](#the-judge-and-timing-protocol) · [Agent, sandbox and API key](#agent-sandbox-and-api-key) · [How to run](#how-to-run) · [Record layout](#record-layout) · [Known limits and work not done](#known-limits-and-work-not-done) · [Known open defects](#known-open-defects)
+
 ## What the harness is
 
 An LLM coding agent gets a naive but correct compute kernel, the

@@ -73,7 +73,7 @@ The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "A
 - **Now:** CPU, C++ only, on macOS. The harness's sandbox is macOS-only (`harness/README.md`, "Platform").
 - **Next:** GPU tracks in CUDA C++, CUDA.jl and Triton, on Linux.
   - The target GPU is not fixed. An H200 was planned.
-  - The toolchain checks in `gpu_probes/RESULTS.md` ran on an L4.
+  - The toolchain checks in `gpu_probes/README.md` ran on an L4.
   - The GPU backend is not written (`OPEN_WORK.md`).
 
 ## 7. Decided and open

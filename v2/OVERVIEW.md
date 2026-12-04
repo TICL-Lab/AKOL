@@ -1,6 +1,6 @@
 # AKOL: state of the study (4 December 2026)
 
-*How this page relates to the rest: the design is in `../DESIGN.md`, the results and what they mean in `../RESULTS.md`, the reasoning behind each step in `../CHANGES.md`, and every number in `../results/TABLES.md`. If this page and `../RESULTS.md` differ, `../RESULTS.md` is right.*
+*How this page relates to the rest: the design is in `DESIGN.md`, the results and what they mean in `RESULTS.md`, the reasoning behind each step in `CHANGES.md`, and every number in `results/TABLES.md`. If this page and `RESULTS.md` differ, `RESULTS.md` is right.*
 
 ## Aim
 
@@ -41,7 +41,7 @@ Three problems are built as CPU versions. Each has an exact or bounded oracle, a
 
 ## Results so far
 
-Screening ran 75 sessions on Haiku, Sonnet and Opus 5.5: three early screens with 2–3 sessions per model and task, then screen 4 with 4. Three sessions ran at once on one laptop, so the timings are noisy. The full account, with every caveat, is in `../RESULTS.md`; the data are in `../results/TABLES.md`.
+Screening ran 75 sessions on Haiku, Sonnet and Opus 5.5: three early screens with 2–3 sessions per model and task, then screen 4 with 4. Three sessions ran at once on one laptop, so the timings are noisy. The full account, with every caveat, is in `RESULTS.md`; the data are in `results/TABLES.md`.
 - **P5:** Opus scored above Haiku in every screen that ran P5. In screen 4, all four Opus sessions (6.7–7.7×) beat all four Haiku sessions (3.5–4.5×), p = 0.029, the smallest possible with four sessions each. Sonnet overlaps both.
 - **P7:** in screen 4, Sonnet and Opus (1.8–2.2×) both scored above Haiku (0.9–1.4×). This is exploratory: an earlier, smaller screen had put Opus ahead of Sonnet, and screen 4 did not reproduce that.
 - **P6:** no clear order between the models.

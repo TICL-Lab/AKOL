@@ -81,7 +81,7 @@ A new problem starts from its row in `problems/PROBLEM_SET.md` §3 and its full 
 3. Copy the recall records you want in the tables from `harness/recall/` (not in git) to `results/recall/`, removing the `dir` and `hostname` fields.
 4. Add the screen to `SCREENS` in `results/make_tables.py`. Give only facts: name, study, steps, time and a note on the task versions.
 5. Run `python3 make_tables.py`.
-6. Write what the results mean in `RESULTS.md`, and update the summary in `docs/OVERVIEW.md` to match.
+6. Write what the results mean in `RESULTS.md`, and update the summary in `OVERVIEW.md` to match.
 7. Have the conclusions reviewed (bar 7/10).
 
 ## Writing results
@@ -93,7 +93,7 @@ A new problem starts from its row in `problems/PROBLEM_SET.md` §3 and its full 
 | Data and computed summaries | `results/TABLES.md`. It is generated; never edit it by hand. |
 | What screening results mean | `RESULTS.md` |
 | Why a design or a task changed | `CHANGES.md` (older versions of files go to `archive/`) |
-| Short version for outsiders | `docs/OVERVIEW.md`, which quotes `RESULTS.md` |
+| Short version for outsiders | `OVERVIEW.md`, which quotes `RESULTS.md` |
 
 **Scope every claim to its evidence.** State:
 - the number of sessions;
