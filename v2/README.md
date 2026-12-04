@@ -29,6 +29,7 @@ This folder is the second version of the study. The first, v1 (agents optimizing
 | how to add a task or run a screen | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | what needs doing next | [`OPEN_WORK.md`](OPEN_WORK.md) |
 | which GPU toolchain features were checked | [`gpu_probes/README.md`](gpu_probes/README.md) |
+| what the literature says (working notes, unverified) | [`literature/README.md`](literature/README.md) |
 | how each part was reviewed, and the scores | [`reviews/README.md`](reviews/README.md) |
 | what earlier versions looked like | [`archive/`](archive/README.md) |
 

@@ -28,7 +28,7 @@ v1 lives in the repository root. Its prompts are in [`../../prompts/`](../../pro
 | What | Where |
 |---|---|
 | Current set, full decision | [`PROBLEM_SET.md`](PROBLEM_SET.md) |
-| Current set, two sentences each | [`PROBLEMS_SHORT.md`](PROBLEMS_SHORT.md) |
+| Current set, two sentences each | [`PROBLEM_SET_SUMMARY.md`](PROBLEM_SET_SUMMARY.md) |
 | Built tasks (judge, starter, expert, tests) | [`../harness/tasks/`](../harness/tasks/), index in [`../harness/tasks/README.md`](../harness/tasks/README.md) |
 | Exact task text the agent saw, per screen | [`../archive/task-text-versions/`](../archive/task-text-versions/) |
 | Draft slate and the brief to the reviewers | [`proposals/draft_slate_and_brief.md`](proposals/draft_slate_and_brief.md) |

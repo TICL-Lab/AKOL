@@ -93,7 +93,7 @@ An agent that applies a memorized recipe without looking at its inputs scores hi
 
 **Score.** The regime score is the geometric mean of the speedups over the starter across regimes. The slowest regime is reported beside it.
 
-**Problems.** Ten problems at four difficulty levels, L1 to L4 (`problems/PROBLEM_SET.md`; two-sentence versions in `problems/PROBLEMS_SHORT.md`).
+**Problems.** Ten problems at four difficulty levels, L1 to L4 (`problems/PROBLEM_SET.md`; two-sentence versions in `problems/PROBLEM_SET_SUMMARY.md`).
 - They were chosen to be hard as kernels, not as mathematics: irregular memory access, dependency chains, contention, and precision under an error bound.
 - They also serve three research questions of the group:
   - Q1: 8- and 4-bit precision under an error bound;
