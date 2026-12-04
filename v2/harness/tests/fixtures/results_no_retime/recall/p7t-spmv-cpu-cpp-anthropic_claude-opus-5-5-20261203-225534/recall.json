@@ -1,0 +1,11 @@
+{
+ "task": "p7t-spmv",
+ "model_requested": "anthropic/claude-opus-5-5",
+ "correct": true,
+ "parsed": true,
+ "usage": {
+  "output": 1986
+ },
+ "score": 3.68852716335648,
+ "cost_usd": 0.049768
+}

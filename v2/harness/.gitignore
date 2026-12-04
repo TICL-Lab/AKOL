@@ -8,3 +8,7 @@ trials/
 recall/
 logs/
 machines/
+
+# Test fixtures are inputs, not run outputs: keep them tracked (the
+# results_no_retime fixture has a recall/ folder the rule above would hide).
+!tests/fixtures/**/recall/

@@ -236,6 +236,57 @@ def test_regimes_really_differ(timed):
     assert all(occupancy(case)["sorted"] == (case.sizes["variant"] % 4 == 3) for case in cases)
 
 
+# OPEN_WORK item 16 (4 Dec 2026): `sparse` overrides every size, so with
+# fixed sizes a kernel could special-case it (e.g. on npart == 32768). Its
+# sizes are now drawn per call from workload_range: they move from call to
+# call (each dimension takes several values over 20 calls; repeats allowed), stay in range, centre on the nominal
+# 160^3 mesh with 32768 particles (so timings stay near the old ones), and
+# keep the regime's character: far fewer particles than cells. Every earlier
+# draw of the plan (hidden and timed sizes, the other regimes) is unchanged.
+def test_sparse_regime_size_varies_from_call_to_call():
+    from akolbench.backends import draw_plan, streams
+    from akolbench.oracle_api import draw_hidden_sizes, draw_large_hidden_sizes, draw_timed_sizes
+
+    task = load_task(TASK)
+    assert task.scored_regimes == ["uniform", "dense", "sorted", "sparse"]
+    nominal = {"nx": 160, "ny": 160, "nz": 160, "npart": 32768, "variant": 0}
+    assert task.workload_overrides["sparse"] == nominal
+    ranges = task.workload_ranges["sparse"]
+    assert set(ranges) == {"nx", "ny", "nz", "npart"}
+    for key, (low, high) in ranges.items():
+        assert low < nominal[key] < high and high <= task.max_sizes[key]
+    drawn, cells = [], []
+    for seed in range(20):
+        plan = draw_plan(task, seed, 5)
+        regimes = {r["name"]: r["sizes"] for r in plan.regimes}
+        sparse = regimes["sparse"]
+        assert sparse["variant"] == 0 and set(sparse) == set(task.timed_sizes)
+        assert all(ranges[k][0] <= sparse[k] <= ranges[k][1] for k in ranges)
+        assert sparse["npart"] < 0.012 * sparse["nx"] * sparse["ny"] * sparse["nz"]
+        for name in ("uniform", "dense", "sorted"):
+            assert regimes[name] == plan.timed_sizes | task.workload_overrides[name]
+        rng = streams(seed)["sizes"]  # the draws before the range are the old plan's
+        assert [draw_hidden_sizes(task, rng) for _ in range(task.hidden_cases)] \
+            + [draw_large_hidden_sizes(task, rng) for _ in range(task.hidden_large_cases)] == plan.hidden_sizes
+        assert draw_timed_sizes(task, rng) == plan.timed_sizes
+        drawn.append(tuple(sparse[k] for k in ("nx", "ny", "nz", "npart")))
+        cells.append(sparse["nx"] * sparse["ny"] * sparse["nz"])
+    # Review Astra 4 Dec: each declared dimension varies on its own (npart alone
+    # varying must not pass with the mesh frozen at 160^3); independent draws may
+    # repeat a value, so no uniqueness is required.
+    for i, key in enumerate(("nx", "ny", "nz", "npart")):
+        values = [d[i] for d in drawn]
+        assert len(set(values)) >= 5, (key, values)
+        assert any(v != nominal[key] for v in values), key
+    assert 0.85 < np.mean(cells) / 160**3 < 1.15
+    # The sampler accepts both ends of the range.
+    oracle = oracle_module()
+    for end in (0, 1):
+        sizes = {k: v[end] for k, v in ranges.items()} | {"variant": 0}
+        inputs, params, _ = oracle.sample(np.random.default_rng(end), sizes)
+        assert inputs["cell"].size == sizes["npart"] and int(inputs["cell"].max()) < sizes["nx"] * sizes["ny"] * sizes["nz"]
+
+
 def test_cell_cap_holds_at_the_largest_sizes():
     oracle = oracle_module()
     rng = np.random.default_rng(14)

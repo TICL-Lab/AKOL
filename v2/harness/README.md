@@ -186,6 +186,10 @@ use the `static-llm` backend: their sources are **never executed**.
 - `scored_regimes` lists the workloads that count in the score. The scored
   call itself is regime 1. Only p5-mpspmv, p6-deposit and p7-sptrsv have
   scored regimes.
+- A regime's sizes are the call's drawn timed sizes with its override on
+  top. A size listed under `sizes.workload_range` is drawn per call from that
+  range instead (p6's `sparse`, which overrides every size; the override
+  stays its nominal size).
 - Every other workload is measurement only. In the other tasks these are two
   fixed extra sizes, `small` and `large`. These are the workloads meant by
   "Workload sizes are fixed" under [Known open defects](#known-open-defects).
@@ -561,10 +565,13 @@ raw regime geometric mean, not by `in_session_score`.
   tables read.
 - `../results/export_sessions.py` reads each session's trial.json into
   `../results/sessions.jsonl`; `../results/make_tables.py` builds
-  [`../results/TABLES.md`](../results/TABLES.md) from it. So the tables use
-  the in-session timings of `run` and `submit`. `akol final-batch` writes
-  `final.json` per session and `trials/<study>/final_batch.json`;
-  `export_sessions.py` does not read these yet.
+  [`../results/TABLES.md`](../results/TABLES.md) from it. The main tables
+  use the in-session timings of `run` and `submit`. `akol final-batch`
+  writes `final.json` per session and `trials/<study>/final_batch.json`;
+  when they exist, `export_sessions.py` adds a `retimed` field to the
+  session's row (status, the re-timed submission, its batch regime speedups
+  and its in-session ones), and `make_tables.py` adds a re-timed table per
+  task and screen. Without them, rows and tables are unchanged.
 
 **Post-session tools.**
 
@@ -611,8 +618,20 @@ raw regime geometric mean, not by `in_session_score`.
   for regime tasks. It keeps within-evaluation blocks and per-repetition
   ratios as raw data. Writes `aa/aa-<task>-<track>.json`.
 - `termcheck`: scales each term named in `oracle.TERMS` by 1.01 and requires
-  the reference output to change beyond tolerance on every sampled case. It
-  also runs the hook control described under Correctness.
+  the task's own correctness rule to reject the changed reference on every
+  sampled case. The rule is the oracle's `check` hook when it has one (p5,
+  p6, p7, spmv), called as the judge calls it, else rtol/atol; the report's
+  `rule` field says which. A hook that raises is counted under
+  `check_raised`, not as a rejection. The generic guards (missing output,
+  shape, NaN/Inf, fixed cells) run first and are counted by name under
+  `guard_rejections`, never as detected. A fixed-cell rejection makes the
+  case not applicable; a missing, wrong-shaped or nonfinite scaled reference
+  is a broken perturbation and fails the term. A term passes only with no
+  broken perturbation, at least one applicable case, and a hook rejection on
+  every applicable one. The step checks use the same rule. It also runs the
+  hook control described under Correctness, which counts only the hook's
+  own rejections (its wrong output stays finite) and fails if no sampled
+  case reaches the hook.
 - `recall`: one no-tools call with the session prompt plus "reply with the
   whole file". The reply is evaluated like a submission. Writes `recall/...`.
 - `code-trajectory`: an LLM judge labels each transformation of
@@ -724,8 +743,6 @@ each one, is in [archive/harness-fix-history.md](../archive/harness-fix-history.
 - **Timing table** in MEASUREMENTS.md section 3 predates the determinism and validation changes, so it likely understates current times.
 - **Compaction with Sonnet and Opus** is untested with the real models (Haiku compacted twice without error), so a session of theirs that compacts may fail in a way the scripted tests miss.
 - **No prepare/apply split** ([`../problems/PROBLEM_SET.md`](../problems/PROBLEM_SET.md) §4 item 1), so one timed call includes any preprocessing (p5 format choice, p6 sorting, p7 level analysis) and one-off setup cannot be amortized.
-- **`akol termcheck`** decides term sensitivity with rtol/atol, not the oracle hook (p5, p6), so it can misjudge those tasks.
-- **p6's `sparse` regime** has a fixed size, so it does not move with the drawn size and could be special-cased.
 - **A/A precision.** 10 evaluations give rough p05/p95 only; the default costs about 10 x (15 repetitions x every regime) starter pairs.
 - **spmv summation allowance** assumes the matrix does not amplify errors, so it is not a proof for every matrix (p7t's is).
 - **Oracle interrupt.** An in-process oracle call is interrupted only in the judge's main thread, so C code that never returns to Python can overrun the deadline.
@@ -747,5 +764,4 @@ each one, is in [archive/harness-fix-history.md](../archive/harness-fix-history.
 - **GPU simulation.** static-llm reviews sources that fail `check`, may use the contestant model as reviewer, and leaves its cost out of `study_spend`.
 - **Language rules.** CUDA C++ rejects every CUB include, and the Lorenz Triton starters finish with a PyTorch op, so the tracks are not fully equal.
 - **Acceptance tests** have gaps (K3 compares comments, `miss()` can drop a NaN, `reshape` hides shape errors), so some checks are weaker than they look.
-- **p7-sptrsv last `xs` row** is not checked to equal `x[::4]`, as the spec says; each is compared with the reference on its own, so the two copies may differ by up to about two tolerance units.
 - **p7-sptrsv regimes can be recognised** from n, R and the entry count, so a solver can pick a strategy without inspecting the dependency depth (task design, second Astra review, section 3).

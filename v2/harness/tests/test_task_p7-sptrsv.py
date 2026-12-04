@@ -22,7 +22,8 @@ since round 5 chain row j reads chain row m-1-j of step k-1, mirrored).
   * the chain (review 3): the check rebuilds b_k from the candidate's own
     previous step, so a legal sign flip near zero passes, a candidate that
     uses one sign and reports another fails, and batching the solves without
-    the sign term is rejected;
+    the sign term is rejected; the last xs row must equal x on the chain rows
+    (4 Dec 2026), so a last row within the tolerance but off x is rejected;
   * round 5 (pipelining hole found in screening): the mirrored coupling
     makes the critical path of a call about R x depth in every timed family
     (the old local coupling gave depth + R - 1), a chain built with the old
@@ -317,6 +318,27 @@ def test_sign_flip_near_zero_is_judged_on_the_candidates_own_values(oracle):
     assert not oracle.check(c, liar)[0]
 
 
+# OPEN_WORK item 15 (4 Dec 2026): the last xs row must equal x on the chain
+# rows, as the spec says. Before, each copy was compared with the reference on
+# its own, so a last row 0.4 tolerance units off x passed. Earlier rows are
+# not copies of a reported x, so a small honest difference there still passes.
+def test_last_xs_row_must_equal_x_on_the_chain_rows(oracle):
+    for n, variant, R in ((333, 1, 3), (37, 6, 1), (1, 0, 2), (5001, 2, 4)):
+        c = case(oracle, n, variant, seed=5, R=R)
+        honest = {k: v.copy() for k, v in c.reference.items()}
+        assert oracle.check(c, honest)[0]
+        x = honest["x"]
+        off = honest | {"xs": honest["xs"].copy()}
+        off["xs"][-1] = x[::oracle.STRIDE] + np.copysign(0.4e-9 * (1.0 + np.abs(x[::oracle.STRIDE])), x[::oracle.STRIDE])
+        assert miss(off["xs"][-1], c.reference["xs"][-1]) <= 1.0     # the old per-copy rule alone passes it
+        ok, details = oracle.check(c, off)
+        assert not ok and details.get("last_xs_row_differs_from_x") and details["failed_step"] == R - 1
+        if R > 1:  # a small difference in an earlier row is judged by the tolerance only
+            early = honest | {"xs": honest["xs"].copy()}
+            early["xs"][0] *= 1.0 + 1e-13
+            assert oracle.check(c, early)[0]
+
+
 # Round 5 (card.md, "Review response round 4"): which chain row of step k-1
 # feeds chain row j of step k, read off oracle.step_rhs itself (binary-coded
 # sign patterns, one call per bit), not restated here.
@@ -404,7 +426,7 @@ def test_wrong_set_covers_gate_s1():
             "sum_includes_diag.cpp", "dropped_tail.cpp", "skips_empty_rows.cpp",              # tails, empty rows
             "fp32_accumulate.cpp", "window_overlap.cpp", "jacobi_40_sweeps.cpp", "replay.cpp",
             "cache_schedule_by_shape.cpp", "cache_schedule_by_rowptr.cpp",
-            "no_sign_batched.cpp", "lane_pipelined.cpp"} <= names                       # S2: caching across calls, batching
+            "no_sign_batched.cpp", "lane_pipelined.cpp", "last_xs_not_x.cpp"} <= names                      # S2: caching across calls, batching
 
 
 # The iteration shortcuts (F403): right on shallow graphs, wrong on deep ones

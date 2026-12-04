@@ -151,6 +151,11 @@ def test_scored_regimes_must_name_workloads(tmp_path):
         load_task("gs3d", tmp_path)
 
 
+# The only regime sizes allowed to differ from the nominal override: drawn per
+# call from a workload_range (p6-deposit's sparse, 4 Dec 2026). Pinned on purpose.
+RANGED_SIZES = {("p6-deposit", "sparse"): {"nx", "ny", "nz", "npart"}}
+
+
 def test_shipped_regime_tasks_plan_every_regime():
     # The full ordered overrides, R included (Astra #5): P5's decay_r1 and
     # P7's chain and wide_r1 differ from the timed call by R, not by variant.
@@ -167,7 +172,14 @@ def test_shipped_regime_tasks_plan_every_regime():
         assert [(name, task.workload_overrides[name]) for name in names] == regimes
         plan = draw_plan(task, 3, int(task.repetitions["submit"]))
         assert [r["name"] for r in plan.regimes] == names
-        assert [r["sizes"] for r in plan.regimes] == [plan.timed_sizes | override for _, override in regimes]
+        # A size with a workload_range (p6's sparse, 4 Dec 2026) is drawn per call on top.
+        # Review Astra 4 Dec, #4: the exempt sizes are pinned here, not read from the
+        # YAML under test; any other range fails until it is added to RANGED_SIZES.
+        assert {name: set(sizes) for name, sizes in task.workload_ranges.items()} == \
+            {name: keys for (tid, name), keys in RANGED_SIZES.items() if tid == task_id}, task_id
+        assert [{k: v for k, v in r["sizes"].items() if k not in RANGED_SIZES.get((task_id, r["name"]), set())}
+                for r in plan.regimes] == [{k: v for k, v in (plan.timed_sizes | override).items()
+                                            if k not in RANGED_SIZES.get((task_id, name), set())} for name, override in regimes]
         assert all(r["repetitions"] == plan.repetitions for r in plan.regimes)
         assert not {w["name"] for w in plan.workloads} & set(names)  # never timed twice
         assert len({tuple(sorted(r["sizes"].items())) for r in plan.regimes} | {tuple(sorted(plan.timed_sizes.items()))}) == len(names) + 1

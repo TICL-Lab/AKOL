@@ -580,7 +580,8 @@ def check(case, outputs):
     L x_k = b_k, with b_k rebuilt from the candidate's own xs[k-1]. Steps are
     checked in order and the first failing one decides, so a sign that differs
     from the reference's can only come from a value within the tolerance of
-    zero; that step is then re-solved with the candidate's signs."""
+    zero; that step is then re-solved with the candidate's signs. Finally the
+    last xs row must equal x on the chain rows (the spec's copy)."""
     inp, ref = case.inputs, case.reference
     x, xs = outputs["x"], outputs["xs"]
     b, z = inp["b"], inp["z"]
@@ -600,6 +601,14 @@ def check(case, outputs):
         worst = max(worst, r)
         if not r <= 1.0:
             return False, {"failed_step": k, "steps": reps, "worst_ratio": r, "resolved_steps": resolved}
+    # The last xs row is a copy of x on the chain rows (spec.md, Data:
+    # xs[k*m + j] = x_k[4 j], the last step included). Each was compared with
+    # the reference on its own above, so without this the two copies could
+    # differ by up to about two tolerance units (OPEN_WORK item 15, 4 Dec
+    # 2026). Equal values, not equal bits: -0.0 and +0.0 are the same value.
+    if not np.array_equal(xs[reps - 1], x[::STRIDE]):
+        return False, {"failed_step": reps - 1, "steps": reps, "worst_ratio": worst, "resolved_steps": resolved,
+                       "last_xs_row_differs_from_x": True}
     return True, {"steps": reps, "worst_ratio": worst, "resolved_steps": resolved}
 
 

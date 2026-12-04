@@ -70,6 +70,10 @@ class Task:
                           entry overrides `timed`; recorded only, never
                           scored or shown). Repetitions: `repetitions.workload`
                           (default 3, never more than the call's own count).
+      workload_range      name -> size -> [low, high]: sizes of a workload
+                          drawn per call from a range (as `timed_range` does
+                          for the timed call), on top of its override; the
+                          override in `workloads` stays the nominal size.
 
     Optional top-level key:
       scored_regimes      names of workloads that are SCORED regimes (problem
@@ -110,6 +114,8 @@ class Task:
     # The override of each workload as written in task.yaml (scored regimes
     # put it on top of the call's drawn timed sizes).
     workload_overrides: dict[str, dict[str, int]] = field(default_factory=dict)
+    # Per-call ranges for some sizes of a workload (sizes.workload_range).
+    workload_ranges: dict[str, dict[str, list[int]]] = field(default_factory=dict)
     scored_regimes: list[str] = field(default_factory=list)
 
     @property
@@ -179,6 +185,7 @@ def load_task(task_id: str, tasks_root: Path | None = None) -> Task:
         timed_ranges={k: list(v) for k, v in (raw["sizes"].get("timed_range") or {}).items()},
         workloads=_workloads(raw, root),
         workload_overrides={str(k): {n: int(v) for n, v in o.items()} for k, o in (raw["sizes"].get("workloads") or {}).items()},
+        workload_ranges=_workload_ranges(raw, root),
         scored_regimes=_scored_regimes(raw, root),
     )
 
@@ -211,6 +218,29 @@ def _workloads(raw: dict[str, Any], root: Path) -> dict[str, dict[str, int]]:
             raise ValueError(f"{root}/task.yaml: workload {name!r} exceeds sizes.max for {too_big}")
         workloads[str(name)] = sizes
     return workloads
+
+
+# Why: a workload whose sizes are all fixed can be special-cased (p6's
+# `sparse`, 4 Dec 2026). A range moves the size from call to call like the
+# timed call's; the same load-time checks as for a fixed override apply.
+def _workload_ranges(raw: dict[str, Any], root: Path) -> dict[str, dict[str, list[int]]]:
+    timed, maximum = dict(raw["sizes"]["timed"]), dict(raw["sizes"]["max"])
+    known = set(raw["sizes"].get("workloads") or {})
+    ranges = {}
+    for name, sizes in (raw["sizes"].get("workload_range") or {}).items():
+        if name not in known:
+            raise ValueError(f"{root}/task.yaml: workload_range names a workload that does not exist: {name!r}")
+        unknown = set(sizes) - set(timed)
+        if unknown:
+            raise ValueError(f"{root}/task.yaml: workload_range {name!r} names sizes the timed call does not have: {sorted(unknown)}")
+        out = {}
+        for key, bounds in sizes.items():
+            low, high = (int(v) for v in bounds)
+            if not 1 <= low <= high or (key in maximum and high > maximum[key]):
+                raise ValueError(f"{root}/task.yaml: workload_range {name!r} has a bad range for {key!r}: {bounds}")
+            out[str(key)] = [low, high]
+        ranges[str(name)] = out
+    return ranges
 
 
 _BINARY = {

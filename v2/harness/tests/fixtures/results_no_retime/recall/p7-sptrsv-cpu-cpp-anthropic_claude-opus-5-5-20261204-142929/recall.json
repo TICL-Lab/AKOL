@@ -1,0 +1,12 @@
+{
+ "task": "p7-sptrsv",
+ "model_requested": "anthropic/claude-opus-5-5",
+ "correct": false,
+ "truncated": false,
+ "parsed": true,
+ "usage": {
+  "output": 17510
+ },
+ "score": 1.0,
+ "cost_usd": 0.369368
+}

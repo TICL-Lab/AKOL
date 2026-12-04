@@ -1,0 +1,12 @@
+{
+ "task": "p5-mpspmv",
+ "model_requested": "anthropic/claude-haiku-5-5",
+ "correct": true,
+ "truncated": false,
+ "parsed": true,
+ "usage": {
+  "output": 3540
+ },
+ "score": 3.2372130762742546,
+ "cost_usd": 0.002275
+}

@@ -112,10 +112,19 @@ def draw_plan(task: Task, seed: int, repetitions: int) -> Plan:
     workloads = [{"name": name, "sizes": dict(sizes), "repetitions": workload_reps} for name, sizes in task.workloads.items()
                  if name not in task.scored_regimes]
     timed = draw_timed_sizes(task, rng)
+    # Sizes a workload draws per call (sizes.workload_range), drawn after the
+    # timed size from the same stream, so every earlier draw is unchanged and
+    # a task without ranges plans exactly as before.
+    drawn = {name: {key: int(rng.integers(low, high + 1)) for key, (low, high) in sizes.items()}
+             for name, sizes in task.workload_ranges.items()}
+    for workload in workloads:
+        workload["sizes"] |= drawn.get(workload["name"], {})
     # A regime is the call's drawn timed size with the regime's override on
-    # top, so a regime's size moves from call to call like the scored call's.
+    # top, so a regime's size moves from call to call like the scored call's;
+    # a regime that overrides a size with a range draws that size per call.
     regime_reps = min(repetitions, int(task.repetitions.get("regime", repetitions)))
-    regimes = [{"name": name, "sizes": timed | task.workload_overrides[name], "repetitions": regime_reps, "order": None}
+    regimes = [{"name": name, "sizes": timed | task.workload_overrides[name] | drawn.get(name, {}),
+                "repetitions": regime_reps, "order": None}
                for name in task.scored_regimes]
     return Plan(seed=seed, hidden_sizes=hidden, timed_sizes=timed, repetitions=repetitions,
                 workloads=workloads if workload_reps > 0 else [], regimes=regimes)

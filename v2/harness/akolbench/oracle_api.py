@@ -155,18 +155,47 @@ def fixed_cells_identical(got: np.ndarray, expected: np.ndarray, mask: np.ndarra
 # scored regimes and the baseline's own checks cannot disagree. The generic
 # guards (shape, finite, fixed cells bit-identical) apply to every task.
 def verdict(oracle: ModuleType, case: Case, outputs: dict[str, np.ndarray], rtol: float, atol: float) -> tuple[bool, dict[str, Any] | None]:
+    ok, details, _ = judge(oracle, case, outputs, rtol, atol)
+    return ok, details
+
+
+# The generic guards: (guard, details) of the first that fails, or None.
+# `guard` is missing | shape | nonfinite | fixed_cells; `details` is what
+# `verdict` reports (a missing output is reported as "shape", as before).
+# Why (review Astra 4 Dec 3): each guard is checked over EVERY output before
+# the next guard runs, so a structural or nonfinite fault in any output is
+# reported even when another output also moved a fixed cell (termcheck
+# treats fixed_cells as "not applicable", but a broken output as a failure).
+def guard_failure(case: Case, outputs: dict[str, np.ndarray]) -> tuple[str, dict[str, Any]] | None:
+    for name in case.reference:
+        if outputs.get(name) is None:
+            return "missing", {"error": "shape", "output": name}
+    for name, expected in case.reference.items():
+        if outputs[name].shape != expected.shape:
+            return "shape", {"error": "shape", "output": name}
+    for name in case.reference:
+        if not np.all(np.isfinite(outputs[name])):
+            return "nonfinite", {"error": "nonfinite", "output": name}
+    for name, expected in case.reference.items():
+        mask = case.fixed.get(name)
+        if mask is not None and not fixed_cells_identical(outputs[name], expected, mask):
+            return "fixed_cells", {"error": "fixed_cells", "output": name}
+    return None
+
+
+# Why (review Astra 4 Dec 2, #4): who decided is known from the control
+# flow, never read back from the details (a hook may return any details,
+# including {"error": "nonfinite"}). `stage`: "compare" (no hook: rtol/atol
+# and the generic checks), "guard:<name>" (a generic guard rejected; the hook
+# was not called), "hook_raised", or "hook" (the hook's own answer).
+def judge(oracle: ModuleType, case: Case, outputs: dict[str, np.ndarray], rtol: float,
+          atol: float) -> tuple[bool, dict[str, Any] | None, str]:
     hook = getattr(oracle, "check", None)
     if hook is None:
-        return compare(case, outputs, rtol, atol), None
-    for name, expected in case.reference.items():
-        got = outputs.get(name)
-        if got is None or got.shape != expected.shape:
-            return False, {"error": "shape", "output": name}
-        if not np.all(np.isfinite(got)):
-            return False, {"error": "nonfinite", "output": name}
-        mask = case.fixed.get(name)
-        if mask is not None and not fixed_cells_identical(got, expected, mask):
-            return False, {"error": "fixed_cells", "output": name}
+        return compare(case, outputs, rtol, atol), None, "compare"
+    failed = guard_failure(case, outputs)
+    if failed is not None:
+        return False, failed[1], f"guard:{failed[0]}"
     # Why: the hook reads the candidate's own outputs (p5 rebuilds a chain
     # from them); finite but adversarial values can make it raise. That is a
     # wrong output, not a judge error (a judge error uses no cap, so it would
@@ -175,9 +204,9 @@ def verdict(oracle: ModuleType, case: Case, outputs: dict[str, np.ndarray], rtol
     try:
         found = hook(case, outputs)
     except Exception as error:  # noqa: BLE001 - any failure of the rule on this output
-        return False, {"error": "check_raised", "type": type(error).__name__}
+        return False, {"error": "check_raised", "type": type(error).__name__}, "hook_raised"
     ok, details = hook_result(found)
-    return ok, plain(details)
+    return ok, plain(details), "hook"
 
 
 # Why (review overnight 2): the result used to be read by truthiness, so a

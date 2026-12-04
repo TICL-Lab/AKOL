@@ -235,6 +235,11 @@ def test_measurement_seconds_are_left_out_of_the_wall_time(tmp_path):
 
 # ------------------------------------------------- unit: tasks and plans
 
+# The only regime sizes allowed to differ from the nominal override (drawn per
+# call from a workload_range). Pinned on purpose; a new range must be added here.
+RANGED_SIZES = {("p6-deposit", "sparse"): {"nx", "ny", "nz", "npart"}}
+
+
 # Structure, not names: size-style workloads (small, large) and regime-style
 # ones (uniform, sorted, chain, ...) are both valid; scored regimes are timed
 # as regimes, never again as unscored workloads.
@@ -260,8 +265,16 @@ def test_shipped_tasks_have_valid_extra_workloads():
         assert all(w["repetitions"] == workload_reps for w in plan.workloads)
         assert all(w["repetitions"] <= 2 for w in draw_plan(task, 1, 2).workloads)  # never more than the call's own
         assert [r["name"] for r in plan.regimes] == task.scored_regimes
+        # Review Astra 4 Dec, #4: sizes drawn per call are exempt from equality only
+        # where pinned here (p6's sparse), never because the YAML under test says so.
+        assert {name: set(sizes) for name, sizes in task.workload_ranges.items()} == \
+            {name: keys for (tid, name), keys in RANGED_SIZES.items() if tid == task.id}, task.id
         for regime in plan.regimes:  # the call's drawn size with the regime's override on top
-            assert regime["sizes"] == plan.timed_sizes | task.workload_overrides[regime["name"]]
+            exempt = RANGED_SIZES.get((task.id, regime["name"]), set())
+            ranges = task.workload_ranges.get(regime["name"], {})
+            expected = plan.timed_sizes | task.workload_overrides[regime["name"]]
+            assert {k: v for k, v in regime["sizes"].items() if k not in exempt} == {k: v for k, v in expected.items() if k not in exempt}
+            assert all(low <= regime["sizes"][k] <= high for k, (low, high) in ranges.items())
             assert all(regime["sizes"][k] <= task.max_sizes[k] for k in regime["sizes"] if k in task.max_sizes)
             assert 1 <= regime["repetitions"] <= submit
 

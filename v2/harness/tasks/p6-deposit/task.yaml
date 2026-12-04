@@ -53,10 +53,18 @@ sizes:
     dense: {variant: 2}
     sorted: {variant: 3}
     sparse: {nx: 160, ny: 160, nz: 160, npart: 32768, variant: 0}
+  # 4 Dec 2026 (OPEN_WORK item 16): `sparse` overrides every size, so with
+  # fixed values it could be special-cased. Its sizes are now drawn per call
+  # around the nominal 160^3 mesh and 32768 particles (the line above stays
+  # the nominal size, so the regime keeps its name and character: about
+  # 0.008 particles per cell, clearing the mesh dominates). Mean mesh size
+  # and so mean timings stay near the old ones (taskspec.py, workload_range).
+  workload_range:
+    sparse: {nx: [150, 170], ny: [150, 170], nz: [150, 170], npart: [28000, 37000]}
 
 # Scored regimes: the timed call (clouds) is regime 1; these are regimes
-# 2-5, timed with the same protocol and repetitions (sparse overrides every
-# size, so it is fixed; the others take the call's drawn size). Score
+# 2-5, timed with the same protocol and repetitions (sparse draws its own
+# sizes per call from workload_range; the others take the call's drawn size). Score
 # (harness, review 1): geometric mean of the RAW per-regime speedups, minimum
 # reported beside it; correctness (oracle.check) in every one.
 scored_regimes: [uniform, dense, sorted, sparse]
