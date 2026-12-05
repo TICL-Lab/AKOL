@@ -1,0 +1,13 @@
+{"device":"Tesla T4","sm":75,"sms":40,"l2_bytes":4194304,"clock_khz":1590000,"mem_clock_khz":5001000,"bus_bits":256}
+{"test":"dram_copy","bytes_per_s":2.32995e+11,"seconds":0.0230421}
+{"test":"l2_read","bytes_per_s":2.64373e+11,"seconds":0.00317302}
+{"test":"fp64_fma","flop_per_s":1.74521e+11,"seconds":0.60083}
+{"test":"atomic_random_24MiB","atomics_per_s":8.20337e+08,"seconds":0.0319556}
+{"test":"atomic_random_512KiB","atomics_per_s":3.11223e+10,"seconds":0.000842304}
+{"test":"atomic_warp_same_cell","atomics_per_s":1.86279e+10,"seconds":0.00140726}
+{"test":"atomic_shared_bins","atomics_per_s":2.53874e+10,"seconds":0.00103258}
+{"test":"chase_l2_1MiB","seconds_per_load":1.45117e-07,"seconds":0.145117}
+{"test":"chase_dram_256MiB","seconds_per_load":5.25931e-07,"seconds":0.105186}
+{"test":"handoff","seconds_per_handoff":9.27385e-07,"seconds":0.0370954}
+{"test":"launch","seconds_per_launch":2.38086e-06,"seconds":0.0476172}
+{"done":true}

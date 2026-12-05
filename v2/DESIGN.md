@@ -57,14 +57,23 @@ The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "A
 - **Correctness.** A submission must pass the task's oracle on every hidden case. The oracle is the judge's reference and checking code.
 - **Speedup.** Starter time divided by candidate time. Both are timed in interleaved repetitions on the same fresh inputs, under a machine-wide lock (which does not yet cover other sessions' shells; `OPEN_WORK.md` item 13).
 - **Regime score.** The geometric mean of the speedups across regimes. The slowest regime is reported beside it.
+- **Time and speed-of-light fraction.** Every result reports the candidate's time, its speedup and its fraction of the speed of light (`EXPERIMENT_DESIGN.md` §6).
+  - **The speed of light** is a lower bound on any kernel's time: max(weighted flops ÷ peak flop rate, compulsory bytes ÷ bandwidth). Compulsory bytes means every input read once and every output written once over the whole timed call (§4.3). Peaks are measured on the judge machine (`akol calibrate`).
+  - **Languages are compared by time** (equivalently, by speed-of-light fraction, since the bound is shared), never by speedup over each language's own starter.
+  - **On the GPU,** a "feasible" bound adds each kernel's binding limit, such as atomics or dependency latency, measured on the same GPU (`gpu_language_probe/FINDINGS.md` §1).
+  - A fraction above 1 is flagged and investigated.
 - **Determinism.** The judge reruns the kernel and compares the outputs bit for bit. Today only P6 (charge deposition) fails a case on a mismatch (through its own check); for the other tasks a mismatch is recorded, not enforced. Races that depend on the core count are not probed (`harness/README.md`).
 - **Recall.** One call per model and task with no tools and no testing, scored by the same judge. It measures how much of the result comes from memory.
 - **Cost and effort.** Tokens, dollars, steps and time to the first correct version.
 
 ## 5. Analysis plan for a confirmatory run
 
-- **Primary tests.** Name one comparison per task before the run. Correct over those (Bonferroni). Report all other comparisons as exploratory.
-- **Test.** An exact two-sided rank (Mann–Whitney) test on regime scores. A session with no correct submission ranks lowest.
+- **Primary tests** (`EXPERIMENT_DESIGN.md` §1 and §10):
+  - **One value per block first.** Sessions on one task share its difficulty, so tasks, not sessions, are the sample. For model contrasts, use a within-block permutation test with tasks as blocks, on the mean log score per model and task. For language contrasts, use the same test on mean log time, with tasks as blocks.
+  - **Multiple comparisons:** Holm correction across the confirmatory tests.
+  - **Everything else is exploratory.** Report all other comparisons as exploratory.
+- **Secondary, per task:** an exact two-sided rank (Mann–Whitney) test on regime scores, Holm-corrected across tasks. A session with no correct submission ranks lowest. With few tasks it is the more informative test, but it treats sessions as independent.
+- **Reported with every comparison:** the median with a 95% bootstrap confidence interval, fast_p (the share of sessions that are correct and faster than p× the starter), and cost (dollars, tokens, dollars per correct session, time to first correct version).
 - **Sessions.** 6 per model and task, one session at a time, on a quiet machine. Then re-time every final kernel with `akol final-batch`.
 - **Why these numbers.** See `RESULTS.md` §5.
 
@@ -72,8 +81,8 @@ The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "A
 
 - **Now:** CPU, C++ only, on macOS. The harness's sandbox is macOS-only (`harness/README.md`, "Platform").
 - **Next:** GPU tracks in CUDA C++, CUDA.jl and Triton, on Linux.
-  - The target GPU is not fixed. An H200 was planned.
-  - The toolchain checks in `gpu_probes/README.md` ran on an L4.
+  - The target GPU is the H200 (decision of 2 Dec, `EXPERIMENT_DESIGN.md`).
+  - The toolchain checks in `gpu_probes/README.md` ran on an L4. The one-shot language probe ran on a T4 (`gpu_language_probe/`). Both are side checks, not the study's device.
   - The GPU backend is not written (`OPEN_WORK.md`).
 
 ## 7. Decided and open

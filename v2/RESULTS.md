@@ -109,13 +109,15 @@ At 40 steps, about half of the Opus and Sonnet sessions used every step (9 of 17
 ### 2.8 A first look at the language question (preliminary)
 
 This is not an agent run. Two models (Haiku and Opus) each wrote kernels once, with no testing or feedback. They wrote 60 in all: two tasks (P6, charge deposition, and P7, the sparse triangular solve), three languages (CUDA C++, Triton and Julia with CUDA.jl), and five kernels per model and language. Every kernel was checked and timed on one NVIDIA T4 GPU.
-- **Speed: no clear language difference.** The median kernel ran at about 0.75–0.9× the speed of a naive starter in every language. One-shot code rarely beats a simple kernel.
+- **Languages are compared by time, on a common scale.** Each kernel's time is shown as a percentage of the **feasible time** for that input. That is a roofline (arithmetic intensity against bandwidth and FP64 rate) plus the limit the kernel actually runs into: atomic additions for P6, the chain of rows that must wait for one another for P7. All of it was measured on the same T4.
+- **Time: no clear language difference.** The median kernel reached 11–31% of the feasible time, about the same as the naive starters (16–28%). One-shot code does not beat a simple kernel.
 - **Working code: the first differences.**
   - On P7, no Triton kernel compiled on the T4. Triton's compiler failed on the spin-wait synchronisation the solve needs, which CUDA C++ and Julia expressed without trouble.
-  - Opus ran out of output tokens before giving any code in 10 of its 30 replies, most often in Triton (5 of 10).
-- **Against the hardware limit ("speed of light"), every kernel is far away.** The speed of light is the same for all languages, so it is a fairer common yardstick than each language's own starter. No kernel reached a quarter of the estimated limit, and the starters themselves differ: on P6 the Triton starter reaches 7.5% of it, against 10.8% for CUDA C++.
+  - Opus ran out of output tokens before giving any code in 10 of its 30 replies, most often in Triton (5 of 10). It cost $1.17–1.68 per correct kernel, against $0.06–0.12 for Haiku.
+- **The starters differ by language.** On P6 the Triton starter reaches 20% of feasible, against 28% for CUDA C++. This is why languages are compared by time, not by speedup over each language's own starter.
+- **Room for an agent depends on the input.** On P6 with particles sorted by cell, the starter is already at 87% of feasible. On scattered particles it is at 9%, and on P7 at 10–27%.
 
-The evidence is very weak: 3–5 kernels per cell, one old GPU, and some cells unmeasured. What it suggests is that the language comparison needs the agent loop on a GPU, a GPU newer than a T4, and "produced working code" counted as an outcome next to speed. Details: [`gpu_language_probe/FINDINGS.md`](gpu_language_probe/FINDINGS.md).
+The evidence is very weak: 1–5 kernels per cell, one old GPU, and some cells unmeasured. What it suggests is that the language comparison needs the agent loop on a GPU, a GPU newer than a T4, and "produced working code" counted as an outcome next to speed. Details: [`gpu_language_probe/FINDINGS.md`](gpu_language_probe/FINDINGS.md).
 
 ## 3. Comparisons between models, per task
 
