@@ -1,6 +1,6 @@
 # P5 in screen 4: what the agents' kernels actually do
 
-`RESULTS.md` §3 explains the P5 model gap from speedups alone. This note checks
+`RESULTS.md` §2.3 and §3 explains the P5 model gap from speedups alone. This note checks
 those explanations against the agents' code (`OPEN_WORK.md` item 2, now done).
 
 **What was read.** There are 12 P5 sessions in screen 4
@@ -54,7 +54,7 @@ run or profile anything, so every statement about speed below is inference.
     all 4 Opus, Sonnet 2 and 3, and Haiku 2.
   - The 5 sessions at 1.38–1.88× run the full selection even at R = 1:
     Haiku 1, 3 and 4, and Sonnet 1 and 4.
-  - This matches the counts in `RESULTS.md` §3: Opus 4/4, Sonnet 2/4,
+  - This matches the counts in `RESULTS.md` §2.3 and §3: Opus 4/4, Sonnet 2/4,
     Haiku 1/4.
   - Haiku 1, Sonnet 1 and Sonnet 4 do branch on R = 1, but only to skip
     storing the packed copy. So "branches on R" is not what separates the
@@ -99,6 +99,6 @@ run or profile anything, so every statement about speed below is inference.
     integer than the judge expects. That would fail the product check, not
     pass silently. *Inference.*
 
-**Files read:** `RESULTS.md` §3; `results/TABLES.md` screen 4;
+**Files read:** `RESULTS.md` §2.3 and §3; `results/TABLES.md` screen 4;
 `harness/tasks/p5-mpspmv/{spec.md, task.yaml, authoring/gaps.md}`;
 `harness/README.md` "Record layout"; the 12 kernels listed above.

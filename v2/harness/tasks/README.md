@@ -1,14 +1,14 @@
 # Tasks
 
-A task is one kernel to optimize. The agent sees only `spec.md` and the starter files. Everything else in a task folder belongs to the judge or to the people who built the task.
+A task is one kernel to optimize. Each current task is timed on several hidden kinds of input, called regimes, chosen so that the textbook optimization wins on some and loses on others. The agent sees only `spec.md` and the starter files. Everything else in a task folder belongs to the judge or to the people who built the task.
 
 ## Which tasks are current
 
 | Task | Status | What it is |
 |---|---|---|
-| `p5-mpspmv` | **current** | P5: sparse matrix-vector product with per-block precision under a per-row error bound |
-| `p6-deposit` | **current** | P6: charge deposition of particles onto a 3D grid |
-| `p7-sptrsv` | **current** | P7: R chained sparse lower-triangular solves |
+| `p5-mpspmv` | **current** | P5, mixed-precision matrix-vector product: a sparse matrix-vector product with per-block precision under a per-row error bound |
+| `p6-deposit` | **current** | P6, charge deposition: particles add their charge to a 3D grid |
+| `p7-sptrsv` | **current** | P7, sparse triangular solve: R chained solves with one sparse lower-triangular matrix |
 | `p1t-grayscott2d` / `p1n-laggedxdiff` | archived | twin pair: 2D Gray-Scott, and a version with lagged cross-diffusion |
 | `p3t-lorenz` / `p3n-coupledlorenz` | archived | twin pair: Lorenz ensemble, and a version with mean coupling |
 | `p5t-pairfields` / `p5n-twosided` | archived | twin pair: pair fields, and a two-sided version |

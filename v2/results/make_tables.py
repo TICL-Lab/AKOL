@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 SESSIONS = [json.loads(l) for l in open(HERE / "sessions.jsonl")]
 MODELS = ["haiku-5-5", "sonnet-5-5", "opus-5-5"]
 MNAME = {"haiku-5-5": "Haiku 5.5", "sonnet-5-5": "Sonnet 5.5", "opus-5-5": "Opus 5.5"}
-TASKNAME = {"p5-mpspmv": "P5 mixed-precision SpMV", "p6-deposit": "P6 charge deposition", "p7-sptrsv": "P7 triangular solve"}
+TASKNAME = {"p5-mpspmv": "P5 (mixed-precision matrix-vector product)", "p6-deposit": "P6 (charge deposition)", "p7-sptrsv": "P7 (sparse triangular solve)"}
 REGIMES_NEW = {"p5-mpspmv": ["decay", "uniform", "loud", "tight", "decay_r1"],
                "p6-deposit": ["clouds", "uniform", "dense", "sorted", "sparse"],
                "p7-sptrsv": ["wide", "hubs", "mesh", "chain", "wide_r1"]}
@@ -22,16 +22,16 @@ REGIMES_OLD = {"p5-mpspmv": ["decay", "uniform", "loud", "tight"],
 SCREENS = [
     dict(key="1", title="Screen 1: first versions of the three tasks", study="screen1", steps=40,
          when="4 Dec, 02:24-06:04", regimes=REGIMES_OLD,
-         note="Task versions as first built. P5 had R = 32 chained products per call in its timed regimes, and the agent exported one float64 per stored entry; P7 had a fixed dependency structure and one solve per call."),
+         note="Task versions as first built. P5 (mixed-precision matrix-vector product) had R = 32 chained products per call in its timed regimes, and the agent exported one float64 per stored entry. P7 (sparse triangular solve) had a fixed dependency structure and one solve per call."),
     dict(key="2", title="Screen 2: fixed versions after the first task review", study="screen2", steps=40,
          when="4 Dec, 06:09-08:47", regimes=REGIMES_NEW,
-         note="P5: matrix larger than cache, 32 chained products, a scored single-product regime (decay_r1). P7: R chained solves per call, each solve's right-hand side depends on the previous solve on the SAME row, which let agents pipeline several solves (a design hole, closed before screen 3)."),
-    dict(key="3", title="Screen 3: P7 with the pipelining hole closed", study="screen3", steps=40,
+         note="P5 (mixed-precision matrix-vector product): matrix larger than the cache, 32 chained products, and a scored regime with a single product (decay_r1), where compressing the matrix cannot pay. P7 (sparse triangular solve): R chained solves per call; each solve's right-hand side depends on the previous solve on the SAME row, which let agents pipeline several solves through one pass (a design hole, closed before screen 3)."),
+    dict(key="3", title="Screen 3: P7 (sparse triangular solve) with the pipelining hole closed", study="screen3", steps=40,
          when="4 Dec, 08:48-09:50", regimes=REGIMES_NEW,
-         note="Each solve now takes its sign from the mirrored row of the previous solve, so solve k must wait for solve k-1. Our expert scores 2.69."),
-    dict(key="4", title="Screen 4: P5 and P7 again, on the corrected harness", study="screen4", steps=60,
+         note="Each solve now takes its sign from the mirrored row of the previous solve, so solve k must wait for solve k-1. Our expert solution's regime score is 2.69 (measured while the task was built, machine loaded)."),
+    dict(key="4", title="Screen 4: P5 (mixed-precision matrix-vector product) and P7 (sparse triangular solve) again, on the corrected harness", study="screen4", steps=60,
          when="4 Dec, 14:07-20:00", regimes=REGIMES_NEW,
-         note="Same task versions as screen 2 (P5) and screen 3 (P7); harness with all review fixes; 60 steps instead of 40."),
+         note="Same task versions as screen 2 for the matrix-vector product (P5) and screen 3 for the triangular solve (P7); harness with all review fixes; 60 steps instead of 40."),
 ]
 
 
@@ -190,7 +190,7 @@ w("| mesh | 27-point 3D stencil, natural order | 300-1000 | 32 | loses |")
 w("| chain | long chain of narrow levels | ~n/8 | 8 | loses badly |")
 w("| wide_r1 | as wide | 6-14 | 1 | loses (analysis cannot pay for one solve) |")
 w("")
-w("In screen 1, P7 had one solve per call and regimes mesh, chain, wide, hubs; P5 had regimes decay, uniform, loud, tight, timed at R = 32 products per call.")
+w("In screen 1, P7 (sparse triangular solve) had one solve per call and regimes mesh, chain, wide, hubs; P5 (mixed-precision matrix-vector product) had regimes decay, uniform, loud, tight, timed at R = 32 products per call.")
 w("")
 
 # Signal test: the abandoned twin design, kept because it is why the design changed.
@@ -198,7 +198,7 @@ sig = [s for s in SESSIONS if s["study"] == "signal"]
 if sig:
     w("## Signal test (3 Dec): textbook kernels against twins")
     w("")
-    w("*The first design.* Each of four well-known kernels (2D Gray-Scott, Lorenz ensemble, pair fields, SpMV) was paired with a 'twin': the same kernel with one stated change that makes the memorized optimization wrong. If agents copy recipes from memory, twins should show more wrong versions and lower scores than their textbook partners. 40 steps per session, 3 sessions per model and task. **First tested version wrong** = the agent's first `run` or `submit` failed the hidden correctness check. **Harness score** = the session's speedup over the starter, floored at 1 (see the glossary).")
+    w("*The first design.* Each of four well-known kernels (2D Gray-Scott, Lorenz ensemble, pair fields, sparse matrix-vector product) was paired with a 'twin': the same kernel with one stated change that makes the memorized optimization wrong. If agents copy recipes from memory, twins should show more wrong versions and lower scores than their textbook partners. 40 steps per session, 3 sessions per model and task. **First tested version wrong** = the agent's first `run` or `submit` failed the hidden correctness check. **Harness score** = the session's speedup over the starter, floored at 1 (see the glossary).")
     w("")
     w("**Table S.1. Signal test per model and task role.** textbook = famous kernel; twin = its changed version.")
     w("")
@@ -309,7 +309,7 @@ w("## One-shot recall: one model call, no tools, no testing")
 w("")
 w("Measures how much of the result a model gets from memory in a single reply. The score here is the harness score (floored at 1, so a wrong or missing answer shows 1.00). **cut off** = the reply hit its output limit before any code was written (Opus spends the whole budget thinking; limit 16,000 tokens before 14:00, 32,000 after).")
 w("")
-w("**Table R.1. Recall results, in time order.** Task versions: 02:xx = screen 1 versions; 06:xx = screen 2 versions; 08:xx = closed P7; 14:xx = screen 4 versions.")
+w("**Table R.1. Recall results, in time order.** Task versions: 02:xx = screen 1 versions; 06:xx = screen 2 versions; 08:xx = P7 (sparse triangular solve) with the pipelining hole closed; 14:xx = screen 4 versions.")
 w("")
 w("| Time (4 Dec) | Task | Model | Result | Harness score | Cost ($) |")
 w("|---|---|---|---|---|---|")
@@ -330,7 +330,7 @@ for f in recs:
     rc[(MNAME.get(t["model_requested"].split("claude-")[-1], t["model_requested"]), res)] += 1
 w("**Summary, recall (computed).** " + "; ".join(
     f"{m}: " + ", ".join(f"{rc[(m, r)]} {r}" for r in ("correct", "wrong", "cut off", "no code found") if rc[(m, r)])
-    for m in [MNAME[x] for x in MODELS]) + ". Discussed in `../RESULTS.md` section 4.")
+    for m in [MNAME[x] for x in MODELS]) + ". Discussed in `../RESULTS.md` section 2.6.")
 w("")
 tw = sorted(f for f in glob.glob(str(HERE / "recall/*/recall.json")) if not Path(f).parent.name.startswith(("p5-", "p6-", "p7-")))
 if tw:

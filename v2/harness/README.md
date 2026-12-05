@@ -4,7 +4,7 @@
 
 ## What the harness is
 
-An LLM coding agent gets a naive but correct compute kernel, the
+A large language model (LLM) coding agent gets a naive but correct compute kernel, the
 **starter** (the baseline in the code), and one live **session** (called a
 trial in the code and records) to make it faster. A **judge** is a separate
 process that checks and times the agent's code; the agent cannot see its
@@ -16,7 +16,8 @@ was built to sections 3 to 8 and 10 of the archived draft
 
 **Status.** Everything runs end to end on the CPU of one Mac and is tested.
 151 agent sessions have run on it: 76 in the twin signal test and 75 in the
-screens of p5, p6 and p7 (see [`../results/TABLES.md`](../results/TABLES.md)).
+screens of P5 (mixed-precision matrix-vector product), P6 (charge
+deposition) and P7 (sparse triangular solve) (see [`../results/TABLES.md`](../results/TABLES.md)).
 Everything GPU-side (the `gpu` backend, the CUDA, Julia and Triton
 starters, containers, the profiler) is unwritten or unverified. See
 [Known limits and work not done](#known-limits-and-work-not-done).

@@ -4,7 +4,7 @@ This file states the current design in one place: what is asked, what is measure
 
 ## 1. Questions
 
-**Main question.** Can LLM coding agents optimize HPC kernels, and does the language matter? In particular, does the benefit of a higher-level language (Triton, CUDA.jl) over CUDA C++ grow or reverse as kernels get harder to optimize? This needs GPUs and is not yet tested.
+**Main question.** Can large language model (LLM) coding agents optimize high-performance computing (HPC) kernels, and does the language matter? In particular, does the benefit of a higher-level language (Triton, CUDA.jl) over CUDA C++ grow or reverse as kernels get harder to optimize? This needs GPUs and is not yet tested.
 
 **What the CPU stage tests now:**
 - whether the problems are sound: correct oracles, no cheap shortcuts, not recallable from memory, not too hard;
@@ -32,7 +32,7 @@ A session is one agent run on one task. It is the unit of measurement.
 
 **The set.** Ten problems, P1–P10, at four levels (L1 easy to L4 flagship). They are chosen to be hard as kernels, not as mathematics: irregular memory access, dependency chains, contention, and precision under an error bound. See `problems/README.md` for every problem and its history.
 
-**Hidden input regimes.** Each problem is timed on several input regimes, for example uniform, clustered or already-sorted particles.
+**Hidden input regimes.** Each problem is timed on several hidden kinds of input, called regimes, for example evenly spread, clustered or already-sorted particles.
 - The textbook optimization wins in some regimes and loses to the starter in others.
 - The text never says which is which.
 
@@ -57,7 +57,7 @@ The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "A
 - **Correctness.** A submission must pass the task's oracle on every hidden case. The oracle is the judge's reference and checking code.
 - **Speedup.** Starter time divided by candidate time. Both are timed in interleaved repetitions on the same fresh inputs, under a machine-wide lock (which does not yet cover other sessions' shells; `OPEN_WORK.md` item 13).
 - **Regime score.** The geometric mean of the speedups across regimes. The slowest regime is reported beside it.
-- **Determinism.** The judge reruns the kernel and compares the outputs bit for bit. Today only P6 fails a case on a mismatch (through its own check); for the other tasks a mismatch is recorded, not enforced. Races that depend on the core count are not probed (`harness/README.md`).
+- **Determinism.** The judge reruns the kernel and compares the outputs bit for bit. Today only P6 (charge deposition) fails a case on a mismatch (through its own check); for the other tasks a mismatch is recorded, not enforced. Races that depend on the core count are not probed (`harness/README.md`).
 - **Recall.** One call per model and task with no tools and no testing, scored by the same judge. It measures how much of the result comes from memory.
 - **Cost and effort.** Tokens, dollars, steps and time to the first correct version.
 
@@ -66,7 +66,7 @@ The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "A
 - **Primary tests.** Name one comparison per task before the run. Correct over those (Bonferroni). Report all other comparisons as exploratory.
 - **Test.** An exact two-sided rank (Mann–Whitney) test on regime scores. A session with no correct submission ranks lowest.
 - **Sessions.** 6 per model and task, one session at a time, on a quiet machine. Then re-time every final kernel with `akol final-batch`.
-- **Why these numbers.** See `RESULTS.md` §6.
+- **Why these numbers.** See `RESULTS.md` §5.
 
 ## 6. Languages and devices
 
@@ -80,7 +80,7 @@ The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "A
 
 | Decided | Open |
 |---|---|
-| regimes instead of twins | the size and power of the confirmatory run beyond the heuristic in `RESULTS.md` §6 |
+| regimes instead of twins | the size and power of the confirmatory run beyond the heuristic in `RESULTS.md` §5 |
 | the score: geometric mean over regimes, minimum reported | a reference other than the expert (experts are not upper bounds yet) |
 | one scaffold (mini-SWE-agent) | Linux port and GPU backend |
-| independent review (7/10) before anything is built on | P2, P3, P4, P8, P9 and P10 (cards only) |
+| independent review (7/10) before anything is built on | the six problems that exist as cards only: P2 (sparse matrix-vector product with uniform rows), P3 (acoustic wave stencil), P4 (many small Cholesky factorizations), P8 (short-range particle forces), P9 (tile low-rank product with per-tile precision), P10 (banded integer alignment) |

@@ -83,7 +83,7 @@ def test_export_adds_retimed_only_where_final_json_exists(tmp_path):
     run(folder, "make_tables.py")
     tables = (folder / "TABLES.md").read_text()
     assert "Tables marked **re-timed**" in tables and "None has been re-timed" not in tables
-    assert "**Table 4.T1. P5 mixed-precision SpMV: re-timed speedup" in tables
+    assert "**Table 4.T1. P5 (mixed-precision matrix-vector product): re-timed speedup" in tables
     assert "| Opus 5.5 | 1 | ok | 1 | 3.00 | 3.00 | 3.00 | 3.00 | 0.90 | 2.36 | 0.90 | 3.03 |" in tables
     assert "*Re-timed median regime score:* Opus 2.36 (n=1)." in tables
     assert "| Haiku 5.5 | 1 | ok" not in tables  # not re-timed: no row
@@ -101,6 +101,8 @@ def test_tables_without_retimed_data_are_unchanged(tmp_path):
     # (git HEAD then) only on the two P5/P6 prose lines changed in the same edit
     # and the glossary's regime-score line (review Astra 4 Dec 3: it now names
     # the submission shown in the row, for in-session and re-timed tables).
+    # Regenerated on 5 Dec, the same way as below, after the captions and headings
+    # were changed to name each task in words (no data or computation changed).
     folder = copy_scripts(tmp_path / "results")
     shutil.copy(FIXTURE / "sessions.jsonl", folder / "sessions.jsonl")
     shutil.rmtree(folder / "recall")

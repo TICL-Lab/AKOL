@@ -41,7 +41,7 @@ The judge runs in a separate process, and its files are never in the workspace.
 - **No file links.** The judged input tree is fixed, and files are copied without following links. In the first version, the candidate could make the judge write through a link it controlled.
 - **Timer waits for the work.** The timer stops only after the candidate's work has finished. In the first version, a kernel could report "done" early.
 - **Hidden order.** Regime 1 (the session's reported `speedup`) is timed at a random position among the regimes, and the input file names are random, so the agent cannot tell from names which call is which.
-- **Determinism check.** The judge reruns the kernel, in the same process and in a fresh one, and compares the outputs bit for bit. This exposes races and rounding that depends on run order (research question Q3, section 4). Today only P6 fails a case on a mismatch; for the other tasks it is recorded. Races that depend on the core count are not probed.
+- **Determinism check.** The judge reruns the kernel, in the same process and in a fresh one, and compares the outputs bit for bit. This exposes races and rounding that depends on run order (research question Q3, section 4). Today only P6 (charge deposition) fails a case on a mismatch; for the other tasks it is recorded. Races that depend on the core count are not probed.
 - **Deadlines.** Every judge request has an absolute deadline, so a kernel that hangs cannot stall a session.
 
 **How it was checked.** Two independent reviewers audited the harness in three rounds: Claude Opus 5.5, and "Astra", an OpenAI GPT model run through the Codex CLI.
@@ -84,8 +84,8 @@ The twin tasks (`p1t`/`p1n`, `p3t`/`p3n`, `p5t`/`p5n`, `p7t`/`p7n`) stay in `har
 
 ## 4. Current design: hidden input regimes
 
-**Idea.** Instead of a stated trap, each task is timed on several hidden input regimes, for example uniform, clustered or already-sorted particles.
-- The current tasks have 5 regimes each. The screen-1 versions of P5 and P7 had 4.
+**Idea.** Instead of a stated trap, each task is timed on several hidden kinds of input, called regimes, for example evenly spread, clustered or already-sorted particles.
+- The current tasks have 5 regimes each. The screen-1 versions of P5 (mixed-precision matrix-vector product) and P7 (sparse triangular solve) had 4.
 - The textbook optimization wins in some regimes and loses to the starter in others.
 - Nothing in the text says which is which.
 
@@ -108,11 +108,11 @@ Three problems are built as CPU (C++) versions. Each has:
 - correct variants that must be accepted (in `authoring/pass/` or `authoring/mustpass/`);
 - an independent review of at least 7/10 (`reviews/README.md`).
 
-| Task | What it is | Regimes |
+| Task | What it is | Regimes (name in the code: plain words) |
 |---|---|---|
-| P5 `p5-mpspmv` | Sparse matrix-vector product. Each 8×8 block may be stored in int8, int16 or float32, or dropped, as long as a per-row error bound holds. | decay, uniform, loud, tight, decay_r1 |
-| P6 `p6-deposit` | Particles add charge to the 8 surrounding cells of a 3D grid. | clouds, uniform, dense, sorted, sparse |
-| P7 `p7-sptrsv` | R chained solves with one sparse lower-triangular matrix; R = 32, 8 or 1 depending on the regime. | wide, hubs, mesh, chain, wide_r1 |
+| P5, mixed-precision matrix-vector product (`p5-mpspmv`) | Sparse matrix-vector product. Each 8×8 block may be stored in int8, int16 or float32, or dropped, as long as a per-row error bound holds. | decay: block magnitudes fall away from the diagonal; uniform: all blocks small; loud: a few large blocks among small ones; tight: all blocks large; decay_r1: decay's matrix with a single product |
+| P6, charge deposition (`p6-deposit`) | Particles add charge to the 8 surrounding cells of a 3D grid. | clouds: many small clusters of particles; uniform: evenly spread; dense: a few very dense clouds; sorted: already sorted by cell; sparse: few particles on a large grid |
+| P7, sparse triangular solve (`p7-sptrsv`) | R chained solves with one sparse lower-triangular matrix; R = 32, 8 or 1 depending on the regime. | wide: few wide levels; hubs: wide sections with single-row bottlenecks between them; mesh: a 3D grid; chain: a long chain of narrow levels; wide_r1: as wide, with a single solve |
 
 `results/TABLES.md` defines each regime and says which choice is right in it.
 
@@ -120,7 +120,7 @@ Three problems are built as CPU (C++) versions. Each has:
 
 Every change below came from a review or a screening run. The build notes are in each task's `authoring/` folder.
 
-**P5, mixed-precision SpMV:**
+**P5, mixed-precision sparse matrix-vector product (SpMV):**
 - **Bigger matrix.** The matrix was made twice the size of the cache. Earlier speedups were partly because the compressed matrix fit in cache.
 - **32 products per call.** Compressing the matrix has a one-off cost, which only pays over many products.
 - **A one-product regime.** The scored regime decay_r1 does a single product. There, compressing cannot pay, so a good agent must notice and not compress.
@@ -139,8 +139,8 @@ Every change below came from a review or a screening run. The build notes are in
   - The expert now scores 2.69× (`authoring/gaps.md`).
 
 **After the screens (4 Dec): two check gaps closed.**
-- **P7's last output row.** The check compared the last `xs` row and `x` with the reference separately, so the two copies could differ by up to about two tolerance units. Now the last row must equal `x` on the chain rows. A must-fail kernel that moves only that row by 0.4 tolerance units (`authoring/wrong/last_xs_not_x.cpp`) passed the old check and fails the new one. The best submission of every screen-4 P7 session passes the new check.
-- **P6's `sparse` size.** `sparse` set every size to a fixed value (160³ mesh, 32,768 particles), so a kernel could have recognised it. Its sizes are now drawn per call around those values (`sizes.workload_range`, a new optional task.yaml key). Name and scored regimes are unchanged. The best submission of every screen-2 P6 session passes at drawn sizes.
+- **The last output row of P7 (triangular solve).** The check compared the last `xs` row and `x` with the reference separately, so the two copies could differ by up to about two tolerance units. Now the last row must equal `x` on the chain rows. A must-fail kernel that moves only that row by 0.4 tolerance units (`authoring/wrong/last_xs_not_x.cpp`) passed the old check and fails the new one. The best submission of every screen-4 triangular-solve session passes the new check.
+- **The size of P6's `sparse` regime (charge deposition, few particles on a large grid).** `sparse` set every size to a fixed value (160³ mesh, 32,768 particles), so a kernel could have recognised it. Its sizes are now drawn per call around those values (`sizes.workload_range`, a new optional task.yaml key). Name and scored regimes are unchanged. The best submission of every screen-2 charge-deposition session passes at drawn sizes.
 
 ## 6. Screening (4 Dec)
 
@@ -151,9 +151,9 @@ The three built tasks were screened four times on 4 Dec, 75 sessions in all. Bet
 No new sessions were run. The work closed gaps that the screens and reviews had exposed:
 
 - **Two task checks tightened** (section 5, last two bullets). The best final kernel of every affected session still passes.
-- **`akol termcheck` uses the task's own `check` rule.** Before, it compared with fixed tolerances, which do not match P5's and P6's checks. It now also reports which check rejected a changed output, so a malformed change cannot count as evidence. Results on P5–P7 did not change.
+- **`akol termcheck` uses the task's own `check` rule.** Before, it compared with fixed tolerances, which do not match the checks of P5 (matrix-vector product) and P6 (charge deposition). It now also reports which check rejected a changed output, so a malformed change cannot count as evidence. Results on the three built tasks did not change.
 - **Re-timed results can reach the tables.** `results/export_sessions.py` reads `akol final-batch` output, and only if it matches the batch's own record. No re-timing has been run yet (`OPEN_WORK.md` item 1).
-- **The P5 kernels were read** (`results/p5_kernel_reading.md`). The code confirms the account of the one-product regime in `RESULTS.md` §3.
-- **The acceptance gates were recorded** in each task's `authoring/card.md`. P5 fails S3, the recall gate. This is now an open decision (`OPEN_WORK.md` item 18).
+- **The final kernels of P5 (matrix-vector product) were read** (`results/p5_kernel_reading.md`). The code confirms the account of the one-product regime in `RESULTS.md` §2.3.
+- **The acceptance gates were recorded** in each task's `authoring/card.md`. P5 (matrix-vector product) fails S3, the recall gate: a single call with no tools gets too much of the gain. This is now an open decision (`OPEN_WORK.md` item 18).
 
 These changes were reviewed four times; the last review passed at 7/10 (`reviews/README.md`).

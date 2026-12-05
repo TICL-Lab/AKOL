@@ -57,10 +57,10 @@ All rows of the set are in [`PROBLEM_SET.md` §3](PROBLEM_SET.md#3-the-set). Tha
 | P10 | L3 (optional) | Banded integer alignment on a ragged batch | Q2, Q3 | Card only. Open decision ([§7](PROBLEM_SET.md#7-open-for-you)) | [Fable P10](proposals/fable_proposal.md#p10--l3-optional--banded-integer-alignment-of-a-ragged-batch) | – |
 
 Notes:
-- **The core** is P6, P7 and P9, with P1 as the anchor and P5 as the first step for Q1. P2, P3, P4, P8 and P10 are optional and can be cut first ([`PROBLEM_SET.md` §4, item 0](PROBLEM_SET.md#4-design-decisions-taken-in-the-merge-)).
-- **The built P5 differs from Fable's card.** Fable's card chooses precision per row class in CSR. The built task uses 8×8 blocks, each stored in one of five formats ([P5 card](../harness/tasks/p5-mpspmv/authoring/card.md)).
-- **Screens** are the four screening runs of 4 Dec ([`../RESULTS.md` §1](../RESULTS.md#1-what-was-run)). All ran on CPU only.
-- **The twin folder numbers are unrelated to P1–P10.** `p1t`, `p1n`, `p3t`, `p3n`, `p5t`, `p5n`, `p7t` and `p7n` are pilot pairs 1, 3, 5 and 7 of the twin design (the `pair` field in each `task.yaml`). For example, `p5t-pairfields` has nothing to do with P5, and `p7t-spmv` has nothing to do with P7.
+- **The core** is P6 (charge deposition), P7 (sparse triangular solve) and P9 (tile low-rank product), with P1 (Gray-Scott 3D) as the anchor and P5 (mixed-precision matrix-vector product) as the first step for Q1. P2 (uniform-row sparse matrix-vector product), P3 (acoustic leapfrog stencil), P4 (batched small Cholesky), P8 (short-range forces) and P10 (banded integer alignment) are optional and can be cut first ([`PROBLEM_SET.md` §4, item 0](PROBLEM_SET.md#4-design-decisions-taken-in-the-merge-)).
+- **The built P5 (mixed-precision matrix-vector product) differs from Fable's card.** Fable's card chooses precision per row class in CSR. The built task uses 8×8 blocks, each stored in one of five formats ([P5 card](../harness/tasks/p5-mpspmv/authoring/card.md)).
+- **Screens** are the four screening runs of 4 Dec ([`../RESULTS.md` §1](../RESULTS.md#1-how-the-study-works)). All ran on CPU only.
+- **The twin folder numbers are unrelated to P1–P10.** `p1t`, `p1n`, `p3t`, `p3n`, `p5t`, `p5n`, `p7t` and `p7n` are pilot pairs 1, 3, 5 and 7 of the twin design (the `pair` field in each `task.yaml`). For example, `p5t-pairfields` has nothing to do with P5 (mixed-precision matrix-vector product), and `p7t-spmv` has nothing to do with P7 (sparse triangular solve).
 
 ## 3. Built tasks and their versions
 
@@ -70,7 +70,7 @@ Two changes apply to all three tasks between screen 1 and screen 2. Both are har
 - **Score.** Screen 1 counted a regime where the agent was slower than the starter as 1.0. From screen 2, the raw speedups enter the geometric mean, and the lowest regime speedup is shown. The cause was review point X1 (each task card, "Review response").
 - **Carry-over.** From screen 2, the text says that output buffers hold unspecified values on entry, and that memory and threads may be kept between calls but results may not. The harness fills outputs with NaN before every call ([`../CHANGES.md` §2](../CHANGES.md#2-the-v2-harness-a-judge-the-agent-cannot-see)).
 
-### P5 `p5-mpspmv`
+### P5, mixed-precision matrix-vector product (`p5-mpspmv`)
 
 | Version | Screens | What changed from the previous version | Why | Prompt |
 |---|---|---|---|---|
@@ -81,11 +81,11 @@ Two changes apply to all three tasks between screen 1 and screen 2. Both are har
 | | | Some scored calls do a single product (`R = 1`); 5 regimes instead of 4 | Compressing cannot pay over one product, so the agent must notice and not compress ([`../CHANGES.md` §5](../CHANGES.md#5-changes-to-the-tasks-and-why); review 2, defects 1 and 2) | |
 | | | At most 1,024 blocks per block row; every output, unused scales included, must be finite | Review 2, defects 5 and 3 | |
 | | | Score rule and carry-over rule (see above) | Harness changes | |
-| 3 | 4 | Step budget 60 instead of 40. No other change | Screen 4 used 60 steps ([`../RESULTS.md` §1](../RESULTS.md#1-what-was-run)) | [screen 4](../archive/task-text-versions/p5-mpspmv_screen4_prompt.md) |
+| 3 | 4 | Step budget 60 instead of 40. No other change | Screen 4 used 60 steps ([`../RESULTS.md` §1](../RESULTS.md#1-how-the-study-works)) | [screen 4](../archive/task-text-versions/p5-mpspmv_screen4_prompt.md) |
 
 [`../CHANGES.md` §5](../CHANGES.md#5-changes-to-the-tasks-and-why) says "32 products per call". The prompt says only "a few tens". The card records that R went from 32 to 8 in review 1 and back to 32 in review 2.
 
-### P6 `p6-deposit`
+### P6, charge deposition (`p6-deposit`)
 
 | Version | Screens | What changed from the previous version | Why | Prompt |
 |---|---|---|---|---|
@@ -95,9 +95,9 @@ Two changes apply to all three tasks between screen 1 and screen 2. Both are har
 | | | "A missed or duplicated addition always fails" now holds only for the exact-arithmetic inputs, which must also give the same bits on two runs | The old sentence overstated the check (review 2, defect 2) | |
 | | | Score rule and carry-over rule (see above) | Harness changes | |
 
-P6 was not run in screens 3 and 4. [`../CHANGES.md` §5](../CHANGES.md#5-changes-to-the-tasks-and-why) calls the P6 changes "only the wording".
+Charge deposition (P6) was not run in screens 3 and 4. [`../CHANGES.md` §5](../CHANGES.md#5-changes-to-the-tasks-and-why) calls its changes "only the wording".
 
-### P7 `p7-sptrsv`
+### P7, sparse triangular solve (`p7-sptrsv`)
 
 | Version | Screens | What changed from the previous version | Why | Prompt |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ Each pair has a textbook task (`t`) and its twin (`n`, for "novel"). The "what t
 | [`p7n-satrows`](../harness/tasks/p7n-satrows/spec.md) | twin, hard | The same row sums, but the running sum is clamped to `[-tau, tau]` after every entry. | A clamped sum depends on the order of entries, so strided lanes give a wrong result. Lanes must take contiguous pieces of a row and combine them in order. |
 
 Two pilot tasks also exist ([`../harness/tasks/README.md`](../harness/tasks/README.md)):
-- [`gs3d`](../harness/tasks/gs3d/spec.md): v1's 3D Gray-Scott with fixed boundary cells. It has tracks `cpu-cpp`, `cpu-python`, `cuda-cpp`, `cuda-jl` and `triton`; the GPU-language starters are not executed. It is P1 in the current set.
+- [`gs3d`](../harness/tasks/gs3d/spec.md): v1's 3D Gray-Scott with fixed boundary cells. It has tracks `cpu-cpp`, `cpu-python`, `cuda-cpp`, `cuda-jl` and `triton`; the GPU-language starters are not executed. It is P1 (Gray-Scott 3D) in the current set.
 - [`spmv`](../harness/tasks/spmv/spec.md): a repeated CSR product with an alternating source term, `x_new = A x ± beta * b`, applied `steps` times. The harness tests use it.
 
 **Why the design was dropped.** Haiku, Sonnet and Opus ended correct on 83–100% of twins, and twins did not separate the models. Agents read the one changed sentence and adapt. So twins measure whether a model reads the statement, not optimization skill ([`../CHANGES.md` §3](../CHANGES.md#3-first-design-twin-tasks-3-dec-and-why-it-was-dropped)). The folders stay because they are the evidence for this step and the harness tests use them.

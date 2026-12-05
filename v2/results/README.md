@@ -2,12 +2,14 @@
 
 This folder holds the data behind every number in the study, and the scripts that turn it into tables. What the numbers mean is in [`../RESULTS.md`](../RESULTS.md).
 
+The data cover three tasks: P5 (mixed-precision matrix-vector product), P6 (charge deposition) and P7 (sparse triangular solve), plus the earlier twin-design tasks. Every timing was taken during a session, on one laptop with three sessions running at once; none has been re-timed on a quiet machine yet. Read the numbers as screening data, not confirmed results.
+
 | File | What it is |
 |---|---|
 | [`TABLES.md`](TABLES.md) | Every table: per session, per model, per regime, and recall. Generated; do not edit by hand. |
 | `sessions.jsonl` | One line per agent session (151 lines). It records the study, task, model, steps, cost, how the session ended, and every judged submission with its speedups; re-timed results from `akol final-batch` when they exist (none yet). |
 | `recall/` | One folder per recall call (60), each with its `recall.json`. |
-| `p5_kernel_reading.md` | What the best P5 kernel of each screen-4 session actually does, read from its code. |
+| `p5_kernel_reading.md` | What the best kernel of each screen-4 session on P5 (mixed-precision matrix-vector product) actually does, read from its code. |
 | `make_tables.py` | Builds `TABLES.md` from `sessions.jsonl` and `recall/`. |
 | `export_sessions.py` | Builds `sessions.jsonl` from the raw session records, which are not in the repository. |
 
