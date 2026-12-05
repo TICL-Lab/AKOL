@@ -49,7 +49,8 @@ or the tree the build wrote), so a link planted there redirects nothing.
 Both `check` and `evaluate` hold the machine-wide lock (~/.akol/judge.lock):
 no build of one trial overlaps a timed repetition of another. The agent's own
 shell commands (a local build or benchmark) are not under the lock; for
-scored data run one live CPU trial per machine (README).
+scored data run one live CPU trial per machine, which `akol trial` enforces by
+default with the session lock (session_lock.py; README).
 """
 
 from __future__ import annotations
@@ -87,6 +88,14 @@ MACHINE_LOCK = Path.home() / ".akol" / "judge.lock"
 OVERHEAD_SLACK_SECONDS = 0.0005
 # CPU time the stopped child may show during the other's interval (clock grain).
 IDLE_CPU_SLACK_SECONDS = 0.001
+# Languages whose kernels compile at run time (a JIT). For these, each
+# candidate process's first `load` reply and first kernel call are reported as
+# `candidate_jit_seconds`, which the runner leaves out of the agent's
+# wall-time stop (EXPERIMENT_DESIGN §8, "and so is build or JIT time"). It is an
+# upper bound: it also holds the interpreter start and one execution of the
+# kernel. Ahead-of-time languages (C++) report 0: their build is already
+# `build_seconds`.
+JIT_LANGUAGES = frozenset({"Python", "Julia", "Triton"})
 
 
 class LocalCpuBackend:
@@ -161,6 +170,12 @@ class LocalCpuBackend:
     # so a kernel slow only at the measurement sizes cannot widen the stop.
     def _candidate_busy(self) -> float:
         return sum(float(getattr(child, "busy_seconds", 0.0) or 0.0) for child in self._candidates)
+
+    def _candidate_jit_seconds(self) -> float:
+        if self.track.language not in JIT_LANGUAGES:
+            return 0.0
+        return sum(float(getattr(child, "first_load_seconds", None) or 0.0)
+                   + float(getattr(child, "first_kernel_seconds", None) or 0.0) for child in self._candidates)
 
     @contextmanager
     def _measuring(self) -> Iterator[None]:
@@ -693,6 +708,7 @@ class LocalCpuBackend:
         result["end_to_end_seconds"] = time.perf_counter() - started
         result["measurement_seconds"] = self._measure_seconds
         result["measurement_candidate_seconds"] = min(self._measure_candidate_seconds, self._measure_seconds)
+        result["candidate_jit_seconds"] = self._candidate_jit_seconds()
         self._candidates = []
         skipped = result.pop("skipped_after_deadline", [])
         complete = result.pop("deadline_scored_part_complete", True)

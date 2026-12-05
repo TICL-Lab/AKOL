@@ -121,7 +121,30 @@ The evidence is very weak: 1–5 kernels per cell, one old GPU, and some cells u
 
 ## 3. Comparisons between models, per task
 
-These are the numbers behind section 2. All are exploratory: screen 4 compared three model pairs on two tasks (P5 and P7), six comparisons, and no difference survives a correction for six comparisons at this sample size. Comparisons from earlier screens and on P6 are additional and uncorrected.
+These are the numbers behind section 2. All tables are in `results/TABLES.md`.
+
+**The pre-specified test** (`EXPERIMENT_DESIGN.md` §10) is a permutation test with tasks as blocks, one value per block, and Holm correction over the three model pairs.
+- **Within one screen it cannot reach significance.** A screen has at most 3 tasks, so the smallest possible p is 0.25.
+- **Pooled over all 9 task-screen blocks,** Haiku scores below Opus: typical ratio 0.65, Holm p = 0.012. Haiku against Sonnet and Sonnet against Opus both give Holm p = 0.078.
+- **The pooled blocks are not independent tasks.** P5 and P7 recur across screens, with changes between them, on one machine. So even the pooled result is suggestive, not confirmed.
+
+The per-task rank tests below are secondary and descriptive, with Holm-adjusted p in `TABLES.md`. Comparisons from earlier screens and on P6 are additional.
+
+**Against the speed of light** (screen 4, median over sessions of the speed-of-light fraction). The speed of light is computed with every input read once and every output written once per timed call, from the machine's measured peaks.
+- **P5:** Haiku 0.08, Sonnet 0.13, Opus 0.17. The starter is at about 0.02, so the best kernels close only a small part of the gap to the hardware.
+- **P7:** 0.016, 0.029 and 0.030, against about 0.015 for the starter. That is 1–3% of the bound, because the plain flops-and-bytes bound ignores the chain of rows that must wait for one another.
+- **P7 needs its own bound.** As on the GPU (§2.8), it needs a bound that includes its binding limit before its fraction means much.
+- **The peaks are stale.** They come from the 3 Dec calibration, which predates a change to the calibration loops (`OPEN_WORK.md` item 7).
+
+**Cost** (screens 1–4, dollars per session that ended with a correct kernel). Per-screen tokens and time to the first correct version are in Tables k.C.
+
+| Task | Haiku | Sonnet | Opus |
+|---|---|---|---|
+| P5 | $0.09 | $1.62 | $2.96 |
+| P6 | $0.06 | $1.17 | $2.59 |
+| P7 | $0.07 | $1.30 | $2.70 |
+
+Opus costs 30–40× more than Haiku per correct session. On P5 its typical score is 1.5× Haiku's.
 
 **P5, mixed-precision matrix-vector product.** Opus scored above Haiku in every screen that ran it (screens 1, 2 and 4).
 - In screen 4, all four Opus sessions (6.7–7.7×) beat all four Haiku sessions (3.5–4.5×): p = 0.029.
@@ -138,7 +161,7 @@ These are the numbers behind section 2. All are exploratory: screen 4 compared t
 
 ## 4. Limits
 
-- **Small samples, many comparisons.** At most 4 sessions per model and task; six comparisons; no correction survives.
+- **Small samples, few tasks.** At most 4 sessions per model and task, and at most 3 tasks per screen. So the pre-specified test cannot reach significance within a screen, and the pooled test reuses the same tasks.
 - **Shared noise.** Three sessions ran at once on one laptop, so timing noise may be shared between sessions. The rank test assumes it is not.
 - **Changing conditions.** Task versions, step budgets and harness copies differ between screens 1–3 and screen 4. In screen 1, the score shown to agents counted a regime slower than the starter as 1.0; the tables recompute screen 1 without that floor.
 - **Recognisable regimes.** An agent could tell P7's regime, and P6's few-particles regime, from the input sizes alone, without analysing the data (`OPEN_WORK.md` item 10).
@@ -154,9 +177,9 @@ These are the numbers behind section 2. All are exploratory: screen 4 compared t
 
 **What is needed to turn this into results:**
 1. **A confirmatory CPU run.**
-   - Name one comparison per task before the run, for example Opus against Haiku on each task. Correct over those (Bonferroni, α = 0.025 each), and report all other comparisons as exploratory.
-   - Use 6 sessions per model and task. This is a heuristic, not a power analysis: at α = 0.025, 5 against 5 tolerates at most one out-of-order pair (p = 0.016), while 6 against 6 tolerates three (p = 0.015).
-   - Run one session at a time on a quiet machine (`SERIAL=1`, `CONTRIBUTING.md`), with 60–80 steps.
+   - The primary test is the design's: a permutation test with tasks as blocks, with Holm correction (`DESIGN.md` §5). With 3 tasks its smallest possible p is 0.25, so it cannot confirm anything. Either the confirmatory run needs many more tasks (about 8 or more blocks, for a smallest possible p of 0.008 or less), or the per-task rank test must be named the primary test as a recorded change to the design. **This is a decision for the PI** (`OPEN_WORK.md` item 19).
+   - Use 6 sessions per model and task. This is a heuristic, not a power analysis: for the per-task rank test at α = 0.025, 5 against 5 tolerates at most one out-of-order pair (p = 0.016), while 6 against 6 tolerates three (p = 0.015).
+   - Run one session at a time on a quiet machine (the default of `scripts/run_screen.sh`, `CONTRIBUTING.md`), with 60–80 steps.
    - Re-time the final kernels with `akol final-batch`, and time the experts under the same conditions.
    - First close `OPEN_WORK.md` items 1, 6, 7 and 18, plus 11 if a fraction of the expert is reported.
 2. **More tasks** that test judgment and structure. Seven are designed but not built (`problems/README.md`).

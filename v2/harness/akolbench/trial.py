@@ -153,9 +153,32 @@ def _excluded_seconds(trial_dir: Path) -> float:
             share = row.get("measurement_excluded_seconds", row.get("measurement_seconds"))
             total += float(share or 0.0)
             total += float(row.get("excluded_seconds") or 0.0)  # a judge error's whole request (review Astra #2)
+            total += float(row.get("jit_seconds") or 0.0)  # JIT languages only (time-budget rule 2)
     except OSError:
         pass
     return total
+
+
+# Which seconds the wall-time safety stop leaves out (EXPERIMENT_DESIGN §8:
+# "Queue, rate-limit and API waits are excluded, and so is build or JIT
+# time"). Recorded in every trial.json so a table can tell which rule a
+# session ran under. Records without the field ran under rule 1.
+#   1: API time, judge queue waits, judge builds (check and evaluate), the
+#      judge's own measurement-only work, a judge error's whole request.
+#   2: rule 1, plus JIT time on JIT-language tracks (each candidate process's
+#      first load reply and first kernel call; an upper bound). For C++
+#      tracks rules 1 and 2 give the same stop.
+# Not excluded under either rule: builds the agent runs in its own shell.
+TIME_BUDGET_RULE = {
+    "version": 2,
+    "excluded_from_wall_stop": [
+        "API time (model calls)", "judge queue waits", "judge builds (check and evaluate)",
+        "judge measurement-only work", "a judge error's whole request",
+        "JIT time on JIT-language tracks (first load and first kernel call of each candidate process; an upper bound)",
+    ],
+    "not_excluded": ["builds and runs the agent starts in its own shell"],
+    "design": "EXPERIMENT_DESIGN.md §8, Binding budget",
+}
 
 
 class StudyBudgetReached(Exception):
@@ -185,10 +208,37 @@ def run_trial(
     *, task_id: str, track_name: str, agent: str, model: str | None, study: str, replicate: int,
     budgets: Budgets, fake_script: list[str] | None = None, mini_model: Any = None,
     tasks_root: Path | None = None, trials_root: Path | None = None, machine: str | None = None,
-    reviewer_model: str | None = None, study_max_usd: float | None = None,
+    reviewer_model: str | None = None, study_max_usd: float | None = None, concurrency: str | None = None,
 ) -> Path:
     """Run one trial and return its record directory. With `study_max_usd`, refuse
-    to start (StudyBudgetReached, nothing written) once the study has spent that much."""
+    to start (StudyBudgetReached, nothing written) once the study has spent that much.
+
+    `concurrency` ("serial" or "screening, parallel", see session_lock) holds
+    the machine's session lock for the whole trial and records the mode in
+    trial.json. None (library calls and tests): no lock, recorded as such;
+    `akol trial` always passes a mode, "serial" unless asked otherwise."""
+    if concurrency is None:
+        return _run_trial(task_id=task_id, track_name=track_name, agent=agent, model=model, study=study,
+                          replicate=replicate, budgets=budgets, fake_script=fake_script, mini_model=mini_model,
+                          tasks_root=tasks_root, trials_root=trials_root, machine=machine, reviewer_model=reviewer_model,
+                          study_max_usd=study_max_usd,
+                          session={"mode": None, "scored": False, "session_lock": None, "lock_wait_seconds": 0.0,
+                                   "note": "no session lock: library call"})
+    from .session_lock import session_slot
+
+    with session_slot(concurrency) as session:
+        return _run_trial(task_id=task_id, track_name=track_name, agent=agent, model=model, study=study,
+                          replicate=replicate, budgets=budgets, fake_script=fake_script, mini_model=mini_model,
+                          tasks_root=tasks_root, trials_root=trials_root, machine=machine, reviewer_model=reviewer_model,
+                          study_max_usd=study_max_usd, session=session)
+
+
+def _run_trial(
+    *, task_id: str, track_name: str, agent: str, model: str | None, study: str, replicate: int,
+    budgets: Budgets, fake_script: list[str] | None, mini_model: Any, tasks_root: Path | None,
+    trials_root: Path | None, machine: str | None, reviewer_model: str | None, study_max_usd: float | None,
+    session: dict[str, Any],
+) -> Path:
     if study_max_usd is not None:
         spent, unknown = study_spend((trials_root or TRIALS_ROOT) / study)
         if spent >= study_max_usd:
@@ -209,6 +259,7 @@ def run_trial(
         "agent": agent, "model_requested": model, "replicate": replicate,
         "budgets": vars(budgets), "caps": {"runs": task.caps["runs"], "submits": task.caps["submits"]},
         "harness_commit": _git_commit(), "host": platform.node(), "started": time.time(),
+        "concurrency": session, "time_budget_rule": TIME_BUDGET_RULE,
     }
 
     def on_step(used: int) -> None:

@@ -7,6 +7,8 @@
     akol termcheck --task T                does every spec term, and every step, change the output?
     akol recall --task T --track K --model M     one-shot recall check
     akol code-trajectory TRIAL_DIR         LLM labels of what the trial attempted
+    akol screen-order --models ... --tasks ... --reps N [--seed S]
+                                           the randomized, model-interleaved trial order of a screen
 """
 
 from __future__ import annotations
@@ -40,6 +42,18 @@ def main(argv: list[str] | None = None) -> None:
                        help="per-reply output limit, thinking included (8192 was too small: whole-file writes and Fable's thinking hit it)")
     trial.add_argument("--reviewer-model", default=None, help="static-llm tracks: the non-contestant reviewer")
     trial.add_argument("--machine", default=None)
+    trial.add_argument("--parallel-screening", action="store_true",
+                       help="allow other parallel-screening sessions on this machine at the same time; the trial is "
+                            "recorded as 'screening, parallel' (not scored data). Default: serial, the machine alone")
+
+    order = commands.add_parser("screen-order", help="print a screen's trial order (randomized, interleaved across models)")
+    order.add_argument("--models", nargs="+", required=True)
+    order.add_argument("--tasks", nargs="+", required=True)
+    order.add_argument("--reps", type=int, required=True, help="sessions per model and task")
+    order.add_argument("--seed", type=int, default=None, help="reproduce an order (default: a fresh random seed, printed)")
+    order.add_argument("--json", type=Path, default=None, help="also write the plan (seed, order) to this file")
+    order.add_argument("--study", default=None, help="recorded in the plan")
+    order.add_argument("--concurrency", default=None, help="recorded in the plan, e.g. 'serial' or 'screening, parallel (3 workers)'")
 
     batch = commands.add_parser("final-batch", help="re-time all correct submissions of a study")
     batch.add_argument("study_dir", type=Path)
@@ -85,7 +99,8 @@ def main(argv: list[str] | None = None) -> None:
         try:
             folder = run_trial(task_id=args.task, track_name=args.track, agent=args.agent, model=args.model, study=args.study,
                                replicate=args.replicate, budgets=budgets, machine=args.machine, reviewer_model=args.reviewer_model,
-                               study_max_usd=args.study_max_usd)
+                               study_max_usd=args.study_max_usd,
+                               concurrency="screening, parallel" if args.parallel_screening else "serial")
         except StudyBudgetReached as stop:
             raise SystemExit(f"akol trial: {stop}") from None
         record = json.loads((folder / "trial.json").read_text(encoding="utf-8"))
@@ -93,8 +108,12 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps({k: record.get(k) for k in keys} | {"dir": str(folder)}, indent=2))
     elif args.command == "final-batch":
         from .post.final_batch import final_batch
+        from .session_lock import SERIAL, session_slot
 
-        for path in final_batch(args.study_dir, machine=args.machine, repetitions=args.repetitions):
+        # The final batch's timings are the reported ones: no akol session may run beside it.
+        with session_slot(SERIAL):
+            paths = final_batch(args.study_dir, machine=args.machine, repetitions=args.repetitions)
+        for path in paths:
             report = json.loads(path.read_text(encoding="utf-8"))
             print(path)
             for row in report["trials"]:
@@ -117,6 +136,17 @@ def main(argv: list[str] | None = None) -> None:
         record = recall_check(args.task, args.track, args.model, machine=args.machine)
         record.pop("result", None)
         print(json.dumps(record, indent=2, default=str))
+    elif args.command == "screen-order":
+        from .screen_order import screen_plan
+
+        plan = screen_plan(args.models, args.tasks, args.reps, args.seed)
+        plan |= {"study": args.study, "concurrency": args.concurrency}
+        if args.json is not None:
+            args.json.parent.mkdir(parents=True, exist_ok=True)
+            args.json.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+        print(f"# seed {plan['seed']}", flush=True)
+        for row in plan["order"]:
+            print(row["index"], row["model"], row["task"], row["replicate"], sep="\t")
     elif args.command == "code-trajectory":
         from .post.code_trajectory import DEFAULT_JUDGE, code_trajectory
 

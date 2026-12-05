@@ -157,3 +157,14 @@ No new sessions were run. The work closed gaps that the screens and reviews had 
 - **The acceptance gates were recorded** in each task's `authoring/card.md`. P5 (matrix-vector product) fails S3, the recall gate: a single call with no tools gets too much of the gain. This is now an open decision (`OPEN_WORK.md` item 18).
 
 These changes were reviewed four times; the last review passed at 7/10 (`reviews/README.md`).
+
+**Design decisions applied (5 Dec).** An audit compared every design decision with the branch (`OPEN_WORK.md`, Done).
+- **Speed-of-light formulas.** P5 and P7 now follow `EXPERIMENT_DESIGN.md` §4.3: compulsory bytes over the whole timed call, and a division weighted 4 flops.
+  - The matrix is counted once per call instead of once per product or solve. P7 adds its n×R divisions. Vectors that are new in each product or solve (z, y, xs) are counted per product or solve.
+  - Speed-of-light fractions of screens 1–4 were recomputed offline from the raw records, with the peaks each session used. The old values are kept as `*_recorded` in `results/sessions.jsonl`.
+  - The 28 sessions above 1 (27 flagged) drop to none.
+  - Future runs need a new study ID, because agents see the speed-of-light fraction.
+- **Reporting.** The tables now report time, speed-of-light fraction, cost and tokens, with 95% bootstrap intervals and fast_p. The pre-specified test (tasks as blocks, Holm correction) replaces uncorrected per-task tests as the primary analysis; the per-task tests stay as secondary.
+- **Harness.** Trial order is randomised. One session at a time is the default, under a session lock. JIT time is left out of the agent's wall-time limit.
+- **Published design restored.** Three points in `DESIGN.md` had drifted from the design with no recorded decision: the speed-of-light measurement, the primary test, and the H200 as the target GPU. They now follow it again.
+

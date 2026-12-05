@@ -3,7 +3,7 @@
 Usage: python3 make_tables.py
 sessions.jsonl is produced from the raw trial records by export_sessions.py.
 """
-import glob, json, math, statistics
+import glob, json, math, random, statistics
 from collections import defaultdict
 from pathlib import Path
 
@@ -65,8 +65,55 @@ def load(study):
         r = best.get("regime_speedups") if best else None
         rows.append(dict(task=t["task"], model=t["model"], rep=t["replicate"],
                          steps=t["steps"], cost=t["cost_usd"], term=t["termination"],
-                         nsub=len(subs), nok=len(ok), regimes=r, gm=gm(r) if r else None))
+                         nsub=len(subs), nok=len(ok), regimes=r, gm=gm(r) if r else None,
+                         best=best, session=t))
     return rows
+
+
+def holm(ps):
+    """Holm step-down adjusted p-values, in the order given."""
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    adj, running = [0.0] * len(ps), 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (len(ps) - rank) * ps[i]))
+        adj[i] = running
+    return adj
+
+
+def boot_ci(xs, resamples=10000, seed=0):
+    """95% percentile bootstrap interval of the median (fixed seed, so TABLES.md is reproducible)."""
+    if len(xs) < 2:
+        return None
+    rng = random.Random(seed)
+    meds = sorted(statistics.median(rng.choices(xs, k=len(xs))) for _ in range(resamples))
+    return meds[int(0.025 * resamples)], meds[int(0.975 * resamples) - 1]
+
+
+def med_ci(xs, f="{:.2f}"):
+    if not xs:
+        return "–"
+    ci = boot_ci(xs)
+    return f.format(statistics.median(xs)) + (f" [{f.format(ci[0])}, {f.format(ci[1])}]" if ci else "") + f" (n={len(xs)})"
+
+
+def sign_flip_p(diffs):
+    """Exact two-sided permutation p of sum(diffs) = 0, swapping the two models' labels
+    within each block independently (2^blocks equally likely sign patterns)."""
+    from itertools import product
+    obs = abs(sum(diffs))
+    pats = list(product((1, -1), repeat=len(diffs)))
+    return sum(abs(sum(s * d for s, d in zip(p, diffs))) >= obs - 1e-12 for p in pats) / len(pats)
+
+
+def harness_score(r):
+    # The design's trial score (EXPERIMENT_DESIGN.md section 10): max(1, regime score); a fail is 1.
+    return max(1.0, r["gm"]) if r["gm"] else 1.0
+
+
+def best_regimes(r):
+    """Per-regime rows (times, SOL) of the session's best correct submission, if exported."""
+    rs = (r.get("best") or {}).get("regimes") or []
+    return [x for x in rs if x.get("candidate_median_s") and x.get("correct") is not False]
 
 
 def fmt(x):
@@ -127,6 +174,154 @@ def retimed_tables(sc):
         w("*Re-timed median regime score:* " + ("; ".join(parts) or "none") + (f"; {left} session(s) without a valid time." if left else "."))
         w("")
 
+FAST_P = [1, 1.5, 2, 3]
+BLOCKS = []  # (screen key, task, {model: [harness scores]}) for the model-contrast test
+
+
+def new_screen_tables(sc, rows):
+    """Time and SOL fraction, cost, and fast_p tables of one screen (decisions of 5 Dec)."""
+    k = sc["key"]
+    tasks = sorted({r["task"] for r in rows})
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["task"], r["model"])].append(r)
+    for task in tasks:
+        BLOCKS.append((k, task, {m: [harness_score(r) for r in by[(task, m)]] for m in MODELS if by[(task, m)]}))
+
+    # (a) time and SOL fraction, next to the regime score
+    if any(best_regimes(r) for r in rows):
+        w(f"**Table {k}.S. Speed, time and speed-of-light fraction per model and task (median, 95% bootstrap interval, n sessions).** "
+          "Regime score: as in Table " + k + ".1 (geometric mean of the regime speedups over the starter; a session without a correct submission counts as 1.00). "
+          "Time: geometric mean over the regimes of the best correct submission's median time, in milliseconds (lower is better). "
+          "SOL fraction: speed-of-light time divided by that time, geometric mean over the regimes (1.0 would mean the kernel runs at the machine's measured peak flop rate or memory bandwidth, whichever limits the task; higher is better). "
+          "The speed-of-light time is recomputed with the corrected formulas of 5 Dec (every input read once and every output written once per timed call; a division counts as 4 flops) and the peaks the session used. "
+          "Time and SOL fraction are over the sessions that ended with a correct submission only, so they describe successful sessions. "
+          "Starter SOL fraction: the same for the starter kernel, timed in the same evaluations. "
+          "Intervals: 10,000 bootstrap resamples of the sessions, seed 0. With 2-4 sessions per cell an interval is little more than the range of the sessions; read them as a rough spread, not as firm bounds.")
+        w("")
+        w("| Task | Model | Correct / sessions | Regime score | Time (ms) | SOL fraction | Starter SOL fraction |")
+        w("|---|---|---|---|---|---|---|")
+        for task in tasks:
+            for m in MODELS:
+                v = by[(task, m)]
+                if not v:
+                    continue
+                score = [r["gm"] or 1.0 for r in v]
+                ok = [best_regimes(r) for r in v if best_regimes(r)]
+                t_ms = [gm([x["candidate_median_s"] * 1e3 for x in rs]) for rs in ok]
+                sol = [gm([x["sol_fraction"] for x in rs]) for rs in ok if all(x.get("sol_fraction") for x in rs)]
+                base = [gm([x["sol_s"] / x["baseline_median_s"] for x in rs]) for rs in ok
+                        if all(x.get("sol_s") and x.get("baseline_median_s") for x in rs)]
+                w(f"| {TASKNAME[task]} | {MNAME[m]} | {sum(1 for r in v if r['gm'])} / {len(v)} | {med_ci(score)} | "
+                  f"{med_ci(t_ms, '{:.1f}')} | {med_ci(sol, '{:.3f}')} | {med_ci(base, '{:.3f}')} |")
+        w("")
+        for task in tasks:
+            names = []
+            for r in rows:
+                if r["task"] == task:
+                    for x in best_regimes(r):
+                        if x["name"] not in names:
+                            names.append(x["name"])
+            if not names:
+                continue
+            label = {"timed": sc["regimes"][task][0]}
+            w(f"**Table {k}.S.{task[:2].upper()}. {TASKNAME[task]}: median time in milliseconds per regime, with the median SOL fraction in brackets.** "
+              "Per model, the median over sessions with a correct submission (n in the last column) of the best correct submission's median time in each regime. "
+              "Starter: the median over the same evaluations of the starter's time; the starter is the same code in every row, so differences in its row come from the inputs drawn and from machine load.")
+            w("")
+            w("| Model | " + " | ".join(label.get(n, n) for n in names) + " | n |")
+            w("|---|" + "---|" * len(names) + "---|")
+            starter = defaultdict(list)
+            for m in MODELS:
+                regs = [best_regimes(r) for r in by[(task, m)] if best_regimes(r)]
+                if not regs:
+                    continue
+                cells = []
+                for n in names:
+                    xs = [x for rs in regs for x in rs if x["name"] == n]
+                    starter[n] += [x["baseline_median_s"] for x in xs if x.get("baseline_median_s")]
+                    t = [x["candidate_median_s"] * 1e3 for x in xs]
+                    f = [x["sol_fraction"] for x in xs if x.get("sol_fraction")]
+                    cells.append(f"{statistics.median(t):.1f} ({statistics.median(f):.3f})" if t and f else (f"{statistics.median(t):.1f}" if t else "–"))
+                w(f"| {MNAME[m]} | " + " | ".join(cells) + f" | {len(regs)} |")
+            w("| Starter | " + " | ".join(f"{statistics.median(starter[n]) * 1e3:.1f}" if starter[n] else "–" for n in names) + " | |")
+            w("")
+
+    # (b) cost
+    if any(r["session"].get("tokens") for r in rows):
+        w(f"**Table {k}.C. Cost per model and task.** Dollars are list price times the tokens counted in the session (the price table in `harness/akolbench/models.yaml`; its cache-read and cache-write prices are assumed at 0.1x and 1.25x the input price), not an invoice. "
+          "Tokens: median per session, in thousands; input = uncached input tokens; reasoning tokens are part of the output count (the dollar figures match without adding them). "
+          "$ per correct session = all dollars spent on the cell divided by the number of sessions that ended with a correct submission (failed sessions are paid for too). "
+          "First correct = the first `run` or `submit` that passed the hidden correctness check: median agent step, median minutes of wall time since the session started (three sessions shared the machine, and wall time includes waiting for the judge), and median dollars spent until then; over the sessions that had one (n).")
+        w("")
+        w("| Task | Model | Sessions | Total $ | Median $ per session | $ per correct session | Input (k) | Cache read (k) | Cache write (k) | Output (k) | Reasoning (k) | First correct: step | minutes | $ | n |")
+        w("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for task in tasks:
+            for m in MODELS:
+                v = by[(task, m)]
+                if not v:
+                    continue
+                cost = [r["cost"] for r in v]
+                nok = sum(1 for r in v if r["gm"])
+                tok = lambda key: f"{statistics.median([(r['session'].get('tokens') or {}).get(key) or 0 for r in v]) / 1e3:{'.1f' if key == 'input' else '.0f'}}"
+                fc = [r["session"]["first_correct"] for r in v if r["session"].get("first_correct")]
+                step = f"{statistics.median([f['agent_step'] for f in fc]):.0f}" if fc else "–"
+                mins = f"{statistics.median([f['elapsed_s'] / 60 for f in fc]):.1f}" if fc else "–"
+                usd = [f["cost_usd"] for f in fc if f.get("cost_usd") is not None]
+                w(f"| {TASKNAME[task]} | {MNAME[m]} | {len(v)} | {sum(cost):.2f} | {statistics.median(cost):.2f} | "
+                  + (f"{sum(cost) / nok:.2f}" if nok else "no correct session") + " | "
+                  + " | ".join(tok(key) for key in ("input", "cache_read", "cache_write", "output", "reasoning"))
+                  + f" | {step} | {mins} | " + (f"{statistics.median(usd):.2f}" if usd else "–") + f" | {len(fc)} |")
+        w("")
+
+    # (c) fast_p
+    w(f"**Table {k}.F. fast_p: share of sessions that ended with a correct submission faster than p times the starter.** "
+      "Faster = regime score (geometric mean of the regime speedups of the best correct submission) above p; every session counts in the denominator, a failed one as not faster. "
+      "p = 1 is the share that beat the starter at all. Same measure as KernelBench's fast_p, on the regime score. Shares out of 2-4 sessions move in steps of 25-50%.")
+    w("")
+    w("| Task | Model | " + " | ".join(f"p = {p:g}" for p in FAST_P) + " |")
+    w("|---|---|" + "---|" * len(FAST_P))
+    for task in tasks:
+        for m in MODELS:
+            v = by[(task, m)]
+            if v:
+                w(f"| {TASKNAME[task]} | {MNAME[m]} | " + " | ".join(
+                    f"{sum(1 for r in v if r['gm'] and r['gm'] > p)}/{len(v)}" for p in FAST_P) + " |")
+    w("")
+
+
+def contrast_tables():
+    """The design's pre-specified model test: within-block permutation, tasks as blocks, Holm over model pairs."""
+    if not BLOCKS:
+        return
+    w("## Model contrasts: the pre-specified test")
+    w("")
+    w("EXPERIMENT_DESIGN.md section 10 fixes the test of model differences before the data: a permutation test with tasks as blocks and a Holm correction. "
+      "Here each block is one task in one screen. Its value for a model is the mean log harness score of that model's sessions on that task (harness score = max(1, regime score), a failed session counts as 1, as the design specifies). "
+      "For two models, d = the difference of these means in each block; the test statistic is the sum of d over the blocks. "
+      "Under no model difference the two labels are exchangeable within a block, so each block's d may flip sign: the p-value is the share of all 2^blocks sign patterns whose |sum| is at least the observed one (exact, two-sided). "
+      "Holm-adjusted p-values correct for the three model pairs within each set of blocks (each screen, and the pooled set). "
+      "How firm: the smallest possible p is 2 / 2^blocks (0.5 with 2 blocks, 0.25 with 3), so a single screen can never reach 0.05. "
+      "The pooled table uses every task of every screen as a block; its blocks are not independent tasks (P5 and P7 recur across screens, with changes between them, on the same machine), so its p-values are optimistic. "
+      "Ratio = exp(mean d), the typical factor by which the first model's score exceeds the second's.")
+    w("")
+    families = [(f"Screen {key}", [b for b in BLOCKS if b[0] == key]) for key in dict.fromkeys(b[0] for b in BLOCKS)]
+    families.append(("All screens pooled", BLOCKS))
+    w("| Blocks | Pair | Number of blocks | Ratio | p | Holm p | Smallest possible p |")
+    w("|---|---|---|---|---|---|---|")
+    for title, blocks in families:
+        res = []
+        for i, m1 in enumerate(MODELS):
+            for m2 in MODELS[i + 1:]:
+                d = [statistics.fmean(map(math.log, b[2][m1])) - statistics.fmean(map(math.log, b[2][m2]))
+                     for b in blocks if m1 in b[2] and m2 in b[2]]
+                if d:
+                    res.append((f"{MNAME[m1].split()[0]} vs {MNAME[m2].split()[0]}", d, sign_flip_p(d)))
+        for (name, d, p), h in zip(res, holm([r[2] for r in res])):
+            w(f"| {title} | {name} | {len(d)} | {math.exp(statistics.fmean(d)):.2f} | {p:.3f} | {h:.3f} | {2 / 2 ** len(d):.3f} |")
+    w("")
+
+
 w("# AKOL screening results: all tables")
 w("")
 RETIMED = [s for s in SESSIONS if s.get("retimed") and s["retimed"].get("status") in ("ok", "failed")]
@@ -156,6 +351,10 @@ w("| Harness score | What the harness itself reports: max(1, speedup) for a task
 w("| Min | The slowest regime of that submission (the regime the agent handled worst). |")
 w("| fail | The session ended with no correct submission. Counted as 1.00 (the starter) in medians, and ranked lowest in the rank tests. |")
 w("| Submissions (correct) | Scored submissions the agent made (cap 5), and how many passed the hidden correctness check. |")
+w("| Time | Median wall time of one timed call of a kernel (5 interleaved repetitions in one evaluation), from the judge process. |")
+w("| SOL fraction | Speed-of-light time divided by the kernel's time. Speed-of-light time = max(flops / peak flop rate, compulsory bytes / memory bandwidth) for the whole timed call: every input read once, every output written once, a division counted as 4 flops; peaks measured on this laptop by `akol calibrate` (3 Dec). 1.0 = at the measured peak; it is a reference, not a hard bound. Recomputed on 5 Dec for P5 and P7, whose formulas until then counted the matrix once per product or solve (see `../CHANGES.md`). |")
+w("| fast_p | Share of sessions that ended with a correct submission whose regime score is above p (faster than p times the starter). |")
+w("| First correct | The first `run` or `submit` of a session that passed the hidden correctness check. |")
 w("| Expert | Our own reference solution, timed on the same laptop while the task was built, with other work running, not under screening conditions. |")
 w("")
 w("### Regimes")
@@ -267,7 +466,7 @@ for sc in SCREENS:
                 w(head + " | ".join("–" for _ in range(nreg)) + " | fail | – |")
         w("")
         j += 1
-    w(f"**Summary, screen {k} (computed).** Median and range of the session scores; p = exact two-sided Mann-Whitney test between two models on the regime scores, with a fail ranked lowest (not corrected for multiple comparisons; the smallest possible p is 0.333 with 2 sessions per model, 0.100 with 3 and 0.029 with 4). What these numbers mean is discussed in `../RESULTS.md`.")
+    w(f"**Summary, screen {k} (computed; secondary and descriptive).** Median and range of the session scores; p = exact two-sided Mann-Whitney test between two models on the regime scores within one task, with a fail ranked lowest; in brackets the Holm-adjusted p over the model pairs of that task. These per-task tests are descriptive only: the pre-specified test of model differences is the within-task permutation test in the section *Model contrasts* below. The smallest possible p is 0.333 with 2 sessions per model, 0.100 with 3 and 0.029 with 4. What these numbers mean is discussed in `../RESULTS.md`.")
     w("")
     for task in sorted({r["task"] for r in rows}):
         parts = []
@@ -275,13 +474,15 @@ for sc in SCREENS:
             if (task, m) in meds:
                 med, vals, _ = meds[(task, m)]
                 parts.append(f"{MNAME[m].split()[0]} {med:.2f} ({min(vals):.2f}-{max(vals):.2f}, n={len(vals)})")
-        tests = []
+        pairs = []
         for i, m1 in enumerate(MODELS):
             for m2 in MODELS[i + 1:]:
                 if (task, m1) in meds and (task, m2) in meds:
                     a, b = meds[(task, m1)][2], meds[(task, m2)][2]
                     sep = " (no overlap)" if min(a) > max(b) or min(b) > max(a) else ""
-                    tests.append(f"{MNAME[m1].split()[0]} vs {MNAME[m2].split()[0]} p = {mann_whitney_p(a, b):.3f}{sep}")
+                    pairs.append((f"{MNAME[m1].split()[0]} vs {MNAME[m2].split()[0]}", mann_whitney_p(a, b), sep))
+        adj = holm([p for _, p, _ in pairs])
+        tests = [f"{name} p = {p:.3f} (Holm {h:.3f}){sep}" for (name, p, sep), h in zip(pairs, adj)]
         w(f"- {TASKNAME[task]}: " + "; ".join(parts) + ". " + "; ".join(tests) + ".")
     w("")
     # Where the Opus-Haiku gap comes from: per regime, the ratio of geometric means and its share of the total log gap.
@@ -302,7 +503,10 @@ for sc in SCREENS:
         w("| " + " | ".join(f"{math.exp(g):.2f}x ({100 * g / total:.0f}%)" for g in gaps) + " |")
         w("")
 
+    new_screen_tables(sc, rows)
     retimed_tables(sc)
+
+contrast_tables()
 
 # recall
 w("## One-shot recall: one model call, no tools, no testing")

@@ -52,13 +52,23 @@ sizes:
 # "prepare or not" flips).
 scored_regimes: [uniform, loud, tight, decay_r1]
 
-# Reference work: float64 storage. Per product: the matrix values (8 per
-# entry), block columns (4 per 64 entries), x read per block (in cache, not
-# counted), z read and y written (16 per row). Export: 16 per block.
-# `entries` = 64 * blocks, `n` = 8 * nbr (dims from oracle.py).
+# Speed-of-light reference over the WHOLE timed call (EXPERIMENT_DESIGN.md
+# section 4.3: flops with div = 4, sqrt = 4, exp/log/pow = 8 flop-equivalents;
+# compulsory bytes = every input read once, every output written once).
+# Bytes: val (8 per entry), block_col (4 per block), block_ptr
+# (8 * (nbr + 1)), z read (8 * n per product), y written (8 * n per
+# product), fmt written (16 per block); tau (8 bytes) is left out. The
+# matrix is counted ONCE: re-reading it in every product is a choice of the
+# kernel (compressing or blocking several products avoids it), not
+# compulsory traffic. Until 5 Dec the matrix terms were multiplied by R,
+# which made legal kernels look faster than the bound (23 flagged sessions).
+# Flops, from oracle.reference: 2 per stored entry per product, plus the
+# vector update x_{k+1} = 0.5 z + 0.5 sign(y) (3 per row, products 2..R).
+# No division, square root or transcendental. `entries` = 64 * nblocks,
+# `n` = 8 * nbr (dims from oracle.py).
 sol:
-  flops: "2 * entries * R"
-  bytes: "(8 * entries + 4 * nblocks + 16 * n) * R + 16 * nblocks"
+  flops: "2 * entries * R + 3 * n * (R - 1)"
+  bytes: "8 * entries + 20 * nblocks + 8 * (nbr + 1) + 16 * n * R"
 
 caps:
   runs: 10

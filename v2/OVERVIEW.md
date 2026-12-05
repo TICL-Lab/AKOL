@@ -50,7 +50,7 @@ Screening ran 75 sessions on Haiku, Sonnet and Opus 5.5: three early screens wit
 
 ## Limitations and next steps
 
-- **Small samples, many comparisons.** At most 4 sessions per model and task. With six comparisons in screen 4 (three pairs of models on P5 and P7), no difference survives a correction for multiple comparisons. A confirmatory run needs 6 sessions per model and task, run one at a time on a quiet machine, with one comparison per task named in advance.
+- **Small samples, few tasks.** At most 4 sessions per model and task, and at most 3 tasks per screen. The design's pre-specified test uses tasks as blocks, so it cannot reach significance within one screen. Pooled over all screens it puts Haiku below Opus (Holm p = 0.012), but the pooled blocks reuse the same tasks. A confirmatory run needs more tasks, or a recorded decision to make the per-task rank test primary.
 - **Noisy timings.** Three sessions shared one laptop, and no number has been re-timed on a quiet machine.
 - **Recall.** By the study's own acceptance rule, P5 (matrix-vector product) fails the recall gate (Sonnet gets about 0.7 of the expert's gain in one regime from a single call); whether to harden, keep or drop it is open. Opus mostly cannot be measured in a single call: 7 of its 9 replies hit the output limit while still reasoning, before any code (6 at 16,000 tokens; at 32,000, one of two calls was cut off and the other was wrong).
 - **Regime recognition.** An agent can tell the regime of P7 (triangular solve) from the input sizes alone, and the few-particles regime of P6 (charge deposition) from its particle count.

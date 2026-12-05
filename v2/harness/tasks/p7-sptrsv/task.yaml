@@ -71,13 +71,22 @@ sizes:
 # correctness in every regime.
 scored_regimes: [hubs, mesh, chain, wide_r1]
 
-# Reference work, per solve (R of them): every stored entry is read once
-# (val 8 + col 4 bytes) and used in one multiply-add; row_ptr, b and x once
-# (the matrix is larger than the caches at the timed size, so it is re-read
-# by every solve).
+# Speed-of-light reference over the WHOLE timed call (EXPERIMENT_DESIGN.md
+# section 4.3: flops with div = 4, sqrt = 4, exp/log/pow = 8 flop-equivalents;
+# compulsory bytes = every input read once, every output written once).
+# Bytes: val and col_idx (12 per stored entry), row_ptr (8 * (nrows + 1)),
+# b read (8 * nrows), x written (8 * nrows), z read and xs written
+# (8 * m each per solve, m = (nrows + 3) // 4 chain rows). The matrix is
+# counted ONCE: re-reading it in every solve is a choice of the kernel, not
+# compulsory traffic. Until 5 Dec the matrix terms were multiplied by R,
+# which made legal kernels look faster than the bound (4 flagged sessions).
+# Flops per solve, from oracle.Solver.solve and step_rhs: one multiply and
+# one add per off-diagonal entry (2 * (nnz - nrows)), one division per row
+# (weight 4: 4 * nrows), and the chain-row right-hand side (2 per chain row
+# for the first solve, 4 for the others).
 sol:
-  flops: "2 * nnz * R"
-  bytes: "(12 * nnz + 8 * (nrows + 1) + 16 * nrows) * R"
+  flops: "(2 * (nnz - nrows) + 4 * nrows + 4 * ((nrows + 3) // 4)) * R - 2 * ((nrows + 3) // 4)"
+  bytes: "12 * nnz + 8 * (nrows + 1) + 16 * nrows + 16 * ((nrows + 3) // 4) * R"
 
 caps:
   runs: 10

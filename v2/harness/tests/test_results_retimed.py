@@ -103,6 +103,14 @@ def test_tables_without_retimed_data_are_unchanged(tmp_path):
     # the submission shown in the row, for in-session and re-timed tables).
     # Regenerated on 5 Dec, the same way as below, after the captions and headings
     # were changed to name each task in words (no data or computation changed).
+    # Regenerated again on 5 Dec, deliberately, for the design decisions applied
+    # that day (EXPERIMENT_DESIGN.md sections 6 and 10): four glossary rows (time,
+    # SOL fraction, fast_p, first correct); the per-task Mann-Whitney summaries
+    # relabelled secondary and descriptive, with Holm-adjusted p-values added; a
+    # fast_p table per screen; and the section "Model contrasts" (the design's
+    # within-task permutation test with Holm). The fixture's sessions hold no
+    # per-regime times or tokens, so the time/SOL and cost tables do not appear
+    # here; all lines of the earlier file not named above are unchanged.
     folder = copy_scripts(tmp_path / "results")
     shutil.copy(FIXTURE / "sessions.jsonl", folder / "sessions.jsonl")
     shutil.rmtree(folder / "recall")

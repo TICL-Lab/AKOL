@@ -206,6 +206,13 @@ class Child:
         # Or a function giving it (the backend's current request deadline).
         self.deadline_source: Any = None
         self.busy_seconds = 0.0  # wall seconds spent answering requests (see `command`)
+        # Wall seconds of this process's first `load` reply (interpreter start,
+        # module import, any eager compile) and of its first kernel call
+        # (`warmup` or `go`: a lazy JIT compiles here). None until answered.
+        # A backend of a JIT language leaves them out of the agent's wall-time
+        # stop (EXPERIMENT_DESIGN §8: build or JIT time is excluded).
+        self.first_load_seconds: float | None = None
+        self.first_kernel_seconds: float | None = None
 
     # Why: SIGSTOP cannot be caught or ignored and stops every thread of every
     # process in the group; the run profile denies fork, so the group is all
@@ -263,7 +270,12 @@ class Child:
         try:
             self._command(word, expect, timeout)
         finally:
-            self.busy_seconds = getattr(self, "busy_seconds", 0.0) + (time.monotonic() - began)
+            elapsed = time.monotonic() - began
+            self.busy_seconds = getattr(self, "busy_seconds", 0.0) + elapsed
+            if word.startswith("load ") and getattr(self, "first_load_seconds", None) is None:
+                self.first_load_seconds = elapsed
+            elif word in ("warmup", "go") and getattr(self, "first_kernel_seconds", None) is None:
+                self.first_kernel_seconds = elapsed
 
     def _command(self, word: str, expect: str, timeout: float) -> None:
         try:

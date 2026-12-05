@@ -120,10 +120,12 @@ akolbench/
   agents/mini.py            mini-SWE-agent runner (the only scaffold)
   agents/fake.py            scripted agent for tests
   trial.py                  one session from start to record
+  session_lock.py           one scored session per machine (serial by default)
+  screen_order.py           a screen's randomized, model-interleaved trial order
   post/                     final_batch, aa, termcheck, recall, code_trajectory
   cli.py                    the `akol` command
   models.yaml               prices per model (the dollar stop needs them)
-scripts/run_screen.sh       the screen-4 run of 4 Dec
+scripts/run_screen.sh       the screen-4 run of 4 Dec, now in a seeded random order, serial by default
 scripts/analyze_screen.py   summary of a screen from the judge records
 tests/                      619 tests (harness, review fixes, the twin pairs
                             in test_pilot_pairs.py, and per task in
@@ -335,6 +337,19 @@ judge's share of this work is left out of the agent's wall-time stop. The
 seconds the candidate's own code runs inside it
 (`measurement_candidate_seconds`) are not left out.
 
+**JIT time** (time-budget rule 2, from 5 Dec). For tracks in a JIT language
+(`local_cpu.JIT_LANGUAGES`: Python, Julia, Triton), each candidate process's
+first `load` reply (interpreter start, import, any eager compile) and its
+first kernel call (where a lazy JIT compiles) are logged as `jit_seconds` and
+left out of the agent's wall-time stop, as the design asks (EXPERIMENT_DESIGN
+§8: "and so is build or JIT time"). This is an upper bound: it also holds the
+interpreter start and one run of the kernel. C++ tracks log 0; their builds
+were already left out. Every trial.json records the rule it ran under
+(`time_budget_rule`; a record without it ran under rule 1, which did not
+leave out JIT time). Builds the agent runs in its own shell (for example
+`clang++ kernel.cpp` to try something) are still counted: they cannot be
+told apart from other shell work without a change to the shell.
+
 **Feedback** is built by one function (`judge.feedback`): pass counts, time,
 starter time, speedup, SOL fraction. It shows no sizes, values, paths, or
 candidate output. A crash is reported as the word "crashed", a hang as
@@ -526,16 +541,35 @@ full judge result of each version. See [Record layout](#record-layout).
   away your browser, or other sessions' own shell commands (an agent's local
   compile or benchmark).
 - **For scored data, run only one live CPU session per machine at a time.**
-  Several at once are fine for pilots and debugging only.
+  `akol trial` enforces this by default: each session holds the session lock
+  (`~/.akol/session.lock`) exclusively from start to record, so a second
+  session waits until the first has finished (it prints that it is waiting).
+  `akol trial --parallel-screening` takes the lock shared instead: several
+  such sessions run together, but never beside a serial one, and each
+  trial.json records `concurrency.mode` as `"screening, parallel"`
+  (`"serial"` otherwise), so tables can label those timings as screening.
+  `akol final-batch` also takes the lock exclusively. The lock does not keep
+  away programs that are not akol sessions.
 - `akol trial --study-max-usd X` refuses to start once the study's
   trial.json files sum to X USD. A session that is running is bounded only by
   its own `--max-usd`.
 
 **Screening scripts.**
 
-`scripts/run_screen.sh` is the screen-4 run as used on 4 Dec. It is a
-template: to run a new screen, copy it and edit the variables below.
-It needs `ANTHROPIC_API_KEY` in the environment.
+`scripts/run_screen.sh` is the screen-4 run of 4 Dec, changed on 5 Dec in
+two ways. The trials run in a random order, interleaved across models
+(EXPERIMENT_DESIGN §8, Order): replicate rounds one after the other, and in
+each round every (model, task) pair once, shuffled. And the sessions run one
+at a time unless `PARALLEL` is set. It is a template: to run a new screen,
+copy it and edit the variables below. It needs `ANTHROPIC_API_KEY` in the
+environment.
+
+The seed is printed, written to `done.log`, and saved with the whole order
+in `<log directory>/plan-<time>.json` (with `order-<time>.tsv`) and in
+`trials/<STUDY>/screen_plan-<time>.json`. `SEED=<n>` gives the same order
+again, and `akol screen-order --models ... --tasks ... --reps N --seed <n>`
+prints it without running anything (the plan's `reproduce` field has the
+exact command).
 
 | Variable or setting | Value in the script | What it does |
 | --- | --- | --- |
@@ -545,11 +579,12 @@ It needs `ANTHROPIC_API_KEY` in the environment.
 | `cap()` | haiku 1.5, sonnet 5, opus 8, fable 10 | per-session dollar stop (`--max-usd`) by model |
 | `REPS` (env) | 4 | sessions per model and task |
 | `STUDY_MAX` (env) | 70 | study spend stop in USD (`--study-max-usd`) |
-| `SERIAL` (env) | 0 | `SERIAL=1`: one session at a time, models interleaved by replicate (use for scored data, see [`../CONTRIBUTING.md`](../CONTRIBUTING.md)); otherwise three workers, one per model, at once, so timings are noisy: screening only |
+| `PARALLEL` (env) | 1 | number of sessions at once. 1 (the default): one session at a time, for scored data (see [`../CONTRIBUTING.md`](../CONTRIBUTING.md)). More than 1: that many workers, each taking every n-th trial of the order, run with `--parallel-screening`; timings are noisy, screening only (screen 4 ran 3). `SERIAL` is no longer read |
+| `SEED` (env) | fresh random | seed of the trial order |
 | `PYTHON` (env) | `.venv/bin/python` | interpreter that runs `akolbench.cli` |
 | `--steps` | 60 | step budget per session |
 | `--wall-hours` | 1.5 | active wall-time stop per session |
-| log directory | `logs/screen4/` | one log per model (`serial.log` in serial mode), `recall.log`, `done.log` |
+| `LOGS`, `TRIALS` (env) | `logs/screen4`, `trials` | log directory (`serial.log`, or `worker<w>.log` per worker; `recall.log`, `done.log`, the plan) and where the plan copy goes |
 | argument `recall` | | runs only the recall calls (one per model and task) and exits; without it, recall runs first, then the sessions |
 
 `scripts/analyze_screen.py trials/<study> [...]` summarizes a screen from
@@ -706,8 +741,9 @@ aa/aa-<task>-<track>.json         the A/A report
 - **Prices.** `models.yaml` gives the price source of each model in a
   comment. Cache-write prices are assumptions (1.25x of input), marked as
   such in the file.
-- **JIT time** (Numba compiling during warmup and the first hidden call)
-  still counts as active wall time (first Claude audit, `../reviews/harness_review_claude.md`, minor 6).
+- **JIT time** is left out of the wall-time stop from time-budget rule 2 (5 Dec;
+  see "JIT time" above). Earlier sessions counted it (first Claude audit,
+  `../reviews/harness_review_claude.md`, minor 6). Builds in the agent's own shell still count.
 - **Judge calls per step.** One tool call may run several `./bench`
   requests; the caps still bind (same audit, minor 7).
 - **Model parameters.** No temperature, top_p, top_k, thinking or forced
@@ -737,7 +773,7 @@ aa/aa-<task>-<track>.json         the A/A report
 Current state only, one line each. The detail, and the review that found
 each one, is in [archive/harness-fix-history.md](../archive/harness-fix-history.md), section 3.
 
-- **Machine lock.** A second live session's shell commands are not under the lock, so its local builds can disturb another session's timing.
+- **Machine lock.** In parallel screening, one session's shell commands are not under the judge lock, so its local builds can disturb another session's timing. Serial sessions (the default) cannot overlap another akol session (session lock), so this does not affect them.
 - **Machine files** (`machines/*.json`) were not regenerated after the calibration loops changed, so SOL fractions use old peaks.
 - **Submission A/A** uses the first five calls of a final-length run, so the submit noise floor is not from independent submit-length evaluations.
 - **Phase recognition.** The child can tell the phases apart by the command sequence, so the measurement-only determinism probe can be special-cased.

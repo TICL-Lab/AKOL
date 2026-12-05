@@ -362,8 +362,10 @@ class Judge:
         entry["t_completed"] = time.time()  # the verdict is known from here (`t` is the request's arrival)
         used.append(entry)
         self._store("submissions" if kind == "submit" else "runs", number, sources, result)
-        self.log(kind, **entry, queue_seconds=queue_seconds, build_seconds=result.get("build_seconds", 0.0))
+        self.log(kind, **entry, queue_seconds=queue_seconds, build_seconds=result.get("build_seconds", 0.0),
+                 jit_seconds=float(result.get("candidate_jit_seconds") or 0.0))
         # `measurement_seconds` is in the logged entry: the runner leaves it out of the wall time like queue and build time.
+        # So is `jit_seconds` (JIT languages only; 0 otherwise), from time-budget rule 2 on (trial.TIME_BUDGET_RULE).
         text = feedback(kind, number, cap, result, self.task)
         return True, text + "\n" + self._status_text()
 

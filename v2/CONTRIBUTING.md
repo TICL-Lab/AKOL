@@ -65,8 +65,8 @@ A new problem starts from its row in `problems/PROBLEM_SET.md` §3 and its full 
 
 **During:**
 - `scripts/run_screen.sh` runs a screen. Set `STUDY` and `TASKS` at its top.
-  - With `SERIAL=1 scripts/run_screen.sh`, one session runs at a time. Use this for scored data.
-  - Without it, three sessions run at once, as in the 4 Dec screens.
+  - By default `scripts/run_screen.sh` runs one session at a time under a machine-wide session lock, in a random order interleaved across models. The seed is printed and saved, and `SEED=n` reproduces it. Use this for scored data.
+  - `PARALLEL=3` runs three sessions at once, as in the 4 Dec screens. The run is then recorded as "screening, parallel" and is not for scored data.
   - `REPS=n` sets the number of sessions per model and task.
 - `python scripts/analyze_screen.py trials/<study>` shows progress.
 - `--max-usd` per session and `--study-max-usd` per study are hard money stops.
