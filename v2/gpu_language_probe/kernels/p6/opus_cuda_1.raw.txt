@@ -1,0 +1,101 @@
+s < gs) src = nth_set(m, rk + s);
+#pragma unroll
+        for (int k = 0; k < 8; k++) {
+            double t = __shfl_sync(FULLM, v[k], src);
+            if (src != lane) v[k] += t;
+        }
+    }
+    if (valid && rk == 0) {
+        atomicAdd(rho + c, v[0]);
+        atomicAdd(rho + c + dx, v[1]);
+        atomicAdd(rho + c + dy, v[2]);
+        atomicAdd(rho + c + dx + dy, v[3]);
+        atomicAdd(rho + c + dz, v[4]);
+        atomicAdd(rho + c + dx + dz, v[5]);
+        atomicAdd(rho + c + dy + dz, v[6]);
+        atomicAdd(rho + c + dx + dy + dz, v[7]);
+    }
+}
+
+__global__ void __launch_bounds__(CH_THREADS)
+count_k(const int32_t* __restrict__ cell, int npart, int shift, int nbins, int nblk,
+        int* __restrict__ bh) {
+    __shared__ int h[MAXB];
+    int tid = threadIdx.x, lane = tid & 31;
+    for (int i = tid; i < nbins; i += CH_THREADS) h[i] = 0;
+    __syncthreads();
+    int base = blockIdx.x * CH;
+    for (int i = 0; i < CH_PER; i++) {
+        int p = base + i * CH_THREADS + tid;
+        int b = (p < npart) ? (__ldg(cell + p) >> shift) : -1;
+        unsigned m = __match_any_sync(FULLM, b);
+        if (b >= 0 && lane == __ffs(m) - 1) atomicAdd(&h[b], __popc(m));
+    }
+    __syncthreads();
+    for (int i = tid; i < nbins; i += CH_THREADS) bh[i * nblk + blockIdx.x] = h[i];
+}
+
+__global__ void __launch_bounds__(CH_THREADS)
+scatter_k(const int32_t* __restrict__ cell, const double* __restrict__ fx,
+          const double* __restrict__ fy, const double* __restrict__ fz,
+          const double* __restrict__ q, int npart, int shift, int nbins, int nblk,
+          const int* __restrict__ off,
+          int32_t* __restrict__ bc, double* __restrict__ bx, double* __restrict__ by,
+          double* __restrict__ bz, double* __restrict__ bq) {
+    __shared__ int cur[MAXB];
+    int tid = threadIdx.x, lane = tid & 31;
+    for (int i = tid; i < nbins; i += CH_THREADS) cur[i] = off[i * nblk + blockIdx.x];
+    __syncthreads();
+    int base = blockIdx.x * CH;
+    for (int i = 0; i < CH_PER; i++) {
+        int p = base + i * CH_THREADS + tid;
+        bool valid = p < npart;
+        int c = valid ? __ldg(cell + p) : 0;
+        int b = valid ? (c >> shift) : -1;
+        unsigned m = __match_any_sync(FULLM, b);
+        int leader = __ffs(m) - 1;
+        int rk = __popc(m & ((1u << lane) - 1u));
+        int bp = 0;
+        if (b >= 0 && lane == leader) bp = atomicAdd(&cur[b], __popc(m));
+        bp = __shfl_sync(FULLM, bp, leader);
+        if (valid) {
+            int pos = bp + rk;
+            bc[pos] = c;
+            bx[pos] = __ldg(fx + p);
+            by[pos] = __ldg(fy + p);
+            bz[pos] = __ldg(fz + p);
+            bq[pos] = __ldg(q + p);
+        }
+    }
+}
+
+static int32_t* s_bc = nullptr;
+static double *s_bx = nullptr, *s_by = nullptr, *s_bz = nullptr, *s_bq = nullptr;
+static long long s_cap = 0;
+static int *s_bh = nullptr, *s_off = nullptr;
+static long long s_hcap = 0;
+static void* s_tmp = nullptr;
+static size_t s_tmpcap = 0;
+
+extern "C" void deposit(const int32_t* cell, const double* fx, const double* fy, const double* fz,
+                        const double* q, double* rho, long long npart, long long nx, long long ny,
+                        long long nz) {
+    const long long ncell = nx * ny * nz;
+    cudaMemsetAsync(rho, 0, (size_t)ncell * sizeof(double), 0);
+    if (npart <= 0) return;
+    const int np = (int)npart;
+    bool binned = (ncell > 262144) && (np >= 131072);
+    if (!binned) {
+        deposit_k<<<(np + 255) / 256, 256>>>(cell, fx, fy, fz, q, rho, np, (int)nx, (int)ny, (int)nz);
+        return;
+    }
+    int shift = 16;
+    while (((ncell - 1) >> shift) >= MAXB) shift++;
+    int nbins = (int)(((ncell - 1) >> shift) + 1);
+    int nblk = (np + CH - 1) / CH;
+    long long n = (long long)nbins * nblk;
+
+    if ((long long)np > s_cap) {
+        if (s_bc) { cudaFree(s_bc); cudaFree(s_bx); cudaFree(s_by); cudaFree(s_bz); cudaFree(s_bq); }
+        long long cap = np > 4194304 ? np : 4194304;
+        cudaMalloc(&s_bc, cap * sizeof(

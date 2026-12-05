@@ -2,7 +2,7 @@
 
 This file interprets the results, and it is the only file that does. The data and computed summaries (medians, ranges, p-values) are in `results/TABLES.md`. Why the design looks as it does is in `CHANGES.md`.
 
-**How firm this is.** Everything here comes from screening runs on one laptop CPU, in C++, with at most 4 sessions per model and task and three sessions running at once. These are working hypotheses, not confirmed results. The study's main question, whether the programming language matters, needs GPUs and has not been tested yet.
+**How firm this is.** Everything here comes from screening runs on one laptop CPU, in C++, with at most 4 sessions per model and task and three sessions running at once. These are working hypotheses, not confirmed results. The study's main question, whether the programming language matters, needs GPUs. It has had only one small one-shot probe so far (§2.8).
 
 ## Summary
 
@@ -105,6 +105,16 @@ In the twin design, Haiku's single call matched its full result on 4 of 8 tasks,
 ### 2.7 Effort and persistence differ
 
 At 40 steps, about half of the Opus and Sonnet sessions used every step (9 of 17 and 7 of 17). Of the 16 Opus and Sonnet sessions at 60 steps, 12 stopped before the limit (at steps 52–59). One Haiku session gave up: it submitted the unchanged starter after 30 steps.
+
+### 2.8 A first look at the language question (preliminary)
+
+This is not an agent run. Two models (Haiku and Opus) each wrote kernels once, with no testing or feedback. They wrote 60 in all: two tasks (P6, charge deposition, and P7, the sparse triangular solve), three languages (CUDA C++, Triton and Julia with CUDA.jl), and five kernels per model and language. Every kernel was checked and timed on one NVIDIA T4 GPU.
+- **Speed: no clear language difference.** The median kernel ran at about 0.75–0.9× the speed of a naive starter in every language. One-shot code rarely beats a simple kernel.
+- **Working code: the first differences.**
+  - On P7, no Triton kernel compiled on the T4. Triton's compiler failed on the spin-wait synchronisation the solve needs, which CUDA C++ and Julia expressed without trouble.
+  - Opus ran out of output tokens before giving any code in 10 of its 30 replies, most often in Triton (5 of 10).
+
+The evidence is very weak: 3–5 kernels per cell, one old GPU, and some cells unmeasured. What it suggests is that the language comparison needs the agent loop on a GPU, a GPU newer than a T4, and "produced working code" counted as an outcome next to speed. Details: [`gpu_language_probe/FINDINGS.md`](gpu_language_probe/FINDINGS.md).
 
 ## 3. Comparisons between models, per task
 

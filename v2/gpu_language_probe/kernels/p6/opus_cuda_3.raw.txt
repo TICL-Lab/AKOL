@@ -1,0 +1,118 @@
+ k++) sbuf[k * 32 + lane] = v[k];
+        }
+        __syncwarp();
+        if (valid) {
+            int leader = __ffs(m) - 1;
+            if (lane == leader) {
+                unsigned r = m & ~(1u << lane);
+                while (r) {
+                    int j = __ffs(r) - 1;
+                    r &= r - 1;
+#pragma unroll
+                    for (int k = 0; k < 8; k++) v[k] += sbuf[k * 32 + j];
+                }
+            } else {
+                lead = false;
+            }
+        }
+        __syncwarp();
+    }
+    if (lead) {
+#pragma unroll
+        for (int k = 0; k < 8; k++) atomicAdd(&rho[idx[k]], v[k]);
+    }
+}
+
+template <bool REC>
+__global__ void __launch_bounds__(256, 4)
+deposit_kernel(const int32_t* __restrict__ cell, const double* __restrict__ fx,
+               const double* __restrict__ fy, const double* __restrict__ fz,
+               const double* __restrict__ q, const double2* __restrict__ rec,
+               double* __restrict__ rho, int n, Mesh M) {
+    __shared__ double sb[8 * 256];
+    int tid = threadIdx.x;
+    int lane = tid & 31;
+    int w = tid >> 5;
+    int p = blockIdx.x * 256 + tid;
+    bool valid = p < n;
+    int c = 0;
+    double x1 = 0.0, y1 = 0.0, z1 = 0.0, qq = 0.0;
+    if (valid) {
+        if (REC) {
+            c = __ldcs(cell + p);
+            double2 a = __ldcs(rec + 2 * (size_t)p);
+            double2 b = __ldcs(rec + 2 * (size_t)p + 1);
+            x1 = a.x; y1 = a.y; z1 = b.x; qq = b.y;
+        } else {
+            c = cell[p];
+            x1 = fx[p]; y1 = fy[p]; z1 = fz[p]; qq = q[p];
+        }
+    }
+    warp_deposit(valid, c, x1, y1, z1, qq, rho, M, sb + w * 256, lane);
+}
+
+__global__ void __launch_bounds__(256)
+hist_kernel(const int32_t* __restrict__ cell, int n, int div, int nb,
+            int* __restrict__ counts, int* __restrict__ changes) {
+    __shared__ int sh[256];
+    __shared__ int sch;
+    int tid = threadIdx.x, lane = tid & 31;
+    sh[tid] = 0;
+    if (tid == 0) sch = 0;
+    __syncthreads();
+    int myCh = 0;
+    for (int base = blockIdx.x * 256; base < n; base += gridDim.x * 256) {
+        int p = base + tid;
+        bool v = p < n;
+        int b = 0;
+        if (v) {
+            int c = cell[p];
+            b = c / div;
+            if (p + 1 < n) {
+                int b2 = cell[p + 1] / div;
+                myCh += (b2 != b);
+            }
+        }
+        unsigned vm = __ballot_sync(FULLM, v);
+        if (v) {
+            unsigned m = __match_any_sync(vm, b);
+            int leader = __ffs(m) - 1;
+            if (lane == leader) atomicAdd(&sh[b], __popc(m));
+        }
+    }
+    for (int off = 16; off > 0; off >>= 1) myCh += __shfl_down_sync(FULLM, myCh, off);
+    if (lane == 0 && myCh) atomicAdd(&sch, myCh);
+    __syncthreads();
+    if (tid < nb && sh[tid]) atomicAdd(&counts[tid], sh[tid]);
+    if (tid == 0 && sch) atomicAdd(changes, sch);
+}
+
+__global__ void scan_kernel(const int* __restrict__ counts, int* __restrict__ cursor, int nb) {
+    if (threadIdx.x == 0 && blockIdx.x == 0) {
+        int s = 0;
+        for (int b = 0; b < nb; b++) { cursor[b] = s; s += counts[b]; }
+    }
+}
+
+#define SITEMS 4
+__global__ void __launch_bounds__(256)
+scatter_kernel(const int32_t* __restrict__ cell, const double* __restrict__ fx,
+               const double* __restrict__ fy, const double* __restrict__ fz,
+               const double* __restrict__ q, int n, int div, int nb,
+               int* __restrict__ cursor, double2* __restrict__ rec, int* __restrict__ cellOut) {
+    __shared__ int cnt[256];
+    __shared__ int gb[256];
+    int tid = threadIdx.x, lane = tid & 31;
+    cnt[tid] = 0;
+    __syncthreads();
+    int c[SITEMS], b[SITEMS], off[SITEMS];
+    double X[SITEMS], Y[SITEMS], Z[SITEMS], Q[SITEMS];
+    bool v[SITEMS];
+    int base = blockIdx.x * (256 * SITEMS);
+    unsigned lt = (1u << lane) - 1u;
+#pragma unroll
+    for (int k = 0; k < SITEMS; k++) {
+        int p = base + k * 256 + tid;
+        v[k] = p < n;
+        c[k] = 0; b[k] = 0; off[k] = 0;
+        X[k] = Y[k] = Z[k] = Q[k] =

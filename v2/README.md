@@ -1,6 +1,6 @@
 # AKOL v2
 
-**The question.** Can AI coding agents make high-performance computing (HPC) kernels faster? And does the programming language they write in matter? The language question needs GPUs and has not been tested yet: every run so far is on CPU, in C++.
+**The question.** Can AI coding agents make high-performance computing (HPC) kernels faster? And does the programming language they write in matter? The language question needs GPUs. Every agent run so far is on CPU, in C++. A small one-shot probe on one GPU gave a first, weak look at the language question ([`gpu_language_probe/FINDINGS.md`](gpu_language_probe/FINDINGS.md)).
 
 **How we test it.** An agent gets a slow but correct kernel and a fixed number of steps to speed it up. A hidden judge checks every version for correctness and times it. Each task is timed on several hidden kinds of input: the well-known optimization wins on some and loses on others. So the agent has to look at its data and decide.
 
@@ -30,6 +30,7 @@ This folder is the second version of the study. The first, v1 (agents optimizing
 | why the design and the tasks changed | [`CHANGES.md`](CHANGES.md) |
 | how to add a task or run a screen | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | what needs doing next | [`OPEN_WORK.md`](OPEN_WORK.md) |
+| a first look at the language question (one-shot kernels on one GPU) | [`gpu_language_probe/FINDINGS.md`](gpu_language_probe/FINDINGS.md) |
 | which GPU toolchain features were checked | [`gpu_probes/README.md`](gpu_probes/README.md) |
 | what the literature says (working notes, unverified) | [`literature/README.md`](literature/README.md) |
 | how each part was reviewed, and the scores | [`reviews/README.md`](reviews/README.md) |
@@ -78,6 +79,7 @@ v2/
   results/       session data, the tables, and the scripts that build them
   literature/    working notes from the literature searches (unverified)
   gpu_probes/    toolchain checks on a GPU (CUDA C++, CUDA.jl, Triton)
+  gpu_language_probe/  one-shot kernels in three languages on one T4 GPU: a first, weak look
   reviews/       every independent review, with scores
   archive/       earlier states, kept for the record
 ```
