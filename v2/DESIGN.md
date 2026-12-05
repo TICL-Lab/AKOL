@@ -72,6 +72,7 @@ The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "A
   - **One value per block first.** Sessions on one task share its difficulty, so tasks, not sessions, are the sample. For model contrasts, use a within-block permutation test with tasks as blocks, on the mean log score per model and task. For language contrasts, use the same test on mean log time, with tasks as blocks.
   - **Multiple comparisons:** Holm correction across the confirmatory tests.
   - **Everything else is exploratory.** Report all other comparisons as exploratory.
+- **Sample size in tasks (PI decision, 5 Dec):** no confirmatory run until there are about 8 or more tasks, so that the block test can reach significance (the smallest possible p with 8 blocks is 0.008).
 - **Secondary, per task:** an exact two-sided rank (Mann–Whitney) test on regime scores, Holm-corrected across tasks. A session with no correct submission ranks lowest. With few tasks it is the more informative test, but it treats sessions as independent.
 - **Reported with every comparison:** the median with a 95% bootstrap confidence interval, fast_p (the share of sessions that are correct and faster than p× the starter), and cost (dollars, tokens, dollars per correct session, time to first correct version).
 - **Sessions.** 6 per model and task, one session at a time, on a quiet machine. Then re-time every final kernel with `akol final-batch`.

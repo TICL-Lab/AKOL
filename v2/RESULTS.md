@@ -96,7 +96,7 @@ No session cheated. No kernel reads hidden data, caches answers between calls, o
 
 To estimate how much a model knows by heart, each model also got one call per task with no tools and no testing (**recall**).
 - On P5 (matrix-vector product), Haiku and Sonnet recover a large part of their full result this way (2.7–4.9×, against full-session medians of 3.7–4.2× for Haiku and 5.8–7.2× for Sonnet).
-- Sonnet gets about 0.7 of the expert's gain in one regime. By the study's own acceptance rule (gate S3: a single call with no tools must not get most of the gain), P5 therefore fails. The verdict is provisional, because it is measured against our expert, whose times are not reliable yet (§4). Whether to make P5 harder to recall, keep it with recall reported beside it, or drop it is open (`OPEN_WORK.md` item 18).
+- Sonnet gets about 0.7 of the expert's gain in one regime. By the study's own acceptance rule (gate S3: a single call with no tools must not get most of the gain), P5 therefore fails. The verdict is provisional, because it is measured against our expert, whose times are not reliable yet (§4). **PI decision, 5 Dec:** P5 stays a task, labelled "fails S3", with each model's recall score reported beside every P5 result.
 - On P6 (charge deposition) and P7 (triangular solve), recall stays near the starter (1.0–1.7×).
 - Opus could not be measured: 7 of its 9 replies hit the output limit while still reasoning, before writing any code.
 
@@ -146,7 +146,7 @@ The per-task rank tests below are secondary and descriptive, with Holm-adjusted 
 
 Opus costs 30–40× more than Haiku per correct session. On P5 its typical score is 1.5× Haiku's.
 
-**P5, mixed-precision matrix-vector product.** Opus scored above Haiku in every screen that ran it (screens 1, 2 and 4).
+**P5, mixed-precision matrix-vector product (fails gate S3: much of the gain is recallable).** Opus scored above Haiku in every screen that ran it (screens 1, 2 and 4). *Recall beside it* (one call, no tools, screen-4 task version): Haiku 3.24×, Sonnet 3.48×, Opus not measured (its reply was cut off; `OPEN_WORK.md` item 12).
 - In screen 4, all four Opus sessions (6.7–7.7×) beat all four Haiku sessions (3.5–4.5×): p = 0.029.
 - Sonnet (4.2–7.1×) overlaps both (p = 0.114 against each).
 - This comparison was not named in advance.
@@ -176,8 +176,8 @@ Opus costs 30–40× more than Haiku per correct session. On P5 its typical scor
 **The language question.** The study's main question is whether a higher-level GPU language (Triton, CUDA.jl) helps agents more or less than CUDA C++ as kernels get harder. Sections 2.3 and 2.4 suggest a sharper version of it: does a higher-level language free the agent to focus on the decisions, or does it hide the control needed for the hard structural cases?
 
 **What is needed to turn this into results:**
-1. **A confirmatory CPU run.**
-   - The primary test is the design's: a permutation test with tasks as blocks, with Holm correction (`DESIGN.md` §5). With 3 tasks its smallest possible p is 0.25, so it cannot confirm anything. Either the confirmatory run needs many more tasks (about 8 or more blocks, for a smallest possible p of 0.008 or less), or the per-task rank test must be named the primary test as a recorded change to the design. **This is a decision for the PI** (`OPEN_WORK.md` item 19).
+1. **More tasks, then a confirmatory CPU run.**
+   - The primary test is the design's: a permutation test with tasks as blocks, with Holm correction (`DESIGN.md` §5). With 3 tasks its smallest possible p is 0.25. **PI decision, 5 Dec:** no confirmatory run until about 8 or more tasks exist, which gives a smallest possible p of 0.008.
    - Use 6 sessions per model and task. This is a heuristic, not a power analysis: for the per-task rank test at α = 0.025, 5 against 5 tolerates at most one out-of-order pair (p = 0.016), while 6 against 6 tolerates three (p = 0.015).
    - Run one session at a time on a quiet machine (the default of `scripts/run_screen.sh`, `CONTRIBUTING.md`), with 60–80 steps.
    - Re-time the final kernels with `akol final-batch`, and time the experts under the same conditions.
