@@ -6,14 +6,15 @@
 
 This folder is the second version of the study. The first, v1 (agents optimizing a Gray-Scott reaction-diffusion kernel), is in the repository root and is unchanged.
 
-## Where things stand (4 Dec 2026)
+## Where things stand (5 Dec 2026)
 
 | | |
 |---|---|
 | **Built** | The harness (judge, sandbox, agent runner), tested and reviewed. Three of the ten planned problems (P5, P6, P7), for CPU in C++. |
 | **Run** | 75 screening sessions with Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5, on one laptop. |
 | **Found** | **P5** (mixed-precision sparse matrix-vector product): Opus scored above Haiku in every screen that ran it. In the last screen, all four Opus sessions beat all four Haiku sessions (p = 0.029). **P7** (sparse triangular solve): Haiku scored below the other two in the last screen. **P6** (charge deposition): no clear order. None of this is confirmed: no difference survives a correction for the six comparisons made. |
-| **Not yet done** | A confirmatory run, GPU runs, and the other seven problems. |
+| **Open question** | P5 fails one of its own acceptance gates: with one call and no tools, Sonnet already gets about 0.7 of the expert's gain in one regime, so part of P5's result may come from memory. Whether to harden, keep or drop P5 is undecided (`OPEN_WORK.md` item 18). |
+| **Not yet done** | Re-timing on a quiet machine, a confirmatory run, GPU runs, and the other seven problems. |
 
 ## Where to find things
 

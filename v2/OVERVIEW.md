@@ -50,6 +50,6 @@ Screening ran 75 sessions on Haiku, Sonnet and Opus 5.5: three early screens wit
 ## Limitations and next steps
 
 - **Sample size.** A confirmatory run needs 6 sessions per model and task, run one at a time on a quiet machine, with one comparison per task named in advance. Screen 4 had four per model and task, still with three sessions running at once and without correction for multiple comparisons.
-- **Recall.** Haiku recovers much of its P5 result in a single call without tools (2.7–3.5× against full-session medians of 3.7–4.2×). Opus mostly cannot be measured in a single call: 7 of its 9 replies hit the output limit while still reasoning, before any code (6 at 16,000 tokens; at 32,000, one of two calls was cut off and the other was wrong).
-- **P7 regime recognition.** The regime can be identified from sizes alone, without analysing the matrix.
+- **Recall.** Haiku recovers much of its P5 result in a single call without tools (2.7–3.5× against full-session medians of 3.7–4.2×). By the study's own acceptance rule, P5 fails the recall gate; whether to harden, keep or drop it is open. Opus mostly cannot be measured in a single call: 7 of its 9 replies hit the output limit while still reasoning, before any code (6 at 16,000 tokens; at 32,000, one of two calls was cut off and the other was wrong).
+- **Regime recognition.** P7's regime can be identified from sizes alone, and P6's `sparse` regime from its particle count.
 - **Experts and GPUs.** Experts must be strengthened. The central cross-language question requires the GPU backend and the remaining problems, including the flagship P9, a tile low-rank product with per-tile precision.

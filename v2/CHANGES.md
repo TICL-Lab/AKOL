@@ -145,3 +145,15 @@ Every change below came from a review or a screening run. The build notes are in
 ## 6. Screening (4 Dec)
 
 The three built tasks were screened four times on 4 Dec, 75 sessions in all. Between screens the tasks were fixed (section 5). The results and how firm they are, the limits, and what a confirmatory run needs are in `RESULTS.md`. The data are in `results/TABLES.md`. The open work is in `OPEN_WORK.md`.
+
+## 7. After the screens (4–5 Dec)
+
+No new sessions were run. The work closed gaps that the screens and reviews had exposed:
+
+- **Two task checks tightened** (section 5, last two bullets). The best final kernel of every affected session still passes.
+- **`akol termcheck` uses the task's own `check` rule.** Before, it compared with fixed tolerances, which do not match P5's and P6's checks. It now also reports which check rejected a changed output, so a malformed change cannot count as evidence. Results on P5–P7 did not change.
+- **Re-timed results can reach the tables.** `results/export_sessions.py` reads `akol final-batch` output, and only if it matches the batch's own record. No re-timing has been run yet (`OPEN_WORK.md` item 1).
+- **The P5 kernels were read** (`results/p5_kernel_reading.md`). The code confirms the account of the one-product regime in `RESULTS.md` §3.
+- **The acceptance gates were recorded** in each task's `authoring/card.md`. P5 fails S3, the recall gate. This is now an open decision (`OPEN_WORK.md` item 18).
+
+These changes were reviewed four times; the last review passed at 7/10 (`reviews/README.md`).
