@@ -113,6 +113,7 @@ This is not an agent run. Two models (Haiku and Opus) each wrote kernels once, w
 - **Working code: the first differences.**
   - On P7, no Triton kernel compiled on the T4. Triton's compiler failed on the spin-wait synchronisation the solve needs, which CUDA C++ and Julia expressed without trouble.
   - Opus ran out of output tokens before giving any code in 10 of its 30 replies, most often in Triton (5 of 10).
+- **Against the hardware limit ("speed of light"), every kernel is far away.** The speed of light is the same for all languages, so it is a fairer common yardstick than each language's own starter. No kernel reached a quarter of the estimated limit, and the starters themselves differ: on P6 the Triton starter reaches 7.5% of it, against 10.8% for CUDA C++.
 
 The evidence is very weak: 3–5 kernels per cell, one old GPU, and some cells unmeasured. What it suggests is that the language comparison needs the agent loop on a GPU, a GPU newer than a T4, and "produced working code" counted as an outcome next to speed. Details: [`gpu_language_probe/FINDINGS.md`](gpu_language_probe/FINDINGS.md).
 
