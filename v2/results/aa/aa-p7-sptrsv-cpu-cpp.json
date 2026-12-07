@@ -1,0 +1,5116 @@
+{
+  "task": "p7-sptrsv",
+  "track": "cpu-cpp",
+  "when": "2026-12-06T09:23:52",
+  "evaluations": 30,
+  "repetitions_per_evaluation": 15,
+  "repetitions": 450,
+  "order_seed": 2928155494421581976,
+  "estimator": "ratio of medians (median baseline / median candidate), one value per independent evaluation (new processes, new timed size, new inputs), as the score",
+  "block_ratio_of_medians": {
+    "submit": {
+      "block_size": 5,
+      "blocks": 30,
+      "values": [
+        1.0005227854229028,
+        1.042626894333345,
+        0.9991064632748746,
+        1.0041705426506407,
+        1.0011741187455543,
+        1.0005709310356365,
+        0.9937744165684291,
+        1.002233849355838,
+        0.9968179560287771,
+        1.0073927120941648,
+        1.0029303364478372,
+        1.005110719964199,
+        1.0009681353021416,
+        1.001424843954234,
+        0.9965220014170445,
+        1.0045691865368922,
+        1.0006400262346347,
+        1.0062118699023541,
+        1.071993311811876,
+        1.000380135451376,
+        1.0212604324293642,
+        1.0006294740934123,
+        0.9829834028144568,
+        0.9997252344267754,
+        1.0075641426945494,
+        1.0142930961770111,
+        1.0092450477046828,
+        1.009588249460365,
+        0.9984798628814959,
+        1.0094479476072447
+      ],
+      "source": "one value per independent evaluation",
+      "median": 1.001829346655036,
+      "min": 0.9829834028144568,
+      "max": 1.071993311811876,
+      "p05": 0.9950108297503061,
+      "p95": 1.0330119864765535,
+      "sd_of_log": 0.015418736121611185
+    },
+    "final": {
+      "block_size": 15,
+      "blocks": 30,
+      "values": [
+        1.0008260532448277,
+        0.9360243670633586,
+        1.0004332183866258,
+        1.0017694387600573,
+        0.9964452486626011,
+        0.999033329583267,
+        0.9967142339676349,
+        1.017918520318438,
+        0.9974285814710603,
+        1.0044468880556974,
+        0.9886770716299236,
+        1.0067752630763531,
+        1.003539214816361,
+        1.0012400617990853,
+        0.988303061300936,
+        1.0000696485175584,
+        1.0022780527535347,
+        0.999039357247927,
+        1.071993311811876,
+        1.0006698582121265,
+        1.0040114876239505,
+        1.004756517807447,
+        1.0010446067704775,
+        0.997691526253237,
+        1.0085465982815844,
+        1.003682541440375,
+        1.0023829476295667,
+        1.0029810076248218,
+        1.0016698723667934,
+        1.006227829813934
+      ],
+      "source": "one value per independent evaluation",
+      "median": 1.0014549670829394,
+      "min": 0.9360243670633586,
+      "max": 1.071993311811876,
+      "p05": 0.9884713659489804,
+      "p95": 1.0137011554018538,
+      "sd_of_log": 0.018604482471829765
+    }
+  },
+  "per_evaluation": [
+    {
+      "seed": 1627261263048526470,
+      "timed_sizes": {
+        "nrows": 507100,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.0008260532448277,
+      "baseline_seconds": 0.1262558959715534,
+      "flags": []
+    },
+    {
+      "seed": 6475424947466028386,
+      "timed_sizes": {
+        "nrows": 502196,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate"
+      ],
+      "ratio_of_medians": 0.9360243670633586,
+      "baseline_seconds": 0.15774300004704855,
+      "flags": []
+    },
+    {
+      "seed": 920096726872246224,
+      "timed_sizes": {
+        "nrows": 517247,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.0004332183866258,
+      "baseline_seconds": 0.12874377152184024,
+      "flags": []
+    },
+    {
+      "seed": 9036216875428653303,
+      "timed_sizes": {
+        "nrows": 523816,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.0017694387600573,
+      "baseline_seconds": 0.13016772901755758,
+      "flags": []
+    },
+    {
+      "seed": 7459112377056196241,
+      "timed_sizes": {
+        "nrows": 522508,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 0.9964452486626011,
+      "baseline_seconds": 0.12680716649629176,
+      "flags": []
+    },
+    {
+      "seed": 7394145937364864068,
+      "timed_sizes": {
+        "nrows": 539874,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate"
+      ],
+      "ratio_of_medians": 0.999033329583267,
+      "baseline_seconds": 0.13038991697249003,
+      "flags": []
+    },
+    {
+      "seed": 8627915704588096630,
+      "timed_sizes": {
+        "nrows": 513090,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 0.9967142339676349,
+      "baseline_seconds": 0.12389045799500309,
+      "flags": []
+    },
+    {
+      "seed": 4113756142092580583,
+      "timed_sizes": {
+        "nrows": 508615,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.017918520318438,
+      "baseline_seconds": 0.15266016649547964,
+      "flags": []
+    },
+    {
+      "seed": 3294641673264905781,
+      "timed_sizes": {
+        "nrows": 544870,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 0.9974285814710603,
+      "baseline_seconds": 0.13442031253362074,
+      "flags": []
+    },
+    {
+      "seed": 4205885885412883649,
+      "timed_sizes": {
+        "nrows": 547262,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0044468880556974,
+      "baseline_seconds": 0.13179908401798457,
+      "flags": []
+    },
+    {
+      "seed": 8481780076009703971,
+      "timed_sizes": {
+        "nrows": 500249,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate"
+      ],
+      "ratio_of_medians": 0.9886770716299236,
+      "baseline_seconds": 0.12103874998865649,
+      "flags": []
+    },
+    {
+      "seed": 1128867522216017637,
+      "timed_sizes": {
+        "nrows": 546989,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.0067752630763531,
+      "baseline_seconds": 0.13109220750629902,
+      "flags": []
+    },
+    {
+      "seed": 6517840320821068632,
+      "timed_sizes": {
+        "nrows": 540382,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.003539214816361,
+      "baseline_seconds": 0.129699624463683,
+      "flags": []
+    },
+    {
+      "seed": 3835254001249872296,
+      "timed_sizes": {
+        "nrows": 503515,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0012400617990853,
+      "baseline_seconds": 0.12101079200510867,
+      "flags": []
+    },
+    {
+      "seed": 3023173240567034069,
+      "timed_sizes": {
+        "nrows": 519226,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 0.988303061300936,
+      "baseline_seconds": 0.12430943749495782,
+      "flags": []
+    },
+    {
+      "seed": 880901435828006087,
+      "timed_sizes": {
+        "nrows": 513868,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.0000696485175584,
+      "baseline_seconds": 0.12624229199718684,
+      "flags": []
+    },
+    {
+      "seed": 9081217590049329846,
+      "timed_sizes": {
+        "nrows": 511616,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0022780527535347,
+      "baseline_seconds": 0.12738977101980709,
+      "flags": []
+    },
+    {
+      "seed": 7826932425360425361,
+      "timed_sizes": {
+        "nrows": 543860,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate"
+      ],
+      "ratio_of_medians": 0.999039357247927,
+      "baseline_seconds": 0.13268249997054227,
+      "flags": []
+    },
+    {
+      "seed": 8604677248999659303,
+      "timed_sizes": {
+        "nrows": 513055,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.071993311811876,
+      "baseline_seconds": 0.14650074948440306,
+      "flags": []
+    },
+    {
+      "seed": 7055731462524747010,
+      "timed_sizes": {
+        "nrows": 502218,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0006698582121265,
+      "baseline_seconds": 0.1246739579946734,
+      "flags": []
+    },
+    {
+      "seed": 1581437688036424932,
+      "timed_sizes": {
+        "nrows": 507750,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0040114876239505,
+      "baseline_seconds": 0.14023191598244011,
+      "flags": []
+    },
+    {
+      "seed": 6360344432830605053,
+      "timed_sizes": {
+        "nrows": 536045,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.004756517807447,
+      "baseline_seconds": 0.1490018964977935,
+      "flags": []
+    },
+    {
+      "seed": 6940041166391701101,
+      "timed_sizes": {
+        "nrows": 504302,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.0010446067704775,
+      "baseline_seconds": 0.13943141649360768,
+      "flags": []
+    },
+    {
+      "seed": 5853952556346829386,
+      "timed_sizes": {
+        "nrows": 533445,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "ratio_of_medians": 0.997691526253237,
+      "baseline_seconds": 0.1452328749874141,
+      "flags": []
+    },
+    {
+      "seed": 7407594005493754089,
+      "timed_sizes": {
+        "nrows": 509708,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0085465982815844,
+      "baseline_seconds": 0.1403725205163937,
+      "flags": []
+    },
+    {
+      "seed": 9164855668820765447,
+      "timed_sizes": {
+        "nrows": 517747,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.003682541440375,
+      "baseline_seconds": 0.14280587554094382,
+      "flags": []
+    },
+    {
+      "seed": 7143364252977122448,
+      "timed_sizes": {
+        "nrows": 504270,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0023829476295667,
+      "baseline_seconds": 0.13800754197291099,
+      "flags": []
+    },
+    {
+      "seed": 3111982668225629438,
+      "timed_sizes": {
+        "nrows": 507555,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.0029810076248218,
+      "baseline_seconds": 0.1389288119680714,
+      "flags": []
+    },
+    {
+      "seed": 2258550040151847491,
+      "timed_sizes": {
+        "nrows": 548991,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate"
+      ],
+      "ratio_of_medians": 1.0016698723667934,
+      "baseline_seconds": 0.1581853550451342,
+      "flags": []
+    },
+    {
+      "seed": 5779796560757583307,
+      "timed_sizes": {
+        "nrows": 530650,
+        "variant": 1,
+        "R": 32
+      },
+      "first_in_repetition": [
+        "candidate",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "candidate",
+        "candidate",
+        "baseline",
+        "baseline",
+        "baseline",
+        "candidate",
+        "baseline",
+        "candidate",
+        "baseline"
+      ],
+      "ratio_of_medians": 1.006227829813934,
+      "baseline_seconds": 0.1546018955123145,
+      "flags": []
+    }
+  ],
+  "ratio_of_medians": 1.0014549670829394,
+  "within_evaluation_blocks": {
+    "submit": {
+      "block_size": 5,
+      "blocks": 90,
+      "values": [
+        1.0005227854229028,
+        0.9990439823725252,
+        1.0019777775707739,
+        1.042626894333345,
+        0.9344190771519928,
+        1.0623987054033073,
+        0.9991064632748746,
+        1.0003094678510995,
+        1.0033529319325776,
+        1.0041705426506407,
+        1.0007837466303533,
+        0.9991536444165532,
+        1.0011741187455543,
+        0.9985135712266455,
+        0.998826578321743,
+        1.0005709310356365,
+        1.0013403801394294,
+        0.9977244179968741,
+        0.9937744165684291,
+        0.996789078158812,
+        0.9963472829721248,
+        1.002233849355838,
+        1.0990846877474811,
+        0.9984615005766484,
+        0.9968179560287771,
+        1.0017921537314507,
+        0.9979282902382068,
+        1.0073927120941648,
+        1.0079274779055891,
+        1.0015497235105753,
+        1.0029303364478372,
+        1.0079317905203524,
+        0.9996513059682797,
+        1.005110719964199,
+        1.0070108970816554,
+        1.0051042472448282,
+        1.0009681353021416,
+        1.0060248114337553,
+        1.0049761592630873,
+        1.001424843954234,
+        1.0008612555517538,
+        0.9989264035837111,
+        0.9965220014170445,
+        0.9882485765722443,
+        0.9933141316156787,
+        1.0045691865368922,
+        0.9959691129692209,
+        0.9965751522929893,
+        1.0006400262346347,
+        1.0165082553976184,
+        0.9921751358623024,
+        1.0062118699023541,
+        0.9984400221015841,
+        0.9870716433957124,
+        1.071993311811876,
+        1.075698868667367,
+        0.9933713211355855,
+        1.000380135451376,
+        0.9998488405578507,
+        1.0016060230789512,
+        1.0212604324293642,
+        0.9988756341951349,
+        1.0124350566394142,
+        1.0006294740934123,
+        1.004756517807447,
+        0.976619018783316,
+        0.9829834028144568,
+        1.0042101318095882,
+        1.0082689481227936,
+        0.9997252344267754,
+        0.996012228895952,
+        1.051970375966046,
+        1.0075641426945494,
+        1.0075340619888176,
+        1.0112738209980203,
+        1.0142930961770111,
+        0.9621766565167149,
+        0.9992466292817371,
+        1.0092450477046828,
+        1.016710008774389,
+        1.0028202096124519,
+        1.009588249460365,
+        0.9969955336663577,
+        1.064142134334895,
+        0.9984798628814959,
+        0.9976769842050336,
+        1.0016698723667934,
+        1.0094479476072447,
+        1.0060856115321095,
+        1.006227829813934
+      ],
+      "source": "consecutive blocks inside each evaluation (no between-evaluation variance)",
+      "median": 1.0012572494424918,
+      "min": 0.9344190771519928,
+      "max": 1.0990846877474811,
+      "p05": 0.9876012633251517,
+      "p95": 1.0577059571565397,
+      "sd_of_log": 0.020824973323620825
+    },
+    "final": {
+      "block_size": 15,
+      "blocks": 30,
+      "values": [
+        1.0008260532448277,
+        0.9360243670633586,
+        1.0004332183866258,
+        1.0017694387600573,
+        0.9964452486626011,
+        0.999033329583267,
+        0.9967142339676349,
+        1.017918520318438,
+        0.9974285814710603,
+        1.0044468880556974,
+        0.9886770716299236,
+        1.0067752630763531,
+        1.003539214816361,
+        1.0012400617990853,
+        0.988303061300936,
+        1.0000696485175584,
+        1.0022780527535347,
+        0.999039357247927,
+        1.071993311811876,
+        1.0006698582121265,
+        1.0040114876239505,
+        1.004756517807447,
+        1.0010446067704775,
+        0.997691526253237,
+        1.0085465982815844,
+        1.003682541440375,
+        1.0023829476295667,
+        1.0029810076248218,
+        1.0016698723667934,
+        1.006227829813934
+      ],
+      "source": "consecutive blocks inside each evaluation (no between-evaluation variance)",
+      "median": 1.0014549670829394,
+      "min": 0.9360243670633586,
+      "max": 1.071993311811876,
+      "p05": 0.9884713659489804,
+      "p95": 1.0137011554018538,
+      "sd_of_log": 0.018604482471829765
+    }
+  },
+  "per_repetition_ratio": {
+    "median": 1.0011932578345921,
+    "min": 0.37593673638621505,
+    "max": 1.2336686537859096,
+    "p05": 0.9646089398163044,
+    "p95": 1.05481450686016,
+    "sd_of_log": 0.0582496851424672
+  },
+  "baseline_seconds": 0.13224079199426342,
+  "regimes": {
+    "names": [
+      "timed",
+      "hubs",
+      "mesh",
+      "chain",
+      "wide_r1"
+    ],
+    "per_regime": {
+      "submit": {
+        "timed": {
+          "block_size": 5,
+          "blocks": 30,
+          "values": [
+            1.0005227854229028,
+            1.042626894333345,
+            0.9991064632748746,
+            1.0041705426506407,
+            1.0011741187455543,
+            1.0005709310356365,
+            0.9937744165684291,
+            1.002233849355838,
+            0.9968179560287771,
+            1.0073927120941648,
+            1.0029303364478372,
+            1.005110719964199,
+            1.0009681353021416,
+            1.001424843954234,
+            0.9965220014170445,
+            1.0045691865368922,
+            1.0006400262346347,
+            1.0062118699023541,
+            1.071993311811876,
+            1.000380135451376,
+            1.0212604324293642,
+            1.0006294740934123,
+            0.9829834028144568,
+            0.9997252344267754,
+            1.0075641426945494,
+            1.0142930961770111,
+            1.0092450477046828,
+            1.009588249460365,
+            0.9984798628814959,
+            1.0094479476072447
+          ],
+          "source": "one value per independent evaluation",
+          "median": 1.001829346655036,
+          "min": 0.9829834028144568,
+          "max": 1.071993311811876,
+          "p05": 0.9950108297503061,
+          "p95": 1.0330119864765535,
+          "sd_of_log": 0.015418736121611185
+        },
+        "hubs": {
+          "block_size": 5,
+          "blocks": 30,
+          "values": [
+            1.0162000561429854,
+            1.0335534047757795,
+            0.9752975850002008,
+            0.9743580101734963,
+            0.9999721032879443,
+            0.9987089139114815,
+            0.9992580208457917,
+            0.9911139702455017,
+            1.003348562793349,
+            0.9895330106895941,
+            1.0059137448610567,
+            1.0025131955461926,
+            0.9999805086947646,
+            0.9985380486574841,
+            1.0008365102651495,
+            1.0084270496224659,
+            1.0036477186838149,
+            0.9954995164990816,
+            0.9742547009685014,
+            0.9857899372131835,
+            1.0009247317791878,
+            1.0021321016829643,
+            1.0032958070823896,
+            1.0031207079013782,
+            0.9885435515028811,
+            1.0029694900408166,
+            0.9994705552674363,
+            1.0161953377186328,
+            0.9991804998503014,
+            1.0382995389033312
+          ],
+          "source": "one value per independent evaluation",
+          "median": 1.000408509479957,
+          "min": 0.9742547009685014,
+          "max": 1.0382995389033312,
+          "p05": 0.9747808188455134,
+          "p95": 1.0257443978910221,
+          "sd_of_log": 0.014046320157559916
+        },
+        "mesh": {
+          "block_size": 5,
+          "blocks": 30,
+          "values": [
+            0.9995295106509672,
+            1.0095567034738042,
+            0.9908303946674303,
+            0.9962260094035613,
+            0.9971740893771609,
+            0.996064781125079,
+            1.003940618396733,
+            0.9841427677936276,
+            1.0093820008899788,
+            1.0042843192919175,
+            0.9848290409138509,
+            1.0144900864350594,
+            0.9914359002004417,
+            1.0063891939408942,
+            0.99689948484139,
+            1.0057019410200183,
+            0.9921541741465133,
+            1.0000547978175276,
+            1.0016392624071575,
+            1.0027399365318352,
+            0.9871214675861998,
+            0.979118411374072,
+            1.049521386925902,
+            1.0021919703680255,
+            1.0296749902291873,
+            1.0658796798860168,
+            0.9730766027176271,
+            0.9619430970730785,
+            1.0202998180801184,
+            0.9801386404479514
+          ],
+          "source": "one value per independent evaluation",
+          "median": 0.9997921542342474,
+          "min": 0.9619430970730785,
+          "max": 1.0658796798860168,
+          "p05": 0.9757954166130273,
+          "p95": 1.0405905084123803,
+          "sd_of_log": 0.020481532538534093
+        },
+        "chain": {
+          "block_size": 5,
+          "blocks": 30,
+          "values": [
+            1.0199965021692072,
+            1.0008257731266705,
+            0.983449479205278,
+            0.9795634112955152,
+            0.9863103959792576,
+            0.9973445475922862,
+            1.0043432015230065,
+            0.9988360348745791,
+            1.0019976216505688,
+            0.9959231889166715,
+            0.9826245527298163,
+            0.996135270640033,
+            1.0113729510859664,
+            0.9878126756187461,
+            0.9991379851135367,
+            0.9972992007639407,
+            1.0366962448298667,
+            1.001425494169188,
+            1.0029752615309155,
+            1.0164210128076292,
+            0.999639448787208,
+            1.0108906427956559,
+            0.9987240196249723,
+            0.9898451205653952,
+            0.9986241424105311,
+            0.9982796535464228,
+            1.0002361636268018,
+            0.992069410285095,
+            1.0297658896871622,
+            1.00310208054449
+          ],
+          "source": "one value per independent evaluation",
+          "median": 0.9989870099940579,
+          "min": 0.9795634112955152,
+          "max": 1.0366962448298667,
+          "p05": 0.9829957696437741,
+          "p95": 1.0253696653040825,
+          "sd_of_log": 0.012687226865420552
+        },
+        "wide_r1": {
+          "block_size": 5,
+          "blocks": 30,
+          "values": [
+            1.0075458667602781,
+            1.0163222827384188,
+            1.0067346154371604,
+            0.9914797093641811,
+            1.008852574426611,
+            0.9993111695892408,
+            0.9914229509302657,
+            0.9882296623533886,
+            0.9926153983591359,
+            1.002208419677821,
+            0.9957767361137997,
+            1.0049542145435906,
+            0.9974750186773242,
+            0.998336803538809,
+            0.9908810550341204,
+            1.005575370090404,
+            1.0049737203044296,
+            0.9825983072141965,
+            0.9918177483664646,
+            0.9955541484301074,
+            1.0118159345466577,
+            1.0037401761223235,
+            1.0133829455007328,
+            0.9960952888908372,
+            0.9946846512497003,
+            0.9998793909356818,
+            0.9992374612301272,
+            1.0019745878514055,
+            1.0007760958941014,
+            1.0047587079355191
+          ],
+          "source": "one value per independent evaluation",
+          "median": 0.9995952802624612,
+          "min": 0.9825983072141965,
+          "max": 1.0163222827384188,
+          "p05": 0.9894227890597179,
+          "p95": 1.012677790571399,
+          "sd_of_log": 0.00782484275346983
+        }
+      },
+      "final": {
+        "timed": {
+          "block_size": 15,
+          "blocks": 30,
+          "values": [
+            1.0008260532448277,
+            0.9360243670633586,
+            1.0004332183866258,
+            1.0017694387600573,
+            0.9964452486626011,
+            0.999033329583267,
+            0.9967142339676349,
+            1.017918520318438,
+            0.9974285814710603,
+            1.0044468880556974,
+            0.9886770716299236,
+            1.0067752630763531,
+            1.003539214816361,
+            1.0012400617990853,
+            0.988303061300936,
+            1.0000696485175584,
+            1.0022780527535347,
+            0.999039357247927,
+            1.071993311811876,
+            1.0006698582121265,
+            1.0040114876239505,
+            1.004756517807447,
+            1.0010446067704775,
+            0.997691526253237,
+            1.0085465982815844,
+            1.003682541440375,
+            1.0023829476295667,
+            1.0029810076248218,
+            1.0016698723667934,
+            1.006227829813934
+          ],
+          "source": "one value per independent evaluation",
+          "median": 1.0014549670829394,
+          "min": 0.9360243670633586,
+          "max": 1.071993311811876,
+          "p05": 0.9884713659489804,
+          "p95": 1.0137011554018538,
+          "sd_of_log": 0.018604482471829765
+        },
+        "hubs": {
+          "block_size": 15,
+          "blocks": 30,
+          "values": [
+            0.9973984916558616,
+            1.023915441773061,
+            1.0005425368290488,
+            0.9996369640862323,
+            0.9998351384531111,
+            0.9996542422093225,
+            1.001030574070563,
+            1.0005707206773704,
+            0.9864887062263127,
+            0.9961562571994059,
+            1.001637860735272,
+            1.0025131955461926,
+            1.0014172257628111,
+            1.0020412414446922,
+            1.0022151057221396,
+            1.0006165681227988,
+            1.0009729287141365,
+            0.9942956755737756,
+            0.9980844151897555,
+            0.9870566460825541,
+            1.0010076392179228,
+            1.0040048319895745,
+            1.000588408043786,
+            1.0007054295672737,
+            0.9892813619249531,
+            1.0022178793941403,
+            1.0032924482546117,
+            1.0035412119664184,
+            0.9974576352038393,
+            0.9975308481412887
+          ],
+          "source": "one value per independent evaluation",
+          "median": 1.0006024880832922,
+          "min": 0.9864887062263127,
+          "max": 1.023915441773061,
+          "p05": 0.9880577682116336,
+          "p95": 1.0037962029791543,
+          "sd_of_log": 0.0063481077642222284
+        },
+        "mesh": {
+          "block_size": 15,
+          "blocks": 30,
+          "values": [
+            0.9990641638913893,
+            0.9937589206765872,
+            0.9979598786967826,
+            1.0000372614224042,
+            1.002217534104927,
+            0.9934947594027045,
+            1.0007957841737343,
+            1.0032650665413045,
+            0.9949412869861132,
+            1.0060209775128772,
+            1.0002271995940768,
+            0.9922338252100208,
+            0.9972453991984609,
+            1.0006792760486107,
+            0.9999168403559567,
+            1.0053134848657892,
+            0.9979198012004444,
+            0.9937373919305906,
+            0.9981155846566389,
+            1.002493041979822,
+            0.9921640218132197,
+            0.9685673987641342,
+            1.033434598566683,
+            0.9984689070761197,
+            1.006614904700116,
+            1.0007238180521318,
+            0.9793133822159946,
+            1.0164722289515755,
+            1.0098667035950273,
+            0.9967007675963407
+          ],
+          "source": "one value per independent evaluation",
+          "median": 0.9994905021236731,
+          "min": 0.9685673987641342,
+          "max": 1.033434598566683,
+          "p05": 0.9850961700347459,
+          "p95": 1.0134997425411287,
+          "sd_of_log": 0.010704731609420174
+        },
+        "chain": {
+          "block_size": 15,
+          "blocks": 30,
+          "values": [
+            0.9987245947401804,
+            0.9989436927165304,
+            0.9878897259044478,
+            0.9996651890094189,
+            1.0011489229980641,
+            1.001940926357801,
+            1.0009909205985494,
+            0.9890176612727876,
+            1.000513701836641,
+            1.0004779931864118,
+            1.0046677223163423,
+            0.996793819607684,
+            0.991489600888031,
+            0.9988452612473536,
+            1.000212732362517,
+            0.996677327638317,
+            0.9944337941455608,
+            1.002313415536985,
+            0.9929317296792438,
+            0.9685993203837735,
+            0.9999783251327591,
+            0.9977732352872295,
+            0.9981451220042912,
+            0.9895928664353756,
+            1.0013337804466091,
+            0.9976491197350338,
+            1.001801617397391,
+            0.9988989726505008,
+            1.000172962097444,
+            1.000559954926156
+          ],
+          "source": "one value per independent evaluation",
+          "median": 0.9989213326835156,
+          "min": 0.9685993203837735,
+          "max": 1.0046677223163423,
+          "p05": 0.9883972968202007,
+          "p95": 1.0021457954063522,
+          "sd_of_log": 0.006873663248888972
+        },
+        "wide_r1": {
+          "block_size": 15,
+          "blocks": 30,
+          "values": [
+            0.9921426361274102,
+            1.0032245727633375,
+            1.0019458876449563,
+            0.998496879041494,
+            1.001525191693907,
+            0.9993111695892408,
+            0.9926254811115919,
+            1.0013041838283343,
+            0.9943095552766413,
+            1.0041855822481611,
+            0.999030869165299,
+            0.9995235062136032,
+            0.997266860493261,
+            1.0009198803493524,
+            0.9882034236572892,
+            1.0010335262013683,
+            1.003801788223011,
+            1.0002106624073148,
+            1.0037919500328865,
+            1.0119931813006642,
+            1.0080300443149859,
+            1.0060060944164224,
+            1.0001835226186793,
+            0.9485425630256015,
+            1.0170745284487945,
+            1.0020283719577532,
+            1.0007155360179234,
+            0.9995107201202521,
+            1.0003472859421998,
+            1.007452174899224
+          ],
+          "source": "one value per independent evaluation",
+          "median": 1.000817708183638,
+          "min": 0.9485425630256015,
+          "max": 1.0170745284487945,
+          "p05": 0.9899760692688436,
+          "p95": 1.0102097696571088,
+          "sd_of_log": 0.011353133981455711
+        }
+      }
+    },
+    "geometric_mean": {
+      "submit": {
+        "block_size": 5,
+        "blocks": 30,
+        "values": [
+          1.0087256527683064,
+          1.020461203436311,
+          0.991021459615299,
+          0.9890996763898579,
+          0.9986698996251314,
+          0.9983988459165299,
+          0.9985341414531503,
+          0.9928887076140923,
+          1.0008158808375838,
+          0.9998478865527437,
+          0.9943708601549707,
+          1.0046233793410397,
+          1.0002255822088664,
+          0.9984817334271944,
+          0.9968496935232793,
+          1.0043075908157706,
+          1.0075089515245086,
+          0.9971254211417708,
+          1.007997846984226,
+          1.0001272366373424,
+          1.0040854754037059,
+          0.9992445617880186,
+          1.0093391346257259,
+          0.9981839451098953,
+          1.0037168860323884,
+          1.015948847994892,
+          0.9961780868679384,
+          0.99617107355205,
+          1.0096184979153588,
+          1.006978509856219
+        ],
+        "source": "one value per independent evaluation",
+        "median": 0.9999875615950431,
+        "min": 0.9890996763898579,
+        "max": 1.020461203436311,
+        "p05": 0.991861721214756,
+        "p95": 1.013100190459102,
+        "sd_of_log": 0.006992657391152779
+      },
+      "final": {
+        "block_size": 15,
+        "blocks": 30,
+        "values": [
+          0.9976268054755076,
+          0.9907276677266925,
+          0.9977411759983484,
+          0.9999205861970498,
+          1.0002323095095884,
+          0.9986829740448705,
+          0.9984258243091177,
+          1.0023728960555551,
+          0.9947253976479264,
+          1.0022512363973213,
+          0.998833368136436,
+          0.9995557046799449,
+          0.9981830699380663,
+          1.0007445873648917,
+          0.9957509744673675,
+          1.0007383184454366,
+          0.9998756831317496,
+          0.9979136440296581,
+          1.0125597430106272,
+          0.994047647222369,
+          1.0010245353033733,
+          0.9961202955210586,
+          1.006591029573122,
+          0.9868021632338454,
+          1.0045282612067856,
+          1.0012582763470623,
+          0.9974590030593031,
+          1.004260757280686,
+          1.0018940706670656,
+          1.0016846109156892
+        ],
+        "source": "one value per independent evaluation",
+        "median": 0.9997156939058472,
+        "min": 0.9868021632338454,
+        "max": 1.0125597430106272,
+        "p05": 0.992221658499747,
+        "p95": 1.0056627838082706,
+        "sd_of_log": 0.004692619776336796
+      }
+    },
+    "per_evaluation": [
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 507100,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0008260532448277,
+            "baseline_median_seconds": 0.1262558959715534,
+            "candidate_median_seconds": 0.12615168796037324,
+            "sol_fraction": 0.008252263771247883,
+            "physical_position": 1
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 507100,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9973984916558616,
+            "baseline_median_seconds": 0.12489008347620256,
+            "candidate_median_seconds": 0.12521583351190202,
+            "sol_fraction": 0.007681413404352271,
+            "physical_position": 2
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 507100,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9990641638913893,
+            "baseline_median_seconds": 0.10769041601452045,
+            "candidate_median_seconds": 0.10779129099682905,
+            "sol_fraction": 0.014288127149476663,
+            "physical_position": 4
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 507100,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9987245947401804,
+            "baseline_median_seconds": 0.029757270502159372,
+            "candidate_median_seconds": 0.029795271548209712,
+            "sol_fraction": 0.017003070985820462,
+            "physical_position": 5
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 507100,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9921426361274102,
+            "baseline_median_seconds": 0.004066875029820949,
+            "candidate_median_seconds": 0.004099083016626537,
+            "sol_fraction": 0.11916678997752542,
+            "physical_position": 3
+          }
+        ],
+        "speedups": [
+          1.0008260532448277,
+          0.9973984916558616,
+          0.9990641638913893,
+          0.9987245947401804,
+          0.9921426361274102
+        ],
+        "geometric_mean_speedup": 0.9976268054755076,
+        "min_speedup": 0.9921426361274102,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 502196,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9360243670633586,
+            "baseline_median_seconds": 0.15774300004704855,
+            "candidate_median_seconds": 0.16852445897529833,
+            "sol_fraction": 0.006117379580786782,
+            "physical_position": 1
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 502196,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.023915441773061,
+            "baseline_median_seconds": 0.14020331201027147,
+            "candidate_median_seconds": 0.1369286039553117,
+            "sol_fraction": 0.006956100487690494,
+            "physical_position": 2
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 502196,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9937589206765872,
+            "baseline_median_seconds": 0.10917116701602936,
+            "candidate_median_seconds": 0.10985679196892306,
+            "sol_fraction": 0.013880732670619985,
+            "physical_position": 3
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 502196,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9989436927165304,
+            "baseline_median_seconds": 0.029434709023917094,
+            "candidate_median_seconds": 0.029465833998983726,
+            "sol_fraction": 0.017026485374194072,
+            "physical_position": 4
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 502196,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0032245727633375,
+            "baseline_median_seconds": 0.0040314794750884175,
+            "candidate_median_seconds": 0.004018521460238844,
+            "sol_fraction": 0.12037581036473138,
+            "physical_position": 5
+          }
+        ],
+        "speedups": [
+          0.9360243670633586,
+          1.023915441773061,
+          0.9937589206765872,
+          0.9989436927165304,
+          1.0032245727633375
+        ],
+        "geometric_mean_speedup": 0.9907276677266925,
+        "min_speedup": 0.9360243670633586,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 517247,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0004332183866258,
+            "baseline_median_seconds": 0.12874377152184024,
+            "candidate_median_seconds": 0.12868802150478587,
+            "sol_fraction": 0.008252188660621692,
+            "physical_position": 4
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 517247,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0005425368290488,
+            "baseline_median_seconds": 0.1313212705135811,
+            "candidate_median_seconds": 0.1312500625208486,
+            "sol_fraction": 0.007475567864785474,
+            "physical_position": 2
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 517247,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9979598786967826,
+            "baseline_median_seconds": 0.11026604197104461,
+            "candidate_median_seconds": 0.11049145794822834,
+            "sol_fraction": 0.014228080472351076,
+            "physical_position": 5
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 517247,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9878897259044478,
+            "baseline_median_seconds": 0.028904625010909513,
+            "candidate_median_seconds": 0.029258959024446085,
+            "sol_fraction": 0.017662084559106263,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 517247,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0019458876449563,
+            "baseline_median_seconds": 0.004140875011216849,
+            "candidate_median_seconds": 0.0041328329825773835,
+            "sol_fraction": 0.12056807671227547,
+            "physical_position": 1
+          }
+        ],
+        "speedups": [
+          1.0004332183866258,
+          1.0005425368290488,
+          0.9979598786967826,
+          0.9878897259044478,
+          1.0019458876449563
+        ],
+        "geometric_mean_speedup": 0.9977411759983484,
+        "min_speedup": 0.9878897259044478,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 523816,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0017694387600573,
+            "baseline_median_seconds": 0.13016772901755758,
+            "candidate_median_seconds": 0.1299378120165784,
+            "sol_fraction": 0.008277042619007555,
+            "physical_position": 1
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 523816,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9996369640862323,
+            "baseline_median_seconds": 0.13309004149050452,
+            "candidate_median_seconds": 0.13313837550231256,
+            "sol_fraction": 0.00746355870190589,
+            "physical_position": 4
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 523816,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0000372614224042,
+            "baseline_median_seconds": 0.11406410302151926,
+            "candidate_median_seconds": 0.11405985298915766,
+            "sol_fraction": 0.013957477739666895,
+            "physical_position": 2
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 523816,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9996651890094189,
+            "baseline_median_seconds": 0.030854708049446344,
+            "candidate_median_seconds": 0.030865042004734278,
+            "sol_fraction": 0.01695618355880323,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 523816,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.998496879041494,
+            "baseline_median_seconds": 0.00420689646853134,
+            "candidate_median_seconds": 0.004213229462038726,
+            "sol_fraction": 0.11977516850747798,
+            "physical_position": 5
+          }
+        ],
+        "speedups": [
+          1.0017694387600573,
+          0.9996369640862323,
+          1.0000372614224042,
+          0.9996651890094189,
+          0.998496879041494
+        ],
+        "geometric_mean_speedup": 0.9999205861970498,
+        "min_speedup": 0.998496879041494,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 522508,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9964452486626011,
+            "baseline_median_seconds": 0.12680716649629176,
+            "candidate_median_seconds": 0.12725954252528027,
+            "sol_fraction": 0.008430051675062512,
+            "physical_position": 4
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 522508,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9998351384531111,
+            "baseline_median_seconds": 0.12836531302309595,
+            "candidate_median_seconds": 0.12838647901662625,
+            "sol_fraction": 0.007720389978725443,
+            "physical_position": 5
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 522508,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.002217534104927,
+            "baseline_median_seconds": 0.11119858350139111,
+            "candidate_median_seconds": 0.11095254245446995,
+            "sol_fraction": 0.014311722381241182,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 522508,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0011489229980641,
+            "baseline_median_seconds": 0.029118019941961393,
+            "candidate_median_seconds": 0.029084603971568868,
+            "sol_fraction": 0.017949128717471948,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 522508,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.001525191693907,
+            "baseline_median_seconds": 0.004049583483720198,
+            "candidate_median_seconds": 0.004043416498461738,
+            "sol_fraction": 0.12449262224591698,
+            "physical_position": 2
+          }
+        ],
+        "speedups": [
+          0.9964452486626011,
+          0.9998351384531111,
+          1.002217534104927,
+          1.0011489229980641,
+          1.001525191693907
+        ],
+        "geometric_mean_speedup": 1.0002323095095884,
+        "min_speedup": 0.9964452486626011,
+        "correct": true,
+        "score": 1.0002323095095884,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 539874,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.999033329583267,
+            "baseline_median_seconds": 0.13038991697249003,
+            "candidate_median_seconds": 0.13051608300884254,
+            "sol_fraction": 0.008494043314178763,
+            "physical_position": 3
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 539874,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9996542422093225,
+            "baseline_median_seconds": 0.1323938124696724,
+            "candidate_median_seconds": 0.1324396044947207,
+            "sol_fraction": 0.0077339920996351025,
+            "physical_position": 2
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 539874,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9934947594027045,
+            "baseline_median_seconds": 0.11404531198786572,
+            "candidate_median_seconds": 0.11479206196963787,
+            "sol_fraction": 0.014298928144420677,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 539874,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.001940926357801,
+            "baseline_median_seconds": 0.030564208485884592,
+            "candidate_median_seconds": 0.030505000526318327,
+            "sol_fraction": 0.01768358036182579,
+            "physical_position": 5
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 539874,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9993111695892408,
+            "baseline_median_seconds": 0.004775812441948801,
+            "candidate_median_seconds": 0.004779104434419423,
+            "sol_fraction": 0.1088426002971725,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          0.999033329583267,
+          0.9996542422093225,
+          0.9934947594027045,
+          1.001940926357801,
+          0.9993111695892408
+        ],
+        "geometric_mean_speedup": 0.9986829740448705,
+        "min_speedup": 0.9934947594027045,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 513090,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9967142339676349,
+            "baseline_median_seconds": 0.12389045799500309,
+            "candidate_median_seconds": 0.12429887501639314,
+            "sol_fraction": 0.00847462522120908,
+            "physical_position": 2
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 513090,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.001030574070563,
+            "baseline_median_seconds": 0.1260703115258366,
+            "candidate_median_seconds": 0.12594052049098536,
+            "sol_fraction": 0.007727837711901937,
+            "physical_position": 5
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 513090,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0007957841737343,
+            "baseline_median_seconds": 0.11004189547384158,
+            "candidate_median_seconds": 0.10995439550606534,
+            "sol_fraction": 0.01417162226587932,
+            "physical_position": 4
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 513090,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0009909205985494,
+            "baseline_median_seconds": 0.028410833445377648,
+            "candidate_median_seconds": 0.028382708434946835,
+            "sol_fraction": 0.018060678329468813,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 513090,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9926254811115919,
+            "baseline_median_seconds": 0.004049374954774976,
+            "candidate_median_seconds": 0.004079459002241492,
+            "sol_fraction": 0.12115998428288037,
+            "physical_position": 1
+          }
+        ],
+        "speedups": [
+          0.9967142339676349,
+          1.001030574070563,
+          1.0007957841737343,
+          1.0009909205985494,
+          0.9926254811115919
+        ],
+        "geometric_mean_speedup": 0.9984258243091177,
+        "min_speedup": 0.9926254811115919,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 508615,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.017918520318438,
+            "baseline_median_seconds": 0.15266016649547964,
+            "candidate_median_seconds": 0.1499728744965978,
+            "sol_fraction": 0.00696233464232442,
+            "physical_position": 4
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 508615,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0005707206773704,
+            "baseline_median_seconds": 0.12447504096780904,
+            "candidate_median_seconds": 0.12440404100925662,
+            "sol_fraction": 0.007754742048280008,
+            "physical_position": 3
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 508615,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0032650665413045,
+            "baseline_median_seconds": 0.10850560400285758,
+            "candidate_median_seconds": 0.10815247896243818,
+            "sol_fraction": 0.014283940526410075,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 508615,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9890176612727876,
+            "baseline_median_seconds": 0.027812041487777606,
+            "candidate_median_seconds": 0.0281208744563628,
+            "sol_fraction": 0.018069450431660968,
+            "physical_position": 2
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 508615,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0013041838283343,
+            "baseline_median_seconds": 0.005182395514566451,
+            "candidate_median_seconds": 0.005175645521376282,
+            "sol_fraction": 0.09466259421676411,
+            "physical_position": 5
+          }
+        ],
+        "speedups": [
+          1.017918520318438,
+          1.0005707206773704,
+          1.0032650665413045,
+          0.9890176612727876,
+          1.0013041838283343
+        ],
+        "geometric_mean_speedup": 1.0023728960555551,
+        "min_speedup": 0.9890176612727876,
+        "correct": true,
+        "score": 1.0023728960555551,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 544870,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9974285814710603,
+            "baseline_median_seconds": 0.13442031253362074,
+            "candidate_median_seconds": 0.13476685452042148,
+            "sol_fraction": 0.00830255911417374,
+            "physical_position": 2
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 544870,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9864887062263127,
+            "baseline_median_seconds": 0.13625587496790104,
+            "candidate_median_seconds": 0.1381220830080565,
+            "sol_fraction": 0.007484733732645894,
+            "physical_position": 5
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 544870,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9949412869861132,
+            "baseline_median_seconds": 0.11688439606223255,
+            "candidate_median_seconds": 0.11747868702514097,
+            "sol_fraction": 0.014099661954164197,
+            "physical_position": 4
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 544870,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.000513701836641,
+            "baseline_median_seconds": 0.031892915489152074,
+            "candidate_median_seconds": 0.031876540451776236,
+            "sol_fraction": 0.01707970087638992,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 544870,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9943095552766413,
+            "baseline_median_seconds": 0.004732478002551943,
+            "candidate_median_seconds": 0.0047595620271749794,
+            "sol_fraction": 0.11030463275693411,
+            "physical_position": 1
+          }
+        ],
+        "speedups": [
+          0.9974285814710603,
+          0.9864887062263127,
+          0.9949412869861132,
+          1.000513701836641,
+          0.9943095552766413
+        ],
+        "geometric_mean_speedup": 0.9947253976479264,
+        "min_speedup": 0.9864887062263127,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 547262,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0044468880556974,
+            "baseline_median_seconds": 0.13179908401798457,
+            "candidate_median_seconds": 0.13121558300917968,
+            "sol_fraction": 0.008564853175951731,
+            "physical_position": 5
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 547262,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9961562571994059,
+            "baseline_median_seconds": 0.139407979499083,
+            "candidate_median_seconds": 0.13994589552748948,
+            "sol_fraction": 0.007419761904775765,
+            "physical_position": 1
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 547262,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0060209775128772,
+            "baseline_median_seconds": 0.1165772289969027,
+            "candidate_median_seconds": 0.11587952100671828,
+            "sol_fraction": 0.014358439202892186,
+            "physical_position": 4
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 547262,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0004779931864118,
+            "baseline_median_seconds": 0.030613416951382533,
+            "candidate_median_seconds": 0.030598790937801823,
+            "sol_fraction": 0.017871217633051623,
+            "physical_position": 2
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 547262,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0041855822481611,
+            "baseline_median_seconds": 0.004348478541942313,
+            "candidate_median_seconds": 0.004330353491241112,
+            "sol_fraction": 0.1217718909750793,
+            "physical_position": 3
+          }
+        ],
+        "speedups": [
+          1.0044468880556974,
+          0.9961562571994059,
+          1.0060209775128772,
+          1.0004779931864118,
+          1.0041855822481611
+        ],
+        "geometric_mean_speedup": 1.0022512363973213,
+        "min_speedup": 0.9961562571994059,
+        "correct": true,
+        "score": 1.0022512363973213,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 500249,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9886770716299236,
+            "baseline_median_seconds": 0.12103874998865649,
+            "candidate_median_seconds": 0.12242495903046802,
+            "sol_fraction": 0.008388119071187021,
+            "physical_position": 2
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 500249,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.001637860735272,
+            "baseline_median_seconds": 0.12223408304271288,
+            "candidate_median_seconds": 0.12203420800506137,
+            "sol_fraction": 0.007774713367300869,
+            "physical_position": 5
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 500249,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0002271995940768,
+            "baseline_median_seconds": 0.10675889602862298,
+            "candidate_median_seconds": 0.10673464596038684,
+            "sol_fraction": 0.01423005854504103,
+            "physical_position": 3
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 500249,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0046677223163423,
+            "baseline_median_seconds": 0.02791800003615208,
+            "candidate_median_seconds": 0.02778829200542532,
+            "sol_fraction": 0.01798420497032937,
+            "physical_position": 1
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 500249,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.999030869165299,
+            "baseline_median_seconds": 0.0038656660181004554,
+            "candidate_median_seconds": 0.0038694159884471446,
+            "sol_fraction": 0.12452792976620423,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          0.9886770716299236,
+          1.001637860735272,
+          1.0002271995940768,
+          1.0046677223163423,
+          0.999030869165299
+        ],
+        "geometric_mean_speedup": 0.998833368136436,
+        "min_speedup": 0.9886770716299236,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 546989,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0067752630763531,
+            "baseline_median_seconds": 0.13109220750629902,
+            "candidate_median_seconds": 0.13021000049775466,
+            "sol_fraction": 0.008626684518797617,
+            "physical_position": 1
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 546989,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0025131955461926,
+            "baseline_median_seconds": 0.13421304154326208,
+            "candidate_median_seconds": 0.13387658350984566,
+            "sol_fraction": 0.007752255085826999,
+            "physical_position": 3
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 546989,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9922338252100208,
+            "baseline_median_seconds": 0.11601476999931037,
+            "candidate_median_seconds": 0.11692281300202012,
+            "sol_fraction": 0.014223061428567711,
+            "physical_position": 2
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 546989,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.996793819607684,
+            "baseline_median_seconds": 0.0297684375254903,
+            "candidate_median_seconds": 0.029864187497878447,
+            "sol_fraction": 0.018301669161672918,
+            "physical_position": 4
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 546989,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9995235062136032,
+            "baseline_median_seconds": 0.00419731205329299,
+            "candidate_median_seconds": 0.004199312999844551,
+            "sol_fraction": 0.1255090640964286,
+            "physical_position": 5
+          }
+        ],
+        "speedups": [
+          1.0067752630763531,
+          1.0025131955461926,
+          0.9922338252100208,
+          0.996793819607684,
+          0.9995235062136032
+        ],
+        "geometric_mean_speedup": 0.9995557046799449,
+        "min_speedup": 0.9922338252100208,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 540382,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.003539214816361,
+            "baseline_median_seconds": 0.129699624463683,
+            "candidate_median_seconds": 0.1292422085243743,
+            "sol_fraction": 0.00858586637539714,
+            "physical_position": 3
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 540382,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0014172257628111,
+            "baseline_median_seconds": 0.13248820847366005,
+            "candidate_median_seconds": 0.13230070850113407,
+            "sol_fraction": 0.007749421956766258,
+            "physical_position": 5
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 540382,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9972453991984609,
+            "baseline_median_seconds": 0.11491379249491729,
+            "candidate_median_seconds": 0.11523120847414248,
+            "sol_fraction": 0.014258147105145525,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 540382,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.991489600888031,
+            "baseline_median_seconds": 0.029752145492238924,
+            "candidate_median_seconds": 0.030007521476363763,
+            "sol_fraction": 0.017993703880652617,
+            "physical_position": 2
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 540382,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.997266860493261,
+            "baseline_median_seconds": 0.004180770512903109,
+            "candidate_median_seconds": 0.004192228458123282,
+            "sol_fraction": 0.12419678733883421,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          1.003539214816361,
+          1.0014172257628111,
+          0.9972453991984609,
+          0.991489600888031,
+          0.997266860493261
+        ],
+        "geometric_mean_speedup": 0.9981830699380663,
+        "min_speedup": 0.991489600888031,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 503515,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0012400617990853,
+            "baseline_median_seconds": 0.12101079200510867,
+            "candidate_median_seconds": 0.12086091699893586,
+            "sol_fraction": 0.008552369447130129,
+            "physical_position": 3
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 503515,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0020412414446922,
+            "baseline_median_seconds": 0.12280645800638013,
+            "candidate_median_seconds": 0.12255629102583043,
+            "sol_fraction": 0.007792361498295145,
+            "physical_position": 1
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 503515,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0006792760486107,
+            "baseline_median_seconds": 0.10741666602552868,
+            "candidate_median_seconds": 0.10734374998719431,
+            "sol_fraction": 0.014243867267549545,
+            "physical_position": 5
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 503515,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9988452612473536,
+            "baseline_median_seconds": 0.02746360399760306,
+            "candidate_median_seconds": 0.02749535394832492,
+            "sol_fraction": 0.018294757677538645,
+            "physical_position": 2
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 503515,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0009198803493524,
+            "baseline_median_seconds": 0.003898624941939488,
+            "candidate_median_seconds": 0.0038950419693719596,
+            "sol_fraction": 0.12451938159540898,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          1.0012400617990853,
+          1.0020412414446922,
+          1.0006792760486107,
+          0.9988452612473536,
+          1.0009198803493524
+        ],
+        "geometric_mean_speedup": 1.0007445873648917,
+        "min_speedup": 0.9988452612473536,
+        "correct": true,
+        "score": 1.0007445873648917,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 519226,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.988303061300936,
+            "baseline_median_seconds": 0.12430943749495782,
+            "candidate_median_seconds": 0.1257806864741724,
+            "sol_fraction": 0.008475370066247464,
+            "physical_position": 2
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 519226,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0022151057221396,
+            "baseline_median_seconds": 0.1276458120555617,
+            "candidate_median_seconds": 0.1273636880214326,
+            "sol_fraction": 0.0077332862219606936,
+            "physical_position": 4
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 519226,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9999168403559567,
+            "baseline_median_seconds": 0.11022468749433756,
+            "candidate_median_seconds": 0.1102338545024395,
+            "sol_fraction": 0.014317165714941736,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 519226,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.000212732362517,
+            "baseline_median_seconds": 0.02938118649763055,
+            "candidate_median_seconds": 0.029374937497777864,
+            "sol_fraction": 0.017659834108771595,
+            "physical_position": 5
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 519226,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9882034236572892,
+            "baseline_median_seconds": 0.003989561984781176,
+            "candidate_median_seconds": 0.004037186969071627,
+            "sol_fraction": 0.12389852435303848,
+            "physical_position": 3
+          }
+        ],
+        "speedups": [
+          0.988303061300936,
+          1.0022151057221396,
+          0.9999168403559567,
+          1.000212732362517,
+          0.9882034236572892
+        ],
+        "geometric_mean_speedup": 0.9957509744673675,
+        "min_speedup": 0.9882034236572892,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 513868,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0000696485175584,
+            "baseline_median_seconds": 0.12624229199718684,
+            "candidate_median_seconds": 0.12623350002104416,
+            "sol_fraction": 0.008357461084472209,
+            "physical_position": 5
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 513868,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0006165681227988,
+            "baseline_median_seconds": 0.12671933294041082,
+            "candidate_median_seconds": 0.12664124998264015,
+            "sol_fraction": 0.00769678393735698,
+            "physical_position": 4
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 513868,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0053134848657892,
+            "baseline_median_seconds": 0.11026447848416865,
+            "candidate_median_seconds": 0.10968168650288135,
+            "sol_fraction": 0.01423729603777794,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 513868,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.996677327638317,
+            "baseline_median_seconds": 0.02903397846966982,
+            "candidate_median_seconds": 0.02913077047560364,
+            "sol_fraction": 0.01762362242214706,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 513868,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0010335262013683,
+            "baseline_median_seconds": 0.004116417054319754,
+            "candidate_median_seconds": 0.004112167021958157,
+            "sol_fraction": 0.12037937767154035,
+            "physical_position": 2
+          }
+        ],
+        "speedups": [
+          1.0000696485175584,
+          1.0006165681227988,
+          1.0053134848657892,
+          0.996677327638317,
+          1.0010335262013683
+        ],
+        "geometric_mean_speedup": 1.0007383184454366,
+        "min_speedup": 0.996677327638317,
+        "correct": true,
+        "score": 1.0007383184454366,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 511616,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0022780527535347,
+            "baseline_median_seconds": 0.12738977101980709,
+            "candidate_median_seconds": 0.12710022999090143,
+            "sol_fraction": 0.00826393686161155,
+            "physical_position": 1
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 511616,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0009729287141365,
+            "baseline_median_seconds": 0.12607316600042395,
+            "candidate_median_seconds": 0.1259506250207778,
+            "sol_fraction": 0.007704919569978685,
+            "physical_position": 4
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 511616,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9979198012004444,
+            "baseline_median_seconds": 0.10981681200792082,
+            "candidate_median_seconds": 0.11004572900128551,
+            "sol_fraction": 0.014118233176812064,
+            "physical_position": 3
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 511616,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9944337941455608,
+            "baseline_median_seconds": 0.03535147898946889,
+            "candidate_median_seconds": 0.03554935401189141,
+            "sol_fraction": 0.014378155025995638,
+            "physical_position": 5
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 511616,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.003801788223011,
+            "baseline_median_seconds": 0.004103625484276563,
+            "candidate_median_seconds": 0.004088083456736058,
+            "sol_fraction": 0.12055578771383804,
+            "physical_position": 2
+          }
+        ],
+        "speedups": [
+          1.0022780527535347,
+          1.0009729287141365,
+          0.9979198012004444,
+          0.9944337941455608,
+          1.003801788223011
+        ],
+        "geometric_mean_speedup": 0.9998756831317496,
+        "min_speedup": 0.9944337941455608,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 543860,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.999039357247927,
+            "baseline_median_seconds": 0.13268249997054227,
+            "candidate_median_seconds": 0.13281008301419206,
+            "sol_fraction": 0.008409203063126189,
+            "physical_position": 5
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 543860,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9942956755737756,
+            "baseline_median_seconds": 0.13354718801565468,
+            "candidate_median_seconds": 0.134313354967162,
+            "sol_fraction": 0.00768265056319006,
+            "physical_position": 3
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 543860,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9937373919305906,
+            "baseline_median_seconds": 0.11560350004583597,
+            "candidate_median_seconds": 0.11633204203099012,
+            "sol_fraction": 0.014211635371283417,
+            "physical_position": 2
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 543860,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.002313415536985,
+            "baseline_median_seconds": 0.03086987548158504,
+            "candidate_median_seconds": 0.030798625462921336,
+            "sol_fraction": 0.01764460616256772,
+            "physical_position": 4
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 543860,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0002106624073148,
+            "baseline_median_seconds": 0.004354146047262475,
+            "candidate_median_seconds": 0.004353228985564783,
+            "sol_fraction": 0.12037611961917707,
+            "physical_position": 1
+          }
+        ],
+        "speedups": [
+          0.999039357247927,
+          0.9942956755737756,
+          0.9937373919305906,
+          1.002313415536985,
+          1.0002106624073148
+        ],
+        "geometric_mean_speedup": 0.9979136440296581,
+        "min_speedup": 0.9937373919305906,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 513055,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.071993311811876,
+            "baseline_median_seconds": 0.14650074948440306,
+            "candidate_median_seconds": 0.13666199953877367,
+            "sol_fraction": 0.007707445940051942,
+            "physical_position": 4
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 513055,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9980844151897555,
+            "baseline_median_seconds": 0.12609016697388142,
+            "candidate_median_seconds": 0.12633216695394367,
+            "sol_fraction": 0.007703352648872994,
+            "physical_position": 1
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 513055,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9981155846566389,
+            "baseline_median_seconds": 0.11041364600532688,
+            "candidate_median_seconds": 0.11062210399541073,
+            "sol_fraction": 0.014085106285668227,
+            "physical_position": 3
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 513055,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9929317296792438,
+            "baseline_median_seconds": 0.029230938002001494,
+            "candidate_median_seconds": 0.029439020960126072,
+            "sol_fraction": 0.017411437615139573,
+            "physical_position": 2
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 513055,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0037919500328865,
+            "baseline_median_seconds": 0.004290520999347791,
+            "candidate_median_seconds": 0.004274313017958775,
+            "sol_fraction": 0.11562879896479888,
+            "physical_position": 5
+          }
+        ],
+        "speedups": [
+          1.071993311811876,
+          0.9980844151897555,
+          0.9981155846566389,
+          0.9929317296792438,
+          1.0037919500328865
+        ],
+        "geometric_mean_speedup": 1.0125597430106272,
+        "min_speedup": 0.9929317296792438,
+        "correct": true,
+        "score": 1.0125597430106272,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 502218,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0006698582121265,
+            "baseline_median_seconds": 0.1246739579946734,
+            "candidate_median_seconds": 0.12459050002507865,
+            "sol_fraction": 0.00827490035625895,
+            "physical_position": 5
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 502218,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9870566460825541,
+            "baseline_median_seconds": 0.12594614547560923,
+            "candidate_median_seconds": 0.12759768750402145,
+            "sol_fraction": 0.007465120668658551,
+            "physical_position": 2
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 502218,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.002493041979822,
+            "baseline_median_seconds": 0.10840375049156137,
+            "candidate_median_seconds": 0.10813416747259907,
+            "sol_fraction": 0.014102475536525418,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 502218,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9685993203837735,
+            "baseline_median_seconds": 0.028512417047750205,
+            "candidate_median_seconds": 0.02943675103597343,
+            "sol_fraction": 0.017044073157630978,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 502218,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0119931813006642,
+            "baseline_median_seconds": 0.004229583486448973,
+            "candidate_median_seconds": 0.004179458483122289,
+            "sol_fraction": 0.11574567766466666,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          1.0006698582121265,
+          0.9870566460825541,
+          1.002493041979822,
+          0.9685993203837735,
+          1.0119931813006642
+        ],
+        "geometric_mean_speedup": 0.994047647222369,
+        "min_speedup": 0.9685993203837735,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 507750,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0040114876239505,
+            "baseline_median_seconds": 0.14023191598244011,
+            "candidate_median_seconds": 0.13967162498738617,
+            "sol_fraction": 0.007463057191963957,
+            "physical_position": 4
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 507750,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0010076392179228,
+            "baseline_median_seconds": 0.14243043749593198,
+            "candidate_median_seconds": 0.14228706347057596,
+            "sol_fraction": 0.00676851796017277,
+            "physical_position": 3
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 507750,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9921640218132197,
+            "baseline_median_seconds": 0.11952077044406906,
+            "candidate_median_seconds": 0.12046472943620756,
+            "sol_fraction": 0.012801707205958069,
+            "physical_position": 5
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 507750,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9999783251327591,
+            "baseline_median_seconds": 0.032665604492649436,
+            "candidate_median_seconds": 0.03266631253063679,
+            "sol_fraction": 0.015528615913972924,
+            "physical_position": 2
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 507750,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0080300443149859,
+            "baseline_median_seconds": 0.004090229049324989,
+            "candidate_median_seconds": 0.004057645972352475,
+            "sol_fraction": 0.12053866406762714,
+            "physical_position": 1
+          }
+        ],
+        "speedups": [
+          1.0040114876239505,
+          1.0010076392179228,
+          0.9921640218132197,
+          0.9999783251327591,
+          1.0080300443149859
+        ],
+        "geometric_mean_speedup": 1.0010245353033733,
+        "min_speedup": 0.9921640218132197,
+        "correct": true,
+        "score": 1.0010245353033733,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 536045,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.004756517807447,
+            "baseline_median_seconds": 0.1490018964977935,
+            "candidate_median_seconds": 0.1482965214527212,
+            "sol_fraction": 0.007422390300654639,
+            "physical_position": 1
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 536045,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0040048319895745,
+            "baseline_median_seconds": 0.15003268799046054,
+            "candidate_median_seconds": 0.14943422900978476,
+            "sol_fraction": 0.006805598146804047,
+            "physical_position": 3
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 536045,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9685673987641342,
+            "baseline_median_seconds": 0.12651500003994443,
+            "candidate_median_seconds": 0.130620749987429,
+            "sol_fraction": 0.012475002701975402,
+            "physical_position": 4
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 536045,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9977732352872295,
+            "baseline_median_seconds": 0.03446512494701892,
+            "candidate_median_seconds": 0.03454204194713384,
+            "sol_fraction": 0.015505819387336162,
+            "physical_position": 2
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 536045,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0060060944164224,
+            "baseline_median_seconds": 0.00473181254346855,
+            "candidate_median_seconds": 0.004703562502982095,
+            "sol_fraction": 0.10980338451379738,
+            "physical_position": 5
+          }
+        ],
+        "speedups": [
+          1.004756517807447,
+          1.0040048319895745,
+          0.9685673987641342,
+          0.9977732352872295,
+          1.0060060944164224
+        ],
+        "geometric_mean_speedup": 0.9961202955210586,
+        "min_speedup": 0.9685673987641342,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 504302,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0010446067704775,
+            "baseline_median_seconds": 0.13943141649360768,
+            "candidate_median_seconds": 0.1392859174811747,
+            "sol_fraction": 0.007432691575954201,
+            "physical_position": 3
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 504302,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.000588408043786,
+            "baseline_median_seconds": 0.1407147494610399,
+            "candidate_median_seconds": 0.14063200046075508,
+            "sol_fraction": 0.006801460891005518,
+            "physical_position": 2
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 504302,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.033434598566683,
+            "baseline_median_seconds": 0.12448268756270409,
+            "candidate_median_seconds": 0.12045531254261732,
+            "sol_fraction": 0.012713746057014773,
+            "physical_position": 5
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 504302,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9981451220042912,
+            "baseline_median_seconds": 0.032421667012386024,
+            "candidate_median_seconds": 0.03248191700549796,
+            "sol_fraction": 0.01551045413845306,
+            "physical_position": 1
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 504302,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0001835226186793,
+            "baseline_median_seconds": 0.004545229516224936,
+            "candidate_median_seconds": 0.0045443955168593675,
+            "sol_fraction": 0.10689409962239821,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          1.0010446067704775,
+          1.000588408043786,
+          1.033434598566683,
+          0.9981451220042912,
+          1.0001835226186793
+        ],
+        "geometric_mean_speedup": 1.006591029573122,
+        "min_speedup": 0.9981451220042912,
+        "correct": true,
+        "score": 1.006591029573122,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 533445,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.997691526253237,
+            "baseline_median_seconds": 0.1452328749874141,
+            "candidate_median_seconds": 0.14556891701067798,
+            "sol_fraction": 0.007524641972876225,
+            "physical_position": 4
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 533445,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0007054295672737,
+            "baseline_median_seconds": 0.14906968851573765,
+            "candidate_median_seconds": 0.14896460447926074,
+            "sol_fraction": 0.006793796329686435,
+            "physical_position": 1
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 533445,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9984689070761197,
+            "baseline_median_seconds": 0.1259422919829376,
+            "candidate_median_seconds": 0.12613541702739894,
+            "sol_fraction": 0.012854516539890245,
+            "physical_position": 2
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 533445,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9895928664353756,
+            "baseline_median_seconds": 0.0324013119970914,
+            "candidate_median_seconds": 0.03274206302012317,
+            "sol_fraction": 0.016278707351594316,
+            "physical_position": 5
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 533445,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9485425630256015,
+            "baseline_median_seconds": 0.004718229523859918,
+            "candidate_median_seconds": 0.004974188515916467,
+            "sol_fraction": 0.10332390694224858,
+            "physical_position": 3
+          }
+        ],
+        "speedups": [
+          0.997691526253237,
+          1.0007054295672737,
+          0.9984689070761197,
+          0.9895928664353756,
+          0.9485425630256015
+        ],
+        "geometric_mean_speedup": 0.9868021632338454,
+        "min_speedup": 0.9485425630256015,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 509708,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0085465982815844,
+            "baseline_median_seconds": 0.1403725205163937,
+            "candidate_median_seconds": 0.139182979502948,
+            "sol_fraction": 0.007518268215691622,
+            "physical_position": 1
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 509708,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9892813619249531,
+            "baseline_median_seconds": 0.14280022954335436,
+            "candidate_median_seconds": 0.14434743748279288,
+            "sol_fraction": 0.006697754732379923,
+            "physical_position": 2
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 509708,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.006614904700116,
+            "baseline_median_seconds": 0.12362870902870782,
+            "candidate_median_seconds": 0.12281629096833058,
+            "sol_fraction": 0.012601934816276599,
+            "physical_position": 5
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 509708,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0013337804466091,
+            "baseline_median_seconds": 0.03287683302187361,
+            "candidate_median_seconds": 0.03283304095384665,
+            "sol_fraction": 0.015509473873847645,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 509708,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0170745284487945,
+            "baseline_median_seconds": 0.004534522042376921,
+            "candidate_median_seconds": 0.0044583970156963915,
+            "sol_fraction": 0.11012862558178103,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          1.0085465982815844,
+          0.9892813619249531,
+          1.006614904700116,
+          1.0013337804466091,
+          1.0170745284487945
+        ],
+        "geometric_mean_speedup": 1.0045282612067856,
+        "min_speedup": 0.9892813619249531,
+        "correct": true,
+        "score": 1.0045282612067856,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 517747,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.003682541440375,
+            "baseline_median_seconds": 0.14280587554094382,
+            "candidate_median_seconds": 0.14228191648726352,
+            "sol_fraction": 0.007471003138319631,
+            "physical_position": 2
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 517747,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0022178793941403,
+            "baseline_median_seconds": 0.14452649949816987,
+            "candidate_median_seconds": 0.1442066665040329,
+            "sol_fraction": 0.006810515325591834,
+            "physical_position": 5
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 517747,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0007238180521318,
+            "baseline_median_seconds": 0.1233357495511882,
+            "candidate_median_seconds": 0.12324654147960246,
+            "sol_fraction": 0.01276819525245272,
+            "physical_position": 4
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 517747,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9976491197350338,
+            "baseline_median_seconds": 0.030360458040377125,
+            "candidate_median_seconds": 0.03043200002866797,
+            "sol_fraction": 0.016997732159796355,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 517747,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0020283719577532,
+            "baseline_median_seconds": 0.004569103533867747,
+            "candidate_median_seconds": 0.0045598544529639184,
+            "sol_fraction": 0.10938314971256001,
+            "physical_position": 1
+          }
+        ],
+        "speedups": [
+          1.003682541440375,
+          1.0022178793941403,
+          1.0007238180521318,
+          0.9976491197350338,
+          1.0020283719577532
+        ],
+        "geometric_mean_speedup": 1.0012582763470623,
+        "min_speedup": 0.9976491197350338,
+        "correct": true,
+        "score": 1.0012582763470623,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 504270,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0023829476295667,
+            "baseline_median_seconds": 0.13800754197291099,
+            "candidate_median_seconds": 0.13767945903236978,
+            "sol_fraction": 0.00751893570393232,
+            "physical_position": 2
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 504270,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0032924482546117,
+            "baseline_median_seconds": 0.14079562449478544,
+            "candidate_median_seconds": 0.14033358343294822,
+            "sol_fraction": 0.006815490043345022,
+            "physical_position": 4
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 504270,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9793133822159946,
+            "baseline_median_seconds": 0.11817747948225588,
+            "candidate_median_seconds": 0.12067381251836196,
+            "sol_fraction": 0.012689879617255153,
+            "physical_position": 5
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 504270,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.001801617397391,
+            "baseline_median_seconds": 0.030838375008897856,
+            "candidate_median_seconds": 0.030782915971940383,
+            "sol_fraction": 0.016365482134781083,
+            "physical_position": 1
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 504270,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0007155360179234,
+            "baseline_median_seconds": 0.004429166961926967,
+            "candidate_median_seconds": 0.004425999999511987,
+            "sol_fraction": 0.10974649685681541,
+            "physical_position": 3
+          }
+        ],
+        "speedups": [
+          1.0023829476295667,
+          1.0032924482546117,
+          0.9793133822159946,
+          1.001801617397391,
+          1.0007155360179234
+        ],
+        "geometric_mean_speedup": 0.9974590030593031,
+        "min_speedup": 0.9793133822159946,
+        "correct": true,
+        "score": 1.0,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 507555,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0029810076248218,
+            "baseline_median_seconds": 0.1389288119680714,
+            "candidate_median_seconds": 0.13851589502883144,
+            "sol_fraction": 0.007522429340519693,
+            "physical_position": 4
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 507555,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0035412119664184,
+            "baseline_median_seconds": 0.1412576244911179,
+            "candidate_median_seconds": 0.14075916644651443,
+            "sol_fraction": 0.0068393522885599805,
+            "physical_position": 1
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 507555,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0164722289515755,
+            "baseline_median_seconds": 0.12446033296873793,
+            "candidate_median_seconds": 0.12244341697078198,
+            "sol_fraction": 0.0125898703405019,
+            "physical_position": 5
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 507555,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9988989726505008,
+            "baseline_median_seconds": 0.0310349584906362,
+            "candidate_median_seconds": 0.031069166492670774,
+            "sol_fraction": 0.016320590000842374,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 507555,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9995107201202521,
+            "baseline_median_seconds": 0.004257373919244856,
+            "candidate_median_seconds": 0.004259457986336201,
+            "sol_fraction": 0.11478337898500166,
+            "physical_position": 2
+          }
+        ],
+        "speedups": [
+          1.0029810076248218,
+          1.0035412119664184,
+          1.0164722289515755,
+          0.9988989726505008,
+          0.9995107201202521
+        ],
+        "geometric_mean_speedup": 1.004260757280686,
+        "min_speedup": 0.9988989726505008,
+        "correct": true,
+        "score": 1.004260757280686,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 548991,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0016698723667934,
+            "baseline_median_seconds": 0.1581853550451342,
+            "candidate_median_seconds": 0.157921646052273,
+            "sol_fraction": 0.0071390272587200454,
+            "physical_position": 3
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 548991,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9974576352038393,
+            "baseline_median_seconds": 0.16252458302187733,
+            "candidate_median_seconds": 0.16293883297475986,
+            "sol_fraction": 0.006392952129909027,
+            "physical_position": 5
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 548991,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0098667035950273,
+            "baseline_median_seconds": 0.13681766702211462,
+            "candidate_median_seconds": 0.1354809169715736,
+            "sol_fraction": 0.012327714435039435,
+            "physical_position": 2
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 548991,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.000172962097444,
+            "baseline_median_seconds": 0.03758693745476194,
+            "candidate_median_seconds": 0.03758043746347539,
+            "sol_fraction": 0.014597203180866379,
+            "physical_position": 1
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 548991,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.0003472859421998,
+            "baseline_median_seconds": 0.005161750479601324,
+            "candidate_median_seconds": 0.005159958498552442,
+            "sol_fraction": 0.10251776878582623,
+            "physical_position": 4
+          }
+        ],
+        "speedups": [
+          1.0016698723667934,
+          0.9974576352038393,
+          1.0098667035950273,
+          1.000172962097444,
+          1.0003472859421998
+        ],
+        "geometric_mean_speedup": 1.0018940706670656,
+        "min_speedup": 0.9974576352038393,
+        "correct": true,
+        "score": 1.0018940706670656,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      },
+      {
+        "rows": [
+          {
+            "name": "timed",
+            "label": "regime 1",
+            "sizes": {
+              "nrows": 530650,
+              "variant": 1,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.006227829813934,
+            "baseline_median_seconds": 0.1546018955123145,
+            "candidate_median_seconds": 0.15364502047304995,
+            "sol_fraction": 0.007091607355098943,
+            "physical_position": 2
+          },
+          {
+            "name": "hubs",
+            "label": "regime 2",
+            "sizes": {
+              "nrows": 530650,
+              "variant": 2,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9975308481412887,
+            "baseline_median_seconds": 0.15654939549858682,
+            "candidate_median_seconds": 0.1569368965283502,
+            "sol_fraction": 0.006414734950684949,
+            "physical_position": 4
+          },
+          {
+            "name": "mesh",
+            "label": "regime 3",
+            "sizes": {
+              "nrows": 530650,
+              "variant": 3,
+              "R": 32
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 0.9967007675963407,
+            "baseline_median_seconds": 0.13243343803333119,
+            "candidate_median_seconds": 0.13287181302439421,
+            "sol_fraction": 0.012141358856884565,
+            "physical_position": 1
+          },
+          {
+            "name": "chain",
+            "label": "regime 4",
+            "sizes": {
+              "nrows": 530650,
+              "variant": 0,
+              "R": 8
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.000559954926156,
+            "baseline_median_seconds": 0.03640724951401353,
+            "candidate_median_seconds": 0.03638687450438738,
+            "sol_fraction": 0.014571151981795274,
+            "physical_position": 3
+          },
+          {
+            "name": "wide_r1",
+            "label": "regime 5",
+            "sizes": {
+              "nrows": 530650,
+              "variant": 1,
+              "R": 1
+            },
+            "repetitions": 15,
+            "correct": true,
+            "error": null,
+            "speedup": 1.007452174899224,
+            "baseline_median_seconds": 0.0049907710053958,
+            "candidate_median_seconds": 0.004953854018822312,
+            "sol_fraction": 0.10320228495217595,
+            "physical_position": 5
+          }
+        ],
+        "speedups": [
+          1.006227829813934,
+          0.9975308481412887,
+          0.9967007675963407,
+          1.000559954926156,
+          1.007452174899224
+        ],
+        "geometric_mean_speedup": 1.0016846109156892,
+        "min_speedup": 0.9967007675963407,
+        "correct": true,
+        "score": 1.0016846109156892,
+        "rule": "max(1, geometric mean over regimes of the raw speedups); correctness required in every regime"
+      }
+    ]
+  },
+  "flags": [],
+  "ratios": [
+    1.0023692686048262,
+    0.9852956307091781,
+    1.0008524026267875,
+    0.972883159138322,
+    1.0020609649820331,
+    1.0030349891021357,
+    0.9982572061939639,
+    0.9980581590373264,
+    0.9979584282380342,
+    1.0008274114826405,
+    1.0145570447104346,
+    1.0040155636143928,
+    0.9993336763772065,
+    1.0015155788141372,
+    1.002662136392967,
+    1.042626894333345,
+    0.945005065347427,
+    1.0587733341406713,
+    0.9001937518635317,
+    1.075563429455577,
+    0.9320657422041408,
+    0.8698742508304519,
+    1.0346035923222425,
+    1.089782390139345,
+    0.9610624686923459,
+    0.9619826728717142,
+    1.2323151228499378,
+    1.0481835468404879,
+    0.9872816679058681,
+    1.082450441156674,
+    0.9861747358230277,
+    1.0081986561829832,
+    1.00172981556712,
+    1.0003969995309439,
+    0.9993770574008713,
+    0.9998242688790795,
+    1.0000375556672754,
+    0.9838407454716771,
+    1.0031648348546476,
+    1.0014752180973863,
+    1.0033529319325776,
+    0.9982721023340116,
+    1.00295405196532,
+    1.0012964095855248,
+    1.008679580026785,
+    1.00160436545559,
+    1.0248117192182256,
+    1.0012123969236297,
+    1.0041705426506407,
+    1.0003861373985974,
+    0.9977457557472725,
+    1.002361767414141,
+    1.0031673565369146,
+    1.00206575894334,
+    0.9961875051907297,
+    1.0005824372732146,
+    0.997153910302933,
+    0.9813433215162453,
+    0.9987042201237839,
+    1.0020798467058365,
+    0.9973330320363575,
+    1.1129602619100514,
+    1.0011741187455543,
+    0.990026227071816,
+    0.9963400454388139,
+    1.0002933763621025,
+    1.0019430852416684,
+    0.9898440345097448,
+    0.9962355108458743,
+    0.9985135712266455,
+    0.9943910533144192,
+    0.9869891918133609,
+    1.0020485667148702,
+    0.997400736809715,
+    1.0034863576686868,
+    1.001488260989334,
+    1.0072563614749634,
+    1.0059551336823112,
+    0.9868738381689479,
+    0.9867715126364633,
+    1.0006148101211305,
+    1.0027846302823453,
+    1.005451966631526,
+    0.9939086932766295,
+    0.99640615770447,
+    0.9952546575133486,
+    1.0004279851466424,
+    0.9989765013778413,
+    0.9995721657090703,
+    1.0234152591334773,
+    1.009345862193466,
+    0.9937744165684291,
+    0.9931389886783439,
+    0.9963596807590046,
+    1.0178152893327872,
+    0.991589941017953,
+    0.9974937554649571,
+    0.9981231744216454,
+    0.984983344934474,
+    0.99716760065866,
+    0.9939700909005583,
+    0.9969213173861494,
+    0.9962534976954186,
+    0.9867190867107043,
+    1.0004372013038225,
+    1.0177027330391621,
+    0.9988427726382622,
+    0.9978848322922429,
+    0.9655832227428703,
+    0.9342665920384466,
+    1.0589485824450475,
+    1.0474139631844506,
+    1.0259151164022997,
+    1.1945417708184836,
+    1.162615998601986,
+    0.9455909281453597,
+    1.0381673093734582,
+    0.9984615005766484,
+    1.0009922867236767,
+    0.9933068273240635,
+    0.9888408976229601,
+    0.9968179560287771,
+    0.999718153968427,
+    0.9967866350965139,
+    1.00045329052791,
+    1.0017921537314507,
+    1.017030807632291,
+    1.0111655664303767,
+    1.0020572679836324,
+    1.006396681243654,
+    0.9958611890825422,
+    1.0139804881614218,
+    0.963811799240023,
+    1.0381081531059586,
+    1.0010823155119286,
+    1.0155359768016674,
+    1.0006763952627158,
+    1.0077739887083499,
+    1.0073073583685666,
+    1.0038955315854607,
+    1.0000535025145336,
+    1.0152441051050594,
+    0.9850795144366812,
+    1.0084635370913102,
+    1.0155980585892133,
+    0.9960978129813266,
+    1.00398232453745,
+    1.0103093755192392,
+    1.014694080022994,
+    1.0032653470447337,
+    1.1605273639880485,
+    1.0130415770832166,
+    0.997390505223469,
+    1.0032969860301977,
+    0.9829210349665916,
+    0.9972822935935,
+    0.9954770168367212,
+    1.0026893442083475,
+    1.0031320398690713,
+    1.0079317905203524,
+    1.0042375580049627,
+    0.9780964429741286,
+    0.9996513059682797,
+    0.994770742664899,
+    0.9975161755331937,
+    0.9927382857940569,
+    1.0062003838270808,
+    1.0045901041810246,
+    1.0049737540734738,
+    0.9903321592593393,
+    1.0064201819141951,
+    1.0091133224154365,
+    1.0090294772743356,
+    1.0125476308765324,
+    1.0000239782312925,
+    0.9978330975461601,
+    1.0034298310221692,
+    0.975392957023288,
+    1.0091445651956772,
+    1.0051042472448282,
+    0.9996321481913006,
+    1.0058626994920536,
+    1.0005967408590764,
+    1.0006945596432004,
+    1.0061409658689435,
+    0.975379387635949,
+    1.0061213326648928,
+    1.0033344469971186,
+    1.0302064307889878,
+    1.0053521931821177,
+    1.0031244726970057,
+    0.9965143508933436,
+    1.0085299478552394,
+    1.0133042489287478,
+    0.9903795509984574,
+    1.002470531705076,
+    0.9987873880195616,
+    1.001424843954234,
+    1.000441839476315,
+    0.9975427766259936,
+    0.9993150237480644,
+    1.0007310483067429,
+    1.0003380223306522,
+    1.0109662995963355,
+    1.0019919709900276,
+    0.9834399930985347,
+    0.9989264035837111,
+    1.010875941498089,
+    0.9999139425080648,
+    1.0006380119888734,
+    1.007023330104926,
+    1.0149666367467647,
+    0.9965220014170445,
+    0.9960699161315667,
+    0.9910010402646936,
+    0.9952376843387011,
+    0.9817534480641235,
+    0.9911608766444143,
+    0.9950509212353713,
+    1.0169534806039824,
+    0.9821643329570162,
+    0.9871793834056974,
+    0.9922844364824697,
+    0.9956586445062663,
+    0.995997808798618,
+    0.9934811057076743,
+    0.9959537890653464,
+    0.9846304771032957,
+    1.0186423170736512,
+    1.0218010896737055,
+    0.9941583179126926,
+    1.0034353111763539,
+    1.0006356947722368,
+    1.0003693320100169,
+    1.0003528924880234,
+    1.0100299091140155,
+    0.9812207860991382,
+    0.9957209817236583,
+    1.0053925071047007,
+    1.007465237906218,
+    0.9988515782826404,
+    0.9938548066458234,
+    1.000469724737422,
+    1.0084877583492735,
+    0.988508936961959,
+    1.0183299767542608,
+    1.015433170933707,
+    0.9994777447419837,
+    1.002167741657527,
+    0.9984382685498304,
+    0.9962171590723913,
+    0.990688326628233,
+    0.998947586566367,
+    0.9916105748318312,
+    1.002402953985909,
+    0.9960145571010967,
+    0.9986522184730425,
+    0.9960351222959782,
+    1.0092038392060692,
+    1.011584893181279,
+    1.0019238889723534,
+    1.0057838659057716,
+    0.999649993325309,
+    0.9966186308163678,
+    1.00466675076174,
+    0.9850421438161623,
+    0.9927194730166898,
+    0.9815934050804795,
+    1.0036319506900182,
+    0.9889709107712068,
+    1.0080427994436596,
+    0.9754277644204192,
+    1.080190609938015,
+    1.071993311811876,
+    1.0096103976315418,
+    1.002426341868889,
+    0.9993329192291266,
+    1.133599044302152,
+    1.1149094963697084,
+    0.9148155416936629,
+    0.9933713211355855,
+    1.009150669004254,
+    0.9795143579719744,
+    1.054998670922799,
+    0.9578049294462615,
+    1.009646912076817,
+    0.9998872844823631,
+    1.00369938691259,
+    1.000380135451376,
+    0.9997000258675522,
+    0.9998488405578507,
+    1.0012876962898243,
+    1.0069520532348242,
+    1.0054753264472804,
+    0.988941579014451,
+    1.000411266223357,
+    1.002774374340969,
+    1.000283794080663,
+    1.008722581078632,
+    1.0009735731347496,
+    0.9970929166585252,
+    0.9557383433399896,
+    1.0041567082059417,
+    1.0082112806878827,
+    1.0212604324293642,
+    1.0066534058041383,
+    1.0077025143335179,
+    0.9958826297443405,
+    0.9800053667765695,
+    1.0110949147589445,
+    0.9990147888375577,
+    1.0239939838079668,
+    1.0190498724519461,
+    1.0139693319170884,
+    1.0086931409773465,
+    1.0006294740934123,
+    0.829091917295515,
+    1.0009098886104424,
+    1.0273493360550217,
+    0.9950736700914895,
+    1.0229909387425846,
+    1.0132218393253627,
+    1.0131291501502342,
+    0.994302817930514,
+    0.9934020100120005,
+    1.140460065817352,
+    0.999833207276546,
+    0.9446734953313376,
+    1.0342150727233506,
+    0.9992055888701333,
+    1.0010446067704775,
+    1.0016326965568219,
+    1.0021776567421041,
+    0.37593673638621505,
+    0.7768433053541864,
+    0.9953078698400609,
+    0.9697018093859804,
+    0.9975028705531452,
+    1.0064521034214646,
+    1.0042101318095882,
+    1.0055314058383598,
+    0.9971759355948326,
+    1.033925241105567,
+    1.008868685957474,
+    1.1168714267685187,
+    0.9997252344267754,
+    0.9944410430061883,
+    0.9989193307249953,
+    1.0335295598700949,
+    1.1046926215012944,
+    0.9777882748923686,
+    1.0019465728865038,
+    0.9981646700472384,
+    0.9736873695006053,
+    0.9947526621721603,
+    0.9616728361214596,
+    0.9988983478041856,
+    1.034929472083755,
+    1.0159335128103488,
+    1.051970375966046,
+    0.9845624486169243,
+    1.0082381132085108,
+    1.0075641426945494,
+    1.026968645708584,
+    1.016026055915698,
+    0.998808823751808,
+    1.0045084026517423,
+    1.0191738898891736,
+    1.0070741583811122,
+    1.0073046645187214,
+    1.0194320878164154,
+    1.0112738209980203,
+    0.9995046923089559,
+    0.9997527195210919,
+    1.0076920501168827,
+    1.0610732992382843,
+    1.0095588264013364,
+    1.0074266443014974,
+    1.033762593591052,
+    1.0044246218815327,
+    0.9594155032933313,
+    0.9974982652039838,
+    1.0022195916276861,
+    0.948457940468045,
+    0.9129576556127829,
+    1.0031588317133202,
+    1.028962204297803,
+    1.09666143600559,
+    0.9749615901558909,
+    0.9992466292817371,
+    1.005379880792987,
+    1.0545894174502681,
+    1.0130314244618277,
+    1.0048160705865266,
+    0.9844729778035494,
+    1.0129115481964137,
+    0.9615019425409251,
+    1.016710008774389,
+    1.0069791998100461,
+    1.0080119647989578,
+    1.0062915426635928,
+    1.0006709007375645,
+    0.9929822388177169,
+    1.0064570825247738,
+    0.9988498146108736,
+    1.0150878409261166,
+    1.0027391229368903,
+    1.0014144010915422,
+    1.0121014514934163,
+    1.041608212698882,
+    1.0034368542006291,
+    0.9933951238158776,
+    1.0020656831403292,
+    1.2336686537859096,
+    1.0035472695947456,
+    1.0217471730662633,
+    0.8885717259057795,
+    1.064142134334895,
+    0.9982737028414295,
+    1.0050998197575949,
+    0.982469884349078,
+    0.9793249336798511,
+    1.0192176859886586,
+    0.9997651543389886,
+    1.0378472446476796,
+    1.0465873253343319,
+    0.9943327406007464,
+    1.044212624636037,
+    1.0014186488457222,
+    0.954197949112403,
+    0.9879467088712155,
+    1.0026054062485996,
+    1.0158155960096396,
+    0.9780824648579655,
+    1.0159625400648205,
+    1.0044881772809215,
+    0.9897086232670631,
+    1.009324520102286,
+    1.008543144261755,
+    1.07815449948807,
+    0.9700560359292384,
+    1.0060856115321095,
+    0.9891828503475565,
+    0.9908615612171471,
+    1.0055215393381456,
+    1.0075363072076193,
+    0.9965503601245207,
+    1.0032097820346908,
+    1.0092610830327,
+    1.0028366802176514
+  ]
+}

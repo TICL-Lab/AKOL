@@ -1,8 +1,8 @@
-# Results so far (5 Dec 2026)
+# Results so far (6 Dec 2026)
 
 This file interprets the results, and it is the only file that does. The data and computed summaries (medians, ranges, p-values) are in `results/TABLES.md`. Why the design looks as it does is in `CHANGES.md`.
 
-**How firm this is.** Everything here comes from screening runs on one laptop CPU, in C++, with at most 4 sessions per model and task and three sessions running at once. These are working hypotheses, not confirmed results. The study's main question, whether the programming language matters, needs GPUs. It has had only one small one-shot probe so far (§2.8).
+**How firm this is.** Everything here comes from screening runs on one laptop CPU, in C++, with at most 4 sessions per model and task and three sessions running at once. The final kernels of the last screen were re-timed one at a time on a quiet machine, and their timings held (§3). These are working hypotheses, not confirmed results. The study's main question, whether the programming language matters, needs GPUs. It has had only one small one-shot probe so far (§2.8).
 
 ## Summary
 
@@ -46,7 +46,7 @@ So far, four patterns stand out:
 | 3 | P7 with the loophole closed | 6 | 40 |
 | 4 | P5 and P7 again, after all review fixes; 4 sessions per model | 24 | 60 |
 
-Every number is the timing taken during the session (5 alternating repetitions). None has been re-timed on a quiet machine. The exact task text each agent saw is in `archive/task-text-versions/`.
+Unless marked **re-timed**, every number is the timing taken during the session (5 alternating repetitions). Screen 4's final kernels were re-timed on 6 Dec (§3); screens 1–3 were not. The exact task text each agent saw is in `archive/task-text-versions/`.
 
 ## 2. How models handle writing kernels
 
@@ -123,6 +123,31 @@ The evidence is very weak: 1–5 kernels per cell, one old GPU, and some cells u
 
 These are the numbers behind section 2. All tables are in `results/TABLES.md`.
 
+**Are the timings real? Two checks (6 Dec).** Both ran on the same laptop with nothing else running and sleep blocked.
+
+*Noise floor (A/A test, `EXPERIMENT_DESIGN.md` §6).* The starter was timed against itself in 30 independent evaluations of 15 repetitions each. A ratio of 1.00 means no difference. The table gives the range that holds 90% of the ratios (5th to 95th percentile): first for the 5 repetitions of a submission in a session, then for the 15 repetitions of the final batch. Data: `results/aa/`.
+
+| Task | Regime score, 5 repetitions | Regime score, 15 repetitions | Noisiest regime, 5 / 15 repetitions |
+|---|---|---|---|
+| P5, matrix-vector product | 0.98–1.02 | 0.99–1.02 | all blocks large: 0.93–1.03 / 0.96–1.03 |
+| P6, charge deposition | 0.95–1.04 | 0.98–1.04 | evenly spread particles: 0.84–1.18 / 0.88–1.19 |
+| P7, triangular solve | 0.99–1.01 | 0.99–1.01 | wide levels: 1.00–1.03 / 0.99–1.01 |
+
+- **How to read it:** on P5 and P7, a gap between regime scores of more than a few percent is not timing noise. On P6, single regimes are noisy: a per-regime gap below about 1.2× can be noise, and the irregular regimes need more repetitions.
+- **Caveat:** during the P6 and P7 runs the laptop slept several times and ran partly on battery. Each evaluation times both sides interleaved, which protects the ratio, but those two floors may be wider than on a machine that stays awake. The P5 run was on mains power with sleep blocked throughout.
+
+*Re-timing (`akol final-batch`, OPEN_WORK item 1).* The best kernel of all 24 screen-4 sessions (P5 and P7) was re-timed one at a time, 15 repetitions each, in random order. It used the harness copy the sessions ran on, and every session's evaluator matched its record. All 24 were correct.
+- **The timings held.** Each session's re-timed regime score was within 0.91–1.10 of its in-session score.
+- **The model order did not change.** Medians, re-timed (in session):
+  - P5: Haiku 3.98 (4.00), Sonnet 5.63 (5.61), Opus 7.10 (7.15);
+  - P7: Haiku 1.13 (1.13), Sonnet 2.07 (1.99), Opus 1.94 (1.99).
+- **Tables:** 4.T1 and 4.T2 in `results/TABLES.md`. The rank tests below still use the in-session numbers, as the analysis plan was written for them. On the re-timed numbers the separations are the same: on P5 all four Opus sessions remain above all four Haiku sessions, and on P7 Haiku remains below both other models.
+
+*Calibration (OPEN_WORK item 7).* The laptop's peaks were re-measured on 5 Dec, and two runs agreed within 1.5%.
+- Bandwidth is unchanged: 134.7 against 134.0 GB/s. The flop rate is 16% lower: 311 against 370 GFLOP/s.
+- The tables now use the new peaks (`results/export_sessions.py --peaks`); the values the sessions saw are kept as `*_recorded`.
+- **What changes:** a regime limited by bandwidth keeps its fraction. A regime limited by arithmetic gets a 19% longer speed-of-light time, so its fraction rises by the same factor. That covers P5's four regimes with 32 products, and P7's mesh and, in part, its wide and hubs regimes. The regimes with a single product or solve, and P7's chain, are limited by bandwidth.
+
 **The pre-specified test** (`EXPERIMENT_DESIGN.md` §10) is a permutation test with tasks as blocks, one value per block, and Holm correction over the three model pairs.
 - **Within one screen it cannot reach significance.** A screen has at most 3 tasks, so the smallest possible p is 0.25.
 - **Pooled over all 9 task-screen blocks,** Haiku scores below Opus: typical ratio 0.65, Holm p = 0.012. Haiku against Sonnet and Sonnet against Opus both give Holm p = 0.078.
@@ -131,10 +156,10 @@ These are the numbers behind section 2. All tables are in `results/TABLES.md`.
 The per-task rank tests below are secondary and descriptive, with Holm-adjusted p in `TABLES.md`. Comparisons from earlier screens and on P6 are additional.
 
 **Against the speed of light** (screen 4, median over sessions of the speed-of-light fraction). The speed of light is computed with every input read once and every output written once per timed call, from the machine's measured peaks.
-- **P5:** Haiku 0.08, Sonnet 0.13, Opus 0.17. The starter is at about 0.02, so the best kernels close only a small part of the gap to the hardware.
-- **P7:** 0.016, 0.029 and 0.030, against about 0.015 for the starter. That is 1–3% of the bound, because the plain flops-and-bytes bound ignores the chain of rows that must wait for one another.
+- **P5:** Haiku 0.09, Sonnet 0.14, Opus 0.19. The starter is at about 0.03, so the best kernels close only a small part of the gap to the hardware.
+- **P7:** 0.017, 0.031 and 0.032, against about 0.015 for the starter. That is 1–3% of the bound, because the plain flops-and-bytes bound ignores the chain of rows that must wait for one another.
 - **P7 needs its own bound.** As on the GPU (§2.8), it needs a bound that includes its binding limit before its fraction means much.
-- **The peaks are stale.** They come from the 3 Dec calibration, which predates a change to the calibration loops (`OPEN_WORK.md` item 7).
+- **These use the 5 Dec peaks** (above). With the old peaks, P5 read 0.08, 0.13 and 0.17.
 
 **Cost** (screens 1–4, dollars per session that ended with a correct kernel). Per-screen tokens and time to the first correct version are in Tables k.C.
 
@@ -146,7 +171,7 @@ The per-task rank tests below are secondary and descriptive, with Holm-adjusted 
 
 Opus costs 30–40× more than Haiku per correct session. On P5 its typical score is 1.5× Haiku's.
 
-**P5, mixed-precision matrix-vector product (fails gate S3: much of the gain is recallable).** Opus scored above Haiku in every screen that ran it (screens 1, 2 and 4). *Recall beside it* (one call, no tools, screen-4 task version): Haiku 3.24×, Sonnet 3.48×, Opus not measured (its reply was cut off; `OPEN_WORK.md` item 12).
+**P5, mixed-precision matrix-vector product (fails gate S3: much of the gain is recallable).** Opus scored above Haiku in every screen that ran it (screens 1, 2 and 4). *Recall beside it* (one call, no tools, screen-4 task version): Haiku 3.24×, Sonnet 3.48×, Opus not measured (its reply was cut off at the output limit, and a re-run with a larger limit has not run yet; `OPEN_WORK.md` item 12).
 - In screen 4, all four Opus sessions (6.7–7.7×) beat all four Haiku sessions (3.5–4.5×): p = 0.029.
 - Sonnet (4.2–7.1×) overlaps both (p = 0.114 against each).
 - This comparison was not named in advance.
@@ -162,7 +187,7 @@ Opus costs 30–40× more than Haiku per correct session. On P5 its typical scor
 ## 4. Limits
 
 - **Small samples, few tasks.** At most 4 sessions per model and task, and at most 3 tasks per screen. So the pre-specified test cannot reach significance within a screen, and the pooled test reuses the same tasks.
-- **Shared noise.** Three sessions ran at once on one laptop, so timing noise may be shared between sessions. The rank test assumes it is not.
+- **Shared noise.** Three sessions ran at once on one laptop, so timing noise may be shared between sessions. The rank test assumes it is not. For screen 4, re-timing one kernel at a time changed no session's score by more than 10% and kept the model order (§3); screens 1–3 were not re-timed.
 - **Changing conditions.** Task versions, step budgets and harness copies differ between screens 1–3 and screen 4. In screen 1, the score shown to agents counted a regime slower than the starter as 1.0; the tables recompute screen 1 without that floor.
 - **Recognisable regimes.** An agent could tell P7's regime, and P6's few-particles regime, from the input sizes alone, without analysing the data (`OPEN_WORK.md` item 10).
 - **Weak experts.** Expert times were taken while the tasks were built, with other work running. "Fraction of the expert" cannot be used yet.
@@ -181,7 +206,7 @@ Opus costs 30–40× more than Haiku per correct session. On P5 its typical scor
    - Use 6 sessions per model and task. This is a heuristic, not a power analysis: for the per-task rank test at α = 0.025, 5 against 5 tolerates at most one out-of-order pair (p = 0.016), while 6 against 6 tolerates three (p = 0.015).
    - Run one session at a time on a quiet machine (the default of `scripts/run_screen.sh`, `CONTRIBUTING.md`), with 60–80 steps.
    - Re-time the final kernels with `akol final-batch`, and time the experts under the same conditions.
-   - First close `OPEN_WORK.md` items 1, 6, 7 and 18, plus 11 if a fraction of the expert is reported.
+   - First close `OPEN_WORK.md` item 6, plus 11 if a fraction of the expert is reported. Items 1 (re-timing), 7 (calibration), 18 (P5's recall gate) and 20 (noise floor) are done.
 2. **More tasks** that test judgment and structure. Seven are designed but not built (`problems/README.md`).
 3. **Proper recall measurement,** including Opus, to separate memory from optimization (`OPEN_WORK.md` item 12).
 4. **The GPU backend,** to run the same tasks in CUDA C++, CUDA.jl and Triton (`DESIGN.md`).

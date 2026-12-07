@@ -9,6 +9,18 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SESSIONS = [json.loads(l) for l in open(HERE / "sessions.jsonl")]
+# Which peaks the SOL fields use: the session's own (as exported), or one machine file applied
+# afterwards by `export_sessions.py --peaks` (each session then carries `sol_peaks`).
+_PEAKS = {(p["flops_per_second"], p["bytes_per_second"], p.get("measured_at"))
+          for p in (s.get("sol_peaks") for s in SESSIONS) if p}
+if len(_PEAKS) == 1 and all(s.get("sol_peaks") for s in SESSIONS if any(j.get("regimes") for j in s.get("judged") or [])):
+    _fp, _bw, _when = next(iter(_PEAKS))
+    PEAKS_TEXT = (f"the laptop's peaks as re-measured by `akol calibrate` ({_fp / 1e9:.0f} GFLOP/s, {_bw / 1e9:.1f} GB/s, "
+                  f"{(_when or '')[:10]}), not the older values the sessions saw (kept as `sol_*_recorded`)")
+    GLOSSARY_PEAKS = "peaks: " + PEAKS_TEXT
+else:
+    PEAKS_TEXT = "the peaks the session used"
+    GLOSSARY_PEAKS = "peaks measured on this laptop by `akol calibrate` (3 Dec)"
 MODELS = ["haiku-5-5", "sonnet-5-5", "opus-5-5"]
 MNAME = {"haiku-5-5": "Haiku 5.5", "sonnet-5-5": "Sonnet 5.5", "opus-5-5": "Opus 5.5"}
 TASKNAME = {"p5-mpspmv": "P5 (mixed-precision matrix-vector product)", "p6-deposit": "P6 (charge deposition)", "p7-sptrsv": "P7 (sparse triangular solve)"}
@@ -194,7 +206,7 @@ def new_screen_tables(sc, rows):
           "Regime score: as in Table " + k + ".1 (geometric mean of the regime speedups over the starter; a session without a correct submission counts as 1.00). "
           "Time: geometric mean over the regimes of the best correct submission's median time, in milliseconds (lower is better). "
           "SOL fraction: speed-of-light time divided by that time, geometric mean over the regimes (1.0 would mean the kernel runs at the machine's measured peak flop rate or memory bandwidth, whichever limits the task; higher is better). "
-          "The speed-of-light time is recomputed with the corrected formulas of 5 Dec (every input read once and every output written once per timed call; a division counts as 4 flops) and the peaks the session used. "
+          "The speed-of-light time is recomputed with the corrected formulas of 5 Dec (every input read once and every output written once per timed call; a division counts as 4 flops) and " + PEAKS_TEXT + ". "
           "Time and SOL fraction are over the sessions that ended with a correct submission only, so they describe successful sessions. "
           "Starter SOL fraction: the same for the starter kernel, timed in the same evaluations. "
           "Intervals: 10,000 bootstrap resamples of the sessions, seed 0. With 2-4 sessions per cell an interval is little more than the range of the sessions; read them as a rough spread, not as firm bounds.")
@@ -352,7 +364,7 @@ w("| Min | The slowest regime of that submission (the regime the agent handled w
 w("| fail | The session ended with no correct submission. Counted as 1.00 (the starter) in medians, and ranked lowest in the rank tests. |")
 w("| Submissions (correct) | Scored submissions the agent made (cap 5), and how many passed the hidden correctness check. |")
 w("| Time | Median wall time of one timed call of a kernel (5 interleaved repetitions in one evaluation), from the judge process. |")
-w("| SOL fraction | Speed-of-light time divided by the kernel's time. Speed-of-light time = max(flops / peak flop rate, compulsory bytes / memory bandwidth) for the whole timed call: every input read once, every output written once, a division counted as 4 flops; peaks measured on this laptop by `akol calibrate` (3 Dec). 1.0 = at the measured peak; it is a reference, not a hard bound. Recomputed on 5 Dec for P5 and P7, whose formulas until then counted the matrix once per product or solve (see `../CHANGES.md`). |")
+w("| SOL fraction | Speed-of-light time divided by the kernel's time. Speed-of-light time = max(flops / peak flop rate, compulsory bytes / memory bandwidth) for the whole timed call: every input read once, every output written once, a division counted as 4 flops; " + GLOSSARY_PEAKS + ". 1.0 = at the measured peak; it is a reference, not a hard bound. Recomputed on 5 Dec for P5 and P7, whose formulas until then counted the matrix once per product or solve (see `../CHANGES.md`). |")
 w("| fast_p | Share of sessions that ended with a correct submission whose regime score is above p (faster than p times the starter). |")
 w("| First correct | The first `run` or `submit` of a session that passed the hidden correctness check. |")
 w("| Expert | Our own reference solution, timed on the same laptop while the task was built, with other work running, not under screening conditions. |")

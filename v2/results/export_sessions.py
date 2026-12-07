@@ -10,6 +10,11 @@ Usage (needs the raw records of the studies you name):
 Merges into sessions.jsonl next to this file: rows of the named studies are
 replaced, rows of every other study are kept.
 
+    python3 export_sessions.py --peaks <machine file>
+recomputes the SOL fields of every session with one machine's measured peaks
+(see `apply_peaks`). An export resets the named studies to the peaks their
+sessions used, so run --peaks again after every export.
+
 Re-timed results. When `akol final-batch <trials dir>` has been run, each
 session folder holds a final.json (the batch row of that session) and the
 trials dir a final_batch.json (the batch's settings). A session with a
@@ -242,7 +247,44 @@ def session(study, t, folder=None):
     }
 
 
+def apply_peaks(machine_file):
+    """Recompute every regime's SOL in sessions.jsonl with the peaks of one machine file.
+
+    Why (6 Dec): the sessions used the 3 Dec calibration, taken before a change
+    to the calibration loops; the 5 Dec recalibration of the same laptop has the
+    same bandwidth but a 16% lower flop rate (OPEN_WORK item 7). EXPERIMENT_DESIGN.md
+    section 4.3 asks for the machine's measured peaks, so the tables use the
+    corrected ones. Each regime row already holds its flops and bytes, so no raw
+    record is needed. `sol_*_recorded` (what the session saw) is left unchanged;
+    each session gets `sol_peaks` saying which peaks its SOL now uses.
+    """
+    cal = json.load(open(machine_file))
+    cal = cal.get("calibration", cal)
+    fp, bw = float(cal["flops_per_second"]), float(cal["bytes_per_second"])
+    out = Path(__file__).with_name("sessions.jsonl")
+    rows, changed = [json.loads(l) for l in open(out)], 0
+    for s in rows:
+        touched = False
+        for j in s.get("judged") or []:
+            for r in j.get("regimes") or []:
+                if not r.get("flops") or not r.get("bytes"):
+                    continue
+                fs, bs = r["flops"] / fp, r["bytes"] / bw
+                r["sol_s"], r["sol_bound"] = max(fs, bs), ("flops" if fs >= bs else "bytes")
+                cand = r.get("candidate_median_s")
+                r["sol_fraction"] = r["sol_s"] / cand if cand else None
+                touched = True
+        if touched:
+            s["sol_peaks"] = {"flops_per_second": fp, "bytes_per_second": bw,
+                              "measured_at": cal.get("measured_at")}  # no host name: it is personal
+            changed += 1
+    out.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    print(f"SOL recomputed with {fp / 1e9:.1f} GFLOP/s and {bw / 1e9:.1f} GB/s for {changed} sessions; {out}")
+
+
 def main(args):
+    if args[:1] == ["--peaks"]:
+        return apply_peaks(args[1])
     out = Path(__file__).with_name("sessions.jsonl")
     named = {a.split("=", 1)[0] for a in args}
     kept = [json.loads(l) for l in open(out)] if out.exists() else []

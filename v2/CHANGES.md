@@ -152,7 +152,7 @@ No new sessions were run. The work closed gaps that the screens and reviews had 
 
 - **Two task checks tightened** (section 5, last two bullets). The best final kernel of every affected session still passes.
 - **`akol termcheck` uses the task's own `check` rule.** Before, it compared with fixed tolerances, which do not match the checks of P5 (matrix-vector product) and P6 (charge deposition). It now also reports which check rejected a changed output, so a malformed change cannot count as evidence. Results on the three built tasks did not change.
-- **Re-timed results can reach the tables.** `results/export_sessions.py` reads `akol final-batch` output, and only if it matches the batch's own record. No re-timing has been run yet (`OPEN_WORK.md` item 1).
+- **Re-timed results can reach the tables.** `results/export_sessions.py` reads `akol final-batch` output, and only if it matches the batch's own record. The first re-timing ran on 6 Dec (section 8).
 - **The final kernels of P5 (matrix-vector product) were read** (`results/p5_kernel_reading.md`). The code confirms the account of the one-product regime in `RESULTS.md` §2.3.
 - **The acceptance gates were recorded** in each task's `authoring/card.md`. P5 (matrix-vector product) fails S3, the recall gate: a single call with no tools gets too much of the gain. This is now an open decision (`OPEN_WORK.md` item 18).
 
@@ -168,3 +168,10 @@ These changes were reviewed four times; the last review passed at 7/10 (`reviews
 - **Harness.** Trial order is randomised. One session at a time is the default, under a session lock. JIT time is left out of the agent's wall-time limit.
 - **Published design restored.** Three points in `DESIGN.md` had drifted from the design with no recorded decision: the speed-of-light measurement, the primary test, and the H200 as the target GPU. They now follow it again.
 
+## 8. Quiet-machine checks (5–6 Dec)
+
+With nothing else running on the laptop, three checks the design requires were run. Results are in `RESULTS.md` §3.
+- **Calibration.** The peaks were re-measured: bandwidth unchanged, flop rate 16% lower than the 3 Dec value. The tables now use the new peaks (`results/export_sessions.py --peaks`); the values the sessions saw stay as `*_recorded`. Speed-of-light fractions of regimes limited by arithmetic rise by 19%.
+- **Noise floor (A/A test)** for P5, P6 and P7 (`results/aa/`). P5 and P7 are tight; single regimes of P6 vary by up to about 20%.
+- **Re-timing of screen 4.** All 24 final kernels were re-timed one at a time with the harness copy the sessions used. No session's score moved by more than 10%, and the model order held.
+- **Opus recall** for P5 and P6 with a streamed, larger reply (`harness/scripts/recall_streamed.py`) did not run: the API refused the key. It stays open (`OPEN_WORK.md` item 12).
