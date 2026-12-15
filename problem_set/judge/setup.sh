@@ -3,7 +3,8 @@
 #   setup.sh [warp] [julia] [kokkos] [cubecl] [rust_cuda]      default: all
 # rust_cuda also needs LLVM 7 (set LLVM_CONFIG); rust-cuda's own container images include it. CubeCL's build
 # fetches its own LLVM, so the first build needs a network.
-# Versions are pinned. Cargo.lock and the Julia manifest are made on the first run: commit them before a study starts.
+# Versions are pinned. CubeCL's Cargo.lock is committed. The rust_cuda lock and the Julia manifest are made on
+# the first run: commit them before a study starts.
 set -euo pipefail
 H=/opt/akol; here=$(cd "$(dirname "$0")" && pwd); W=${AKOL_WORK:-/var/akol}; mkdir -p $H/{builds,vendor} $W
 want=" ${*:-warp julia kokkos cubecl rust_cuda} "; has() { [[ $want == *" $1 "* ]]; }

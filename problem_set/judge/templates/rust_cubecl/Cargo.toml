@@ -8,5 +8,7 @@ crate-type = ["cdylib"]
 [dependencies]
 cubecl = { version = "=0.11.4", default-features = false, features = ["cuda"] }
 pollster = "=0.4.0"
+# CubeCL was built with 231.0.0; 231.0.6 hides functions that its LLVM layer needs.
+llvm-sys = { version = "=231.0.0", features = ["no-llvm-linking", "disable-alltargets-init"] }
 [patch.crates-io]
 cubecl-cuda = { path = "/opt/akol/vendor/cubecl-cuda-0.11.4" }

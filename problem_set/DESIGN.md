@@ -211,10 +211,10 @@ The test cases, hidden inputs, checks, timing and scoring are the same for every
 | Item | Detail |
 |---|---|
 | GPU test | No track has been built or graded on a GPU. Start with the `gemm` starting versions |
-| Starting versions | Same algorithm in every track, so no language starts ahead. `test_starters.py` checked the results on a CPU with small inputs. Real GPU compilers, full sizes and speed are untested |
+| Starting versions | Same algorithm in every track, so no language starts ahead. `test_starters.py` checked the results on a CPU with small inputs. The CubeCL files, our wrapper and the patch also type-check against the real CubeCL crate with its CUDA backend. Real GPU compilers, full sizes and speed are untested |
 | Agent isolation | The agent must reach the front end but not the judge behind it. Run it in its own network namespace. This is not set up yet |
 | Seeds | Each deployment must create its own secret seeds. The judge refuses to record grades with the public ones |
-| Version locks | `setup.sh` creates the Rust lock files on its first run. Commit them, and record the Triton version, before the study |
+| Version locks | CubeCL's lock file is committed, because a newer `llvm-sys` release (231.0.6) breaks CubeCL 0.11.4. `setup.sh` creates the `rust_cuda` lock and the Julia manifest on its first run. Commit them, and record the Triton version, before the study |
 | Platform | Their judge needs Linux and DaCe, and has not been run by us |
 | rust-cuda | Needs LLVM 7 and a fixed nightly compiler. It is the likeliest track to need more work |
 | Other kernels | Only our nine were copied. Code that lists the full set may need a check |
