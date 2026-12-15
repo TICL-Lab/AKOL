@@ -305,7 +305,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/cpp_cuda.md",
-  "sha256": "89d24b9110b774e36ff500b5eca3ffd58b1dd7c7ff6d2f54c4bf9e7d761f4199",
+  "sha256": "55b5e7e5e156880381c32be8aa2199acc0738336cbb9bf9a6da376d382b849c5",
   "problem": "OH3",
   "language": "C++",
   "level": "explicit",
@@ -324,7 +324,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/cpp_kokkos.md",
-  "sha256": "afea0265568e000d530b45631a38546c55db8dc4916d5b38e6b6a05111dc2b06",
+  "sha256": "99b4a6f3cc355e545cf1be7502f7dd3ee0080eb29dec9c72f6ecff916734f3f4",
   "problem": "OH3",
   "language": "C++",
   "level": "higher",
@@ -343,7 +343,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/julia_cuda.md",
-  "sha256": "ac2a6f22f7d54a189f9e22ef12c342e46803c034c7d7c4473ecba79346a0034c",
+  "sha256": "03fa63c17aa8c70e78321aa9b6eb8f3f1f099ac6530f4cb016e93f16c42c0652",
   "problem": "OH3",
   "language": "Julia",
   "level": "explicit",
@@ -362,7 +362,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/julia_ka.md",
-  "sha256": "576ed5f2e5931999d850257b053776536e32dcab00eb23f10fba92e192195037",
+  "sha256": "90c18b443812514b56f5058f6e310401242413d9f94659e13d94a14e524b6277",
   "problem": "OH3",
   "language": "Julia",
   "level": "higher",
@@ -381,7 +381,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/python_triton.md",
-  "sha256": "c1ecb34dbfe5fb9795165f226773c60a8660966d1f3ede7683bab9a2a40847a5",
+  "sha256": "7a046a87e084917634f0f6d0ef97b28227d760a4ae98a40489b1eab86277154d",
   "problem": "OH3",
   "language": "Python",
   "level": "higher",
@@ -400,7 +400,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/python_warp.md",
-  "sha256": "615d76d8636d64e12b268cee1475464e4c270996f429092c704112403fa7f701",
+  "sha256": "49b3d2c6caf571552fb8d263694cdf0600dbc52e569eb409d82d740c4a657db5",
   "problem": "OH3",
   "language": "Python",
   "level": "explicit",
@@ -419,7 +419,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/rust_cubecl.md",
-  "sha256": "aa9aad6bcb4cf897fb9f22f44ebdfb99f301fd75fd66a458c19bd1195743756d",
+  "sha256": "f99a7870c148b1858d2e0eb548808724d387939312e52f5af95dda68ca13f1aa",
   "problem": "OH3",
   "language": "Rust",
   "level": "higher",
@@ -438,7 +438,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/rust_cuda.md",
-  "sha256": "d8ee04d26d6792d6b1951f70e12f9510b18b349e9b7eaca2439ca9315b9fa08b",
+  "sha256": "b85eef4e841d4a88c37a7762c05c4bef804cd646155f793e581c8a0f320f3dcf",
   "problem": "OH3",
   "language": "Rust",
   "level": "explicit",

@@ -19,7 +19,7 @@ def jacobi_2d(T, A, B):
             for i in range(1, n - 1):
                 for j in range(1, n - 1): Y[i, j] = 0.2 * (X[i, j] + X[i, j-1] + X[i, j+1] + X[i+1, j] + X[i-1, j])
 def azimint_hist(data, radius, npt, out):
-    lo, hi = radius.min(), radius.max(); e = [lo + b * (hi - lo) / npt for b in range(npt)] + [hi]
+    lo, hi = radius.min(), radius.max(); e = [lo + b * ((hi - lo) / npt) for b in range(npt)] + [hi]
     for b in range(npt):
         m = [p for p in range(len(data)) if e[b] <= radius[p] and (radius[p] < e[b+1] or b == npt - 1)]
         out[b] = sum(data[p] for p in m) / len(m)

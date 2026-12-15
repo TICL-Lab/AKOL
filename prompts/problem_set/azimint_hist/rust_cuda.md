@@ -7,7 +7,7 @@ You are optimizing one GPU kernel. `problem_set/azimint_hist/rust_cuda/candidate
 Average `data` over equal-width bins of `radius`:
 
     rmin, rmax = minimum and maximum of radius
-    edge[b]    = rmin + b * (rmax - rmin) / npt   for b < npt,   edge[npt] = rmax
+    edge[b]    = rmin + b * ((rmax - rmin) / npt)   for b < npt,   edge[npt] = rmax
     out[b]     = (sum of data[p] in bin b) / (number of points p in bin b)
 
 - Point `p` is in bin `b` when `edge[b] <= radius[p] < edge[b+1]`. The last bin also includes `rmax`.
