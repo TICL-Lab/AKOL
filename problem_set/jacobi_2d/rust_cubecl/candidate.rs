@@ -14,7 +14,7 @@ fn sweep(A: &[f64], B: &mut [f64], N: i64, ni: i64, nj: i64) {
 
 pub fn jacobi_2d_fp64(client: &Client, A: &Handle, B: &Handle, N: i64, TSTEPS: i64) {
     unsafe {
-        for t in 0..TSTEPS {
+        for _t in 0..TSTEPS {
             sweep::launch_unchecked(
                 client,
                 CubeCount::Static(((N - 2) as u32).div_ceil(16), ((N - 2) as u32).div_ceil(16), 1),

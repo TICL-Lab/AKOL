@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Run every starting version on the CPU and compare it with the kernel's formula. No GPU needed.
 
-  test_starters.py [--tracks cpp_cuda,...] [--julia <julia>] [--rustc <rustc>]
+  test_starters.py [--tracks cpp_cuda,...] [--julia <julia>] [--rustc <rustc>] [--cubecl]
 
 Small stand-ins replace each framework: they run the launches in order, once with threads counting up and once counting
 down, so a kernel whose threads depend on each other gives different answers. Warp is the real package, on its CPU device.
 This checks the algorithms, the argument order, the array sizes and the host and kernel syntax of C++, Julia, Rust and
-Python. It does not check that the real GPU compilers accept the files. A track whose tool is missing is reported as SKIPPED."""
-import argparse, ctypes, pathlib, re, shutil, subprocess, sys, tempfile, types
+Python. It does not check that the real GPU compilers accept the files. `--cubecl` also type-checks the
+CubeCL files against the real CubeCL crate (needs cargo and the network on first use). A track whose tool is missing is reported as SKIPPED."""
+import argparse, ctypes, importlib.util, pathlib, re, shutil, subprocess, sys, tempfile, types
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE / "judge")]
 import check_prompts as CP, check_source, wrap
@@ -23,7 +24,8 @@ class Arr(np.ndarray):
 def case(k, seed):
     """Arguments by name, and the expected arrays."""
     a = wrap.abi(k); rng = np.random.default_rng(seed); names = a["pyargs"].split(); vals = list(CP.inputs(rng)[k])
-    if k == "trisolv": names = ["L", "x", "b", "N"] if a["pyargs"].split() == ["L", "x", "b", "N"] else names
+    if k == "azimint_hist" and seed:   # points exactly on the bin edges and just below them
+        e = 0.1 + np.arange(97) * ((0.9 - 0.1) / 97); r = np.concatenate([[0.1, 0.9], e, np.nextafter(e[1:], 0), 0.1 + 0.8 * rng.random(3000)]); vals = [rng.random(r.size), r, 97, np.zeros(97)]
     t = {n: ty for n, ty, p in a["args"] if p}; x = {n: np.array(v, DT[t[n]], order="C") if n in t else v for n, v in zip(names, vals)}
     if k == "spgemm_hash": x["C_indices"][:] = -1
     want = {n: v.copy() if n in t else v for n, v in x.items()}; getattr(CP, k)(*[want[n] for n in names])
@@ -120,7 +122,7 @@ def triton_modules(state):
 def python(track, k, tmp, opt):
     src = (HERE / k / track / "candidate.py").read_text(); state = {"down": 0}
     if track == "python_triton": sys.modules.update(triton_modules(state))
-    m = types.ModuleType(f"{track}_{k}"); sys.modules[m.__name__] = m; exec(compile(src.replace("cuda:0", "cpu"), f"{k}/{track}", "exec"), m.__dict__)
+    f = tmp / f"{track}_{k}.py"; f.write_text(src.replace("cuda:0", "cpu")); sp = importlib.util.spec_from_file_location(f.stem, f); m = importlib.util.module_from_spec(sp); sys.modules[f.stem] = m; sp.loader.exec_module(m)
     def go(a, x, full, down): state["down"] = down; r = getattr(m, a["pyname"])(*[x[n].view(Arr) if isinstance(x[n], np.ndarray) else x[n] for n in a["pyargs"].split()]); assert r is None
     return go
 
@@ -169,7 +171,7 @@ def rust(track, k, tmp, opt):
         head = RUST_CUBE; src = src.replace("use cubecl::", "use crate::cubecl::")
         for f, ps in re.findall(r"#\[cube\(launch_unchecked\)\]\nfn (\w+)\((.*)\)", src):
             ps = [p.split(": ", 1) for p in ps.split(", ")]; ar = [(n, "mut " in t, t.split("[")[1][:-1]) if "[" in t else (n, None, t) for n, t in ps]
-            src += f"\npub mod {f} {{ use crate::cubecl::{{client::Client, prelude::*}}; pub unsafe fn launch_unchecked(_: &Client, c: CubeCount, d: CubeDim, " + ", ".join(f"{n}: {t if w is None else 'BufferArg'}" for n, w, t in ar) + f") {{ let CubeCount::Static(x, y, z) = c; crate::each([x, y, z], d.0, || super::{f}(" + ", ".join(n if w is None else f"{n}.get{'_mut' if w else ''}::<{t}>()" for n, w, t in ar) + ")); } }"
+            src += f"\npub mod {f} {{ use crate::cubecl::{{client::Client, prelude::*}}; pub unsafe fn launch_unchecked(_: &Client, count_: CubeCount, dim_: CubeDim, " + ", ".join(f"{n}: {t if w is None else 'BufferArg'}" for n, w, t in ar) + f") {{ let CubeCount::Static(x_, y_, z_) = count_; crate::each([x_, y_, z_], dim_.0, || super::{f}(" + ", ".join(n if w is None else f"{n}.get{'_mut' if w else ''}::<{t}>()" for n, w, t in ar) + ")); } }"
         src = src.replace("#[cube(launch_unchecked)]\n", ""); src = re.sub(r"\b(CUBE_POS|UNIT_POS|CUBE_DIM)_([XY])\b", lambda m: f"(unsafe {{ crate::POS[{['CUBE_POS', 'UNIT_POS', 'CUBE_DIM'].index(m[1])}][{'XY'.index(m[2])}] }})", src)
         al = wrap.cubecl_len(a); R = {"f64": "f64", "i64": "i64", "i32": "i32"}
         src += f"\n#[no_mangle] pub unsafe extern \"C\" fn {a['symbol']}_c(" + ", ".join(f"{n}: {'*mut ' if p else ''}{R[t]}" for n, t, p in a["args"]) + f", _w: *mut u8, _s: i64) {{ use crate::cubecl::server::Handle; {a['symbol']}(&crate::cubecl::client::Client, " + ", ".join(f"&Handle({n} as *mut u8, (({al[n]}) as usize) * {wrap.SIZE[t]})" if p else n for n, t, p in a["args"]) + "); }"; a = {**a, "symbol": a["symbol"] + "_c"}
@@ -218,8 +220,14 @@ def julia(track, cases, tmp, opt):
     for i, (k, seed, down, a, full) in enumerate(cases): out[k, seed, down] = {n: np.fromfile(tmp / f"{i}_{n}", DT[t]).reshape(full[n].shape) for n, t, p in a["args"] if p}
     return out
 
+def cubecl_check(tmp, opt):
+    d = tmp / "cubecl"; (d / "src").mkdir(parents=True); (d / "Cargo.toml").write_text('[package]\nname = "check"\nversion = "0.1.0"\nedition = "2021"\n[dependencies]\ncubecl = { version = "=0.11.4", default-features = false }\n')
+    for k in KERNELS: shutil.copy(HERE / k / "rust_cubecl/candidate.rs", d / "src" / f"{k}.rs")
+    (d / "src/lib.rs").write_text("".join(f"pub mod {k};\n" for k in KERNELS)); r = subprocess.run(["cargo", "check", "-q", "-j", "3", "--target-dir", str(pathlib.Path(tempfile.gettempdir()) / "akol-cubecl-check")], cwd=d).returncode
+    print("rust_cubecl: " + ("REJECTED by the real CubeCL crate" if r else "accepted by the real CubeCL crate")); return bool(r)
+
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("--tracks", default=",".join(EXT)); p.add_argument("--cxx", default="clang++"); p.add_argument("--rustc", default="rustc"); p.add_argument("--julia", default="julia"); opt = p.parse_args(); bad = 0; tmp = pathlib.Path(tempfile.mkdtemp(prefix="starters-"))
+    p = argparse.ArgumentParser(); p.add_argument("--tracks", default=",".join(EXT)); p.add_argument("--cxx", default="clang++"); p.add_argument("--rustc", default="rustc"); p.add_argument("--julia", default="julia"); p.add_argument("--cubecl", action="store_true"); opt = p.parse_args(); bad = 0; tmp = pathlib.Path(tempfile.mkdtemp(prefix="starters-"))
     np.seterr(invalid="ignore")   # lanes past the end compute 0 / 0 and are masked out
     for track in opt.tracks.split(","):
         rejected = [k for k in KERNELS if check_source.check(track, (HERE / k / track / f"candidate.{EXT[track]}").read_text())]; wrong = []
@@ -234,5 +242,6 @@ def main():
             go = {k: (cpp if track[:3] == "cpp" else rust if track[:4] == "rust" else python)(track, k, tmp, opt) for k in KERNELS}
             for k, s, d, a, x, full, w in runs: go[k](a, x, full, d); wrong += [(k, n) for n in compare(a, full, w)]
         print(f"{track}: " + (f"WRONG {sorted(set(wrong))}" if wrong else f"{len(KERNELS)} kernels ok") + (f"; source rules reject {rejected}" if rejected else "")); bad += bool(wrong or rejected)
+    if opt.cubecl: bad += cubecl_check(tmp, opt)
     shutil.rmtree(tmp, ignore_errors=True); raise SystemExit(bool(bad))
 if __name__ == "__main__": main()

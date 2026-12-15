@@ -6,9 +6,9 @@ use cubecl::{client::Client, prelude::*, server::Handle};
 fn filter_line(src: &[f64], dst: &mut [f64], length: i64, across: i64, along: i64, a1: f64, a2: f64, a3: f64, a4: f64, b1: f64, b2: f64, ni: i64) {
     let i = (CUBE_POS_X * CUBE_DIM_X + UNIT_POS_X) as i64;
     if i < ni {
-        let mut x1: f64 = 0.0;
-        let mut y1: f64 = 0.0;
-        let mut y2: f64 = 0.0;
+        let mut x1 = 0.0f64;
+        let mut y1 = 0.0f64;
+        let mut y2 = 0.0f64;
         for p in 0..length {
             let x0: f64 = src[(i * across + p * along) as usize];
             let y0: f64 = a1 * x0 + a2 * x1 + b1 * y1 + b2 * y2;
@@ -17,10 +17,10 @@ fn filter_line(src: &[f64], dst: &mut [f64], length: i64, across: i64, along: i6
             y2 = y1;
             y1 = y0;
         }
-        let mut r1: f64 = 0.0;
-        let mut r2: f64 = 0.0;
-        let mut s1: f64 = 0.0;
-        let mut s2: f64 = 0.0;
+        let mut r1 = 0.0f64;
+        let mut r2 = 0.0f64;
+        let mut s1 = 0.0f64;
+        let mut s2 = 0.0f64;
         for m in 0..length {
             let q: i64 = i * across + (length - 1 - m) * along;
             let s0: f64 = a3 * r1 + a4 * r2 + b1 * s1 + b2 * s2;

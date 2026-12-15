@@ -6,7 +6,7 @@ use cubecl::{client::Client, prelude::*, server::Handle};
 fn row_bound(A_indices: &[i64], A_indptr: &[i64], B_indptr: &[i64], bound: &mut [i64], N: i64, ni: i64) {
     let i = (CUBE_POS_X * CUBE_DIM_X + UNIT_POS_X) as i64;
     if i < ni {
-        let mut n: i64 = 0;
+        let mut n = 0i64;
         for p in A_indptr[i as usize]..A_indptr[(i + 1) as usize] {
             let j: i64 = A_indices[p as usize];
             n = n + B_indptr[(j + 1) as usize] - B_indptr[j as usize];
@@ -17,7 +17,7 @@ fn row_bound(A_indices: &[i64], A_indptr: &[i64], B_indptr: &[i64], bound: &mut 
 
 #[cube(launch_unchecked)]
 fn running_sum(counts: &[i64], starts: &mut [i64], M: i64) {
-    let mut total: i64 = 0;
+    let mut total = 0i64;
     starts[0] = 0;
     for i in 0..M {
         total = total + counts[i as usize];
@@ -30,14 +30,14 @@ fn row_columns(A_indices: &[i64], A_indptr: &[i64], B_indices: &[i64], B_indptr:
     let i = (CUBE_POS_X * CUBE_DIM_X + UNIT_POS_X) as i64;
     if i < ni {
         let base: i64 = starts[i as usize];
-        let mut n: i64 = 0;
+        let mut n = 0i64;
         for p in A_indptr[i as usize]..A_indptr[(i + 1) as usize] {
             let j: i64 = A_indices[p as usize];
             for q in B_indptr[j as usize]..B_indptr[(j + 1) as usize] {
                 let c: i64 = B_indices[q as usize];
-                let mut lo: i64 = 0;
-                let mut hi: i64 = n + 0;
-                for probe in 0..32 {
+                let mut lo = 0i64;
+                let mut hi: i64 = n + 0; // a copy
+                for _probe in 0..32 {
                     if lo < hi {
                         let mid: i64 = (lo + hi) / 2;
                         if found[(base + mid) as usize] < c {
@@ -47,7 +47,7 @@ fn row_columns(A_indices: &[i64], A_indptr: &[i64], B_indices: &[i64], B_indptr:
                         }
                     }
                 }
-                let mut fresh: i64 = 1;
+                let mut fresh = 1i64;
                 if lo < n {
                     if found[(base + lo) as usize] == c {
                         fresh = 0;

@@ -15,7 +15,7 @@ fn rank_two_update(A: &mut [f64], u1: &[f64], u2: &[f64], v1: &[f64], v2: &[f64]
 fn transposed_product(A: &[f64], x: &mut [f64], y: &[f64], z: &[f64], N: i64, beta: f64, ni: i64) {
     let i = (CUBE_POS_X * CUBE_DIM_X + UNIT_POS_X) as i64;
     if i < ni {
-        let mut s: f64 = 0.0;
+        let mut s = 0.0f64;
         for j in 0..N {
             s = s + A[(j * N + i) as usize] * y[j as usize];
         }
@@ -27,7 +27,7 @@ fn transposed_product(A: &[f64], x: &mut [f64], y: &[f64], z: &[f64], N: i64, be
 fn product(A: &[f64], w: &mut [f64], x: &[f64], N: i64, alpha: f64, ni: i64) {
     let i = (CUBE_POS_X * CUBE_DIM_X + UNIT_POS_X) as i64;
     if i < ni {
-        let mut s: f64 = 0.0;
+        let mut s = 0.0f64;
         for j in 0..N {
             s = s + A[(i * N + j) as usize] * x[j as usize];
         }

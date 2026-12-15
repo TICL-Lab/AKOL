@@ -207,7 +207,7 @@ class RustCuda(C):
     def maxi(s, a, b): t = s.x(a); return f"{t if t.isidentifier() or t[0] != '*' else '(' + t + ')'}.max({s.x(b)})"
     def fn(s, n, a): return f"{s.x(a[0], 9) if not s.host or not isinstance(a[0], ast.Constant) else s.x(a[0]) + 'f64'}.{n if n != 'pow' else 'powf'}({s.x(a[1]) if len(a) > 1 else ''})" if not isinstance(a[0], ast.UnaryOp) and not isinstance(a[0], ast.BinOp) else f"({s.x(a[0])}).{n}()"
     def declare(s, n, t, v): return f"let {'mut ' if n in s.k.mut else ''}{n}: {t} = {s.x(v)};"
-    def loop(s, v, a, b): return f"for {v} in {s.x(a)}..{s.x(b, 1) if not isinstance(b, ast.BinOp) else '(' + s.x(b) + ')'} {{".replace("(", "(", 1)
+    def loop(s, v, a, b): return f"for {'_' if v in ('t', 'probe') else ''}{v} in {s.x(a)}..{s.x(b, 1) if not isinstance(b, ast.BinOp) else '(' + s.x(b) + ')'} {{".replace("(", "(", 1)
     def cond(s, c): return f"if {s.x(c)} {{"
     ids_x = "(thread::block_idx_{0}() * thread::block_dim_{0}() + thread::thread_idx_{0}()) as i64"
     def kernel(s):
@@ -233,7 +233,9 @@ class CubeCL(RustCuda):
     def index(s, a, i): return f"{a}[{s.idx(i)}]"
     def cast(s, t, e): return RustCuda.cast(s, t, e) if not isinstance(e, ast.Subscript) else f"{s.x(e)} as {s.ty[t]}"
     def where(s, c, a, b): return f"select({s.x(c)}, {s.x(a)}, {s.x(b)})"
-    def declare(s, n, t, v): return f"let {'mut ' if n in s.k.mut else ''}{n}: {t} = {s.x(v)}{' + 0' if isinstance(v, ast.Name) and v.id in s.k.mut else ''};"
+    def declare(s, n, t, v):   # CubeCL rejects a type next to a literal, and a plain `let mut a = b` would share b
+        if isinstance(v, ast.Constant): return f"let mut {n} = {v.value!r}{t};"
+        return f"let {'mut ' if n in s.k.mut else ''}{n}: {t} = {s.x(v)}{' + 0; // a copy' if isinstance(v, ast.Name) and v.id in s.k.mut else ';'}"
     ids_x = "(CUBE_POS_{0} * CUBE_DIM_{0} + UNIT_POS_{0}) as i64"
     def kernel(s):
         k = s.k; X = s.ids_x; s.ids_x = "{0}"; t = RustCuda.kernel(s).split("\n")[2:]; s.ids_x = X; g = k.grid

@@ -69,8 +69,8 @@ fn chunk_histogram(data: &[f64], radius: &[f64], limits: &[f64], sums: &mut [f64
 fn combine(sums: &[f64], counts: &[f64], out: &mut [f64], CHUNKS: i64, npt: i64, nb: i64) {
     let b = (CUBE_POS_X * CUBE_DIM_X + UNIT_POS_X) as i64;
     if b < nb {
-        let mut s: f64 = 0.0;
-        let mut n: f64 = 0.0;
+        let mut s = 0.0f64;
+        let mut n = 0.0f64;
         for c in 0..CHUNKS {
             s = s + sums[(c * npt + b) as usize];
             n = n + counts[(c * npt + b) as usize];

@@ -211,6 +211,7 @@ The test cases, hidden inputs, checks, timing and scoring are the same for every
 | Item | Detail |
 |---|---|
 | GPU test | No track has been built or graded on a GPU. Start with the `gemm` starting versions |
+| Starting versions | Same algorithm in every track, so no language starts ahead. `test_starters.py` checked the results on a CPU with small inputs. Real GPU compilers, full sizes and speed are untested |
 | Agent isolation | The agent must reach the front end but not the judge behind it. Run it in its own network namespace. This is not set up yet |
 | Seeds | Each deployment must create its own secret seeds. The judge refuses to record grades with the public ones |
 | Version locks | `setup.sh` creates the Rust lock files on its first run. Commit them, and record the Triton version, before the study |

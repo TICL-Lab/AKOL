@@ -23,7 +23,7 @@ mod host {
         let _ = (workspace, workspace_size);
         let stream = Stream::new(StreamFlags::DEFAULT, None).unwrap();
         let sweep = crate::module().get_function("sweep").unwrap();
-        for t in 0..TSTEPS {
+        for _t in 0..TSTEPS {
             launch!(sweep<<<(((N - 2) as u32).div_ceil(16), ((N - 2) as u32).div_ceil(16), 1), (16, 16, 1), 0, stream>>>(A, B, N, N - 2, N - 2)).unwrap();
             launch!(sweep<<<(((N - 2) as u32).div_ceil(16), ((N - 2) as u32).div_ceil(16), 1), (16, 16, 1), 0, stream>>>(B, A, N, N - 2, N - 2)).unwrap();
         }

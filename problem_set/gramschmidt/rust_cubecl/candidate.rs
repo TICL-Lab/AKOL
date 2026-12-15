@@ -4,7 +4,7 @@ use cubecl::{client::Client, prelude::*, server::Handle};
 // Four launches per column.
 #[cube(launch_unchecked)]
 fn column_norm(A: &[f64], R: &mut [f64], k: i64, M: i64, N: i64) {
-    let mut s: f64 = 0.0;
+    let mut s = 0.0f64;
     for i in 0..M {
         let a: f64 = A[(i * N + k) as usize];
         s = s + a * a;
@@ -25,7 +25,7 @@ fn project(A: &[f64], Q: &[f64], R: &mut [f64], k: i64, M: i64, N: i64, nc: i64)
     let c = (CUBE_POS_X * CUBE_DIM_X + UNIT_POS_X) as i64;
     if c < nc {
         let j: i64 = k + 1 + c;
-        let mut s: f64 = 0.0;
+        let mut s = 0.0f64;
         for i in 0..M {
             s = s + Q[(i * N + k) as usize] * A[(i * N + j) as usize];
         }

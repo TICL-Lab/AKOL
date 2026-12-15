@@ -40,7 +40,7 @@ pub unsafe fn row_columns(A_indices: *const i64, A_indptr: *const i64, B_indices
                 let c: i64 = *B_indices.add(q as usize);
                 let mut lo: i64 = 0;
                 let mut hi: i64 = n;
-                for probe in 0..32 {
+                for _probe in 0..32 {
                     if lo < hi {
                         let mid: i64 = (lo + hi) / 2;
                         if *found.add((base + mid) as usize) < c {
