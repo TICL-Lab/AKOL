@@ -3,6 +3,7 @@ args: A_indices:i64*, A_indptr:i64*, B_indices:i64*, B_indptr:i64*, C_indices:i6
 symbol: spgemm_hash_csr_fp64
 pyname: spgemm_hash
 pyargs: A_indices A_indptr B_indices B_indptr N M C_indices C_indptr
+derive: K=B_indptr.size-1 nnz_A=A_indices.size nnz_B=B_indices.size nnz_C_cap=C_indices.size
 outputs: C_indices C_indptr
 tolerance: All outputs are integers and must match exactly.
 precision: Narrower integers inside the kernel are allowed if the result stays exact for every allowed input. The outputs stay Int64.

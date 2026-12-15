@@ -1,7 +1,7 @@
 [
  {
   "prompt": "prompts/problem_set/gemm/cpp_cuda.md",
-  "sha256": "6c060460399b4f9f63c43f79fbc53f11596eb1603871ba20bed683bc791b8018",
+  "sha256": "dad42b9c021168f3701afb380c9b334d4223a01235f621f91d75087eebce5b81",
   "problem": "OH1",
   "language": "C++",
   "level": "explicit",
@@ -20,11 +20,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/cpp_kokkos.md",
-  "sha256": "39ff15a729242a1be3da194a12929e82729243aa7890797eafb0caade533b160",
+  "sha256": "99d99c032844e92a44666327eee9d1ec3136f2c7f4e76577ee6a30228b379809",
   "problem": "OH1",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemm.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -39,11 +39,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/julia_cuda.md",
-  "sha256": "810541443515805d471c72190edee7f87785d87e168f2a28825c8d32d7641583",
+  "sha256": "3a48bead0ff2ffa8e72152d72a3a3cfa5e7f1f93be0a977000658c96e6581b30",
   "problem": "OH1",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemm.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -58,11 +58,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/julia_ka.md",
-  "sha256": "b7618c31bef769485678ceb5f411b5f93eda9124af8db6936b224c1a0513c74c",
+  "sha256": "4e4c496d4a92fd0bb125329770bde4ab22ff13331d1b692778f6845ea2966c26",
   "problem": "OH1",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemm.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -77,7 +77,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/python_triton.md",
-  "sha256": "08cc90c8936477efcaec30672f326946bffac3214f7042bfc6dec25accb66077",
+  "sha256": "2e4f8e96df8d85792f66bc1fb9a604f1da5c40a84cd9e81b2c6b27889a968044",
   "problem": "OH1",
   "language": "Python",
   "level": "higher",
@@ -96,11 +96,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/python_warp.md",
-  "sha256": "be3eeb5772c01ee954f1a9b684e18e2c1a4cb9468d5074a6b1ea006b8266e5bd",
+  "sha256": "13def5df2065fd16a27804b180407b3c1bccd12efd4ef9490bd1d3513770052b",
   "problem": "OH1",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/gemm.md",
    "problem_set/templates/languages/python_warp.md",
@@ -115,11 +115,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/rust_cubecl.md",
-  "sha256": "ec8610b6464e15cf3e56ec362cafad7fa2f53cc2409fb679d8ef8300bbc76b51",
+  "sha256": "404955d881ef7d38b39c8c064d42d3ec32417fee193d5942f1324daf7a97c780",
   "problem": "OH1",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemm.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -134,11 +134,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/rust_cuda.md",
-  "sha256": "f5888be9fa61773d45120dd5a875a28bba74096bb6aabfdd95f78ae582fece55",
+  "sha256": "48b95b5dddd0d9808b6ec5b2c5ad45e055867a6c561b566321738d51bcaeabbc",
   "problem": "OH1",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemm.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -153,7 +153,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/cpp_cuda.md",
-  "sha256": "01573f8af484c016f8877336448a00c5b7f5815e0912e442cd2154cd5240aaa1",
+  "sha256": "536cc0c5626dddaa24553514c1658b3ca4244421faa6d04725801cc7d062d54e",
   "problem": "OH2",
   "language": "C++",
   "level": "explicit",
@@ -172,11 +172,11 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/cpp_kokkos.md",
-  "sha256": "fb8977827da13c030b30f3af89a47481a35eb77092c2d20eeb07124bdbdec8e7",
+  "sha256": "230c3f7ab21fac14fb0e66be1b02aa38183b1f26539713f1e89a17ed576ff494",
   "problem": "OH2",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/jacobi_2d.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -191,11 +191,11 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/julia_cuda.md",
-  "sha256": "652a0fc22c9a7c557867ac0c31cd3776a25e2d9cca3c3229bb7d33ca11e3f2c9",
+  "sha256": "a64ac010b50ad8e2f0c080b69254d5c8b7dde271c6376808818d7a54623be255",
   "problem": "OH2",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/jacobi_2d.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -210,11 +210,11 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/julia_ka.md",
-  "sha256": "ea8bdb55ec0d915f5896dcf7988a9e173166ea6bf6418cd4cdbe584a7fe0ef49",
+  "sha256": "7ebe7b428283ec7768ed237a1aca55f4c9adc07fd2e4e8b8cc38dcc5f3355a35",
   "problem": "OH2",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/jacobi_2d.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -229,7 +229,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/python_triton.md",
-  "sha256": "7aaa661e8a403fa8eb06c249eb495bdaf65a726f62086cbb4b05b4970c252270",
+  "sha256": "1e4774c16e865411572a9b6e7020ea44b2bd379907a319e8ad6a6d658f86fa7b",
   "problem": "OH2",
   "language": "Python",
   "level": "higher",
@@ -248,11 +248,11 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/python_warp.md",
-  "sha256": "ec446ad41db828ff06c4c08159f80d741f43779344094f708db5e1e3dbd1fe99",
+  "sha256": "055d5109049000fba85fd5f3fe35552327a0536ede44d555c14de03fd562d491",
   "problem": "OH2",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/jacobi_2d.md",
    "problem_set/templates/languages/python_warp.md",
@@ -267,11 +267,11 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/rust_cubecl.md",
-  "sha256": "383f11de09819eb1f179cf09f7a47c9224854b1d477929b3cf0e89bf335a531b",
+  "sha256": "e953649021dd119c0dd5a502b3b2724d678937a66fb0af4dafbe9ce584124ad5",
   "problem": "OH2",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/jacobi_2d.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -286,11 +286,11 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/rust_cuda.md",
-  "sha256": "94ea7e5b1ba35ad92ee9b25ae23ce47d55b8041b46bd80eaa9d8d64b149f522f",
+  "sha256": "eaeb33eb21960cc589e102eac31b0d189f6ad8ddb3b612631e6f89592bc670cf",
   "problem": "OH2",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/jacobi_2d.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -305,7 +305,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/cpp_cuda.md",
-  "sha256": "5e23e000981c3c7e8db6162c32af738cc17e45b79bb983f89344f10b7290711f",
+  "sha256": "89d24b9110b774e36ff500b5eca3ffd58b1dd7c7ff6d2f54c4bf9e7d761f4199",
   "problem": "OH3",
   "language": "C++",
   "level": "explicit",
@@ -324,11 +324,11 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/cpp_kokkos.md",
-  "sha256": "9182fe9c559bcfa161194c5dbb76a68bd855cb03cd55e7118cab06b00685df86",
+  "sha256": "afea0265568e000d530b45631a38546c55db8dc4916d5b38e6b6a05111dc2b06",
   "problem": "OH3",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/azimint_hist.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -343,11 +343,11 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/julia_cuda.md",
-  "sha256": "8e78e5c55d9d5c1eb8d43b71237647619ff1f5d587b77b8fd5ad4124a27c8dcd",
+  "sha256": "ac2a6f22f7d54a189f9e22ef12c342e46803c034c7d7c4473ecba79346a0034c",
   "problem": "OH3",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/azimint_hist.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -362,11 +362,11 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/julia_ka.md",
-  "sha256": "cfff636e50c991f1669434da610134d6ee0ea20125e00f22c64f84abcd7c8d2e",
+  "sha256": "576ed5f2e5931999d850257b053776536e32dcab00eb23f10fba92e192195037",
   "problem": "OH3",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/azimint_hist.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -381,7 +381,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/python_triton.md",
-  "sha256": "f77638b4afa1b64429fe51e74284dcfe82199265487dc71ecfdc6a9ad5770079",
+  "sha256": "c1ecb34dbfe5fb9795165f226773c60a8660966d1f3ede7683bab9a2a40847a5",
   "problem": "OH3",
   "language": "Python",
   "level": "higher",
@@ -400,11 +400,11 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/python_warp.md",
-  "sha256": "8540cd8fa587db7c82739761d0d85c3330a8c3fc7b4186a203e002792963406a",
+  "sha256": "615d76d8636d64e12b268cee1475464e4c270996f429092c704112403fa7f701",
   "problem": "OH3",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/azimint_hist.md",
    "problem_set/templates/languages/python_warp.md",
@@ -419,11 +419,11 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/rust_cubecl.md",
-  "sha256": "f09d1fbcbd9742c8bff6cee956c5e076ac311fa07afd6749ead7df688d64f8c0",
+  "sha256": "aa9aad6bcb4cf897fb9f22f44ebdfb99f301fd75fd66a458c19bd1195743756d",
   "problem": "OH3",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/azimint_hist.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -438,11 +438,11 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/rust_cuda.md",
-  "sha256": "cfd4df853899636bb3a0ad7612e1e6d9610ddb7eadb46728e9d63fa9f322db25",
+  "sha256": "d8ee04d26d6792d6b1951f70e12f9510b18b349e9b7eaca2439ca9315b9fa08b",
   "problem": "OH3",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/azimint_hist.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -457,7 +457,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/cpp_cuda.md",
-  "sha256": "60a5948df9184d98d94c119e042af6145c863120472cc7417d483e169a17ab3f",
+  "sha256": "c0d54feed4ba341a0266be9822fb079ac835c214141761948cca8feb8fd06a14",
   "problem": "OH4",
   "language": "C++",
   "level": "explicit",
@@ -476,11 +476,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/cpp_kokkos.md",
-  "sha256": "4e254c82f63445caafe1d85cc4c46b32f31ededa7e7266c3fa293301850f095f",
+  "sha256": "b9a19d98e32c516a21df59d2eba6b55742b74be9ad10933f86fe2a2a6150ce36",
   "problem": "OH4",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemver.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -495,11 +495,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/julia_cuda.md",
-  "sha256": "baf016934436aa15611fa01b9428fcf7a9ac7481a82f0851dbe88ce400ebb7a2",
+  "sha256": "d9d8162f51115644a7ddf729ff1e120f4dafeea93ba00c01216feccdaf8727a7",
   "problem": "OH4",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemver.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -514,11 +514,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/julia_ka.md",
-  "sha256": "69c0a011876bdd1d797154fbfeed9c0fb47d73e75721fb4ade259e8f6e4d7269",
+  "sha256": "1d973b39d61c6d264cb0e10c2c594e5a7fcbfb7b20602c12e4ebae8378401535",
   "problem": "OH4",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemver.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -533,7 +533,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/python_triton.md",
-  "sha256": "e3f024687c3af3d8abc9178c7561c9823b5aa2c47c1fd3e679fe41663a83d502",
+  "sha256": "3807cc9345d0415427e509b85fcc039545a68581f512f5ba2ef726d393a2bad3",
   "problem": "OH4",
   "language": "Python",
   "level": "higher",
@@ -552,11 +552,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/python_warp.md",
-  "sha256": "63c02df555167c7425c2eda1f7dabffe298cff43bf398fb944e296bc9b251ad0",
+  "sha256": "5915cf6650a7ff7ccee279edbfa42bca7005c7ccdb2d7b19c12463dc7032f2dc",
   "problem": "OH4",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/gemver.md",
    "problem_set/templates/languages/python_warp.md",
@@ -571,11 +571,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/rust_cubecl.md",
-  "sha256": "e92d014c4464fa7e32e2eb521b0c5a232a2249ccd9ab02120c472c0d9f3d58ca",
+  "sha256": "309303333b3f70087a10a55ea1b8c87bfd0e0cf0bdd2200300717829652ca6a3",
   "problem": "OH4",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemver.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -590,11 +590,11 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/rust_cuda.md",
-  "sha256": "20bcbced7305e2b6f11940aaa50b505a77be919585d2a19efd5ac2978ed4e75e",
+  "sha256": "896b34a1f13e63a4d3e0c25fce342b88f34e2369691eb330781f66f55f5ac16f",
   "problem": "OH4",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gemver.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -609,7 +609,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/cpp_cuda.md",
-  "sha256": "2b4e99a5408468ae9f10d7c968098486b0c88cfd9c523ef8616aaee1f305f1b8",
+  "sha256": "5b36b485d35e8f6a743fcb2c4af220cd4e2a43f3ec09f6bc047e6ab3fb33ec57",
   "problem": "OH5",
   "language": "C++",
   "level": "explicit",
@@ -628,11 +628,11 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/cpp_kokkos.md",
-  "sha256": "7582761be26bf51a9329d973c0a294028d73f91f0bb9901e51ced0f5865b68e9",
+  "sha256": "d5ebb7afa4b1164d7c176b98a4c3d9911a7bf2dd8299e91b5713a168cdcb5dfc",
   "problem": "OH5",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gramschmidt.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -647,11 +647,11 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/julia_cuda.md",
-  "sha256": "d263cafb5f5969987ecdc1492a074eaaf7196133462244e7d4da85993c9c3560",
+  "sha256": "c238e845fa764619824455003814007f0f525c5a777a4f04c3dc56db472a160e",
   "problem": "OH5",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gramschmidt.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -666,11 +666,11 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/julia_ka.md",
-  "sha256": "5f5a8b69ac254da680393487b7abffc4215d669913cacd8777c61c80f0d08bec",
+  "sha256": "e0709b0db182fd88c46def5a318e3bde74e63bc6e4045f3cb020415994663bae",
   "problem": "OH5",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gramschmidt.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -685,7 +685,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/python_triton.md",
-  "sha256": "2abbe839f2b940a1405462ff4e24a1e0eaa92eb1e9a68ec4ec977cf94e80e116",
+  "sha256": "307d17f8cc2e89077ed7099d5ea993507f5c364398deed3679ad60bf713c1bae",
   "problem": "OH5",
   "language": "Python",
   "level": "higher",
@@ -704,11 +704,11 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/python_warp.md",
-  "sha256": "2c1630a9aac714bc814eac84c9319b0b5bf110a309990f597773b0b856a1b43f",
+  "sha256": "d0258fb88d792f3fcfdecc0293d4b442dc0d658ef4d83efa9cb7cfa67111bd67",
   "problem": "OH5",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/gramschmidt.md",
    "problem_set/templates/languages/python_warp.md",
@@ -723,11 +723,11 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/rust_cubecl.md",
-  "sha256": "54b893c9b6c3df5d59511a2a7bf844b36c5b01b3c38bf5fae53600e23006855a",
+  "sha256": "c180c9fcd39a7639231a413d1388fcaa06455715cdf8a483e6cab92556905a57",
   "problem": "OH5",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gramschmidt.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -742,11 +742,11 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/rust_cuda.md",
-  "sha256": "af99dca901fc0a4f38deecdd8839a33fa5818d39874e2886046faac5f968e58c",
+  "sha256": "a9a1807cabb8e6b02299525c5da161a92218875b9139f018d1c4e91e64728a33",
   "problem": "OH5",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/gramschmidt.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -761,7 +761,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/cpp_cuda.md",
-  "sha256": "42eb5714889280d41438699c0ab8e9bbfb457aeee9a057015089e6006865521e",
+  "sha256": "0e28ee64611a1bd52136b5ff3ca04ab0cc5680046705048da48c2e8befb458c9",
   "problem": "OH6",
   "language": "C++",
   "level": "explicit",
@@ -780,11 +780,11 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/cpp_kokkos.md",
-  "sha256": "c9dd618790069a916c82bd4b1fdf516f72601b6266599160c7c8aad728c4e235",
+  "sha256": "fc0757beb684268041448a96314179e5e0857fee6111ebc5762ca8e1a67a2225",
   "problem": "OH6",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/deriche.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -799,11 +799,11 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/julia_cuda.md",
-  "sha256": "ddbd3659a6577288da6bbf354881c333ed8ba6db65e4b87b4fdb0d9d365d52b6",
+  "sha256": "e892effbfb3c6d3ffbc905fa12c6c4eaa902b882fb06bb0c3f6c40cb7f70192f",
   "problem": "OH6",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/deriche.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -818,11 +818,11 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/julia_ka.md",
-  "sha256": "26196759171d38a15c8558c7c7942150b2616bca8a34ddaefe57fa789cd12669",
+  "sha256": "032be260e287e9cd9175f920d54bb320b6efef0dcd51f12e0649dc5467577d93",
   "problem": "OH6",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/deriche.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -837,7 +837,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/python_triton.md",
-  "sha256": "a9631f72648a996b604555d3ecfafbe1990495abdd723e37170372ee014d8629",
+  "sha256": "20c57ad39d055a8961671dfd3d4ea83e4189ce1a8c8366d006828124b4570b68",
   "problem": "OH6",
   "language": "Python",
   "level": "higher",
@@ -856,11 +856,11 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/python_warp.md",
-  "sha256": "bdcf1e41781ee906e5d1d0d8cd080f7c97a4a5fe71afc1302129add3f5c69ff5",
+  "sha256": "930b36473e7f630b1ce461aa64d5867a3b589aa35d52f564572a024beca16d6e",
   "problem": "OH6",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/deriche.md",
    "problem_set/templates/languages/python_warp.md",
@@ -875,11 +875,11 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/rust_cubecl.md",
-  "sha256": "ee5dbca93c087cdbc95590c470b7eb18eb75870b1148971361abf65d082702e4",
+  "sha256": "3a2ec10d91509a1ccd5543f27e30c51152ef1a474527cf7e911ebf91b0b952b2",
   "problem": "OH6",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/deriche.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -894,11 +894,11 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/rust_cuda.md",
-  "sha256": "e7c6b42eb6155926d3ccc8452a666faa74aef146cce592b6f25a479470236596",
+  "sha256": "8dbc765bd63703b1c2bc51bef1626c38975c643192ab42082addc074d209e904",
   "problem": "OH6",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/deriche.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -913,7 +913,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/cpp_cuda.md",
-  "sha256": "769cb5ee78afb0307e7b94447add3e4c3287c3854fdbe484adb91715966a8ecd",
+  "sha256": "62dbd90a283f1f5208a4859e29285949be638afe3d9cc7c86c3d65f5f6f00054",
   "problem": "OH7",
   "language": "C++",
   "level": "explicit",
@@ -932,11 +932,11 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/cpp_kokkos.md",
-  "sha256": "f07963886ff1ef00cfe974d9b82d3ef5f0df9777c34ba098b455165733346f22",
+  "sha256": "c71879ea56955838225c29107be49fe48ff698e24b2a6ecfd709408b072e1e67",
   "problem": "OH7",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/nussinov.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -951,11 +951,11 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/julia_cuda.md",
-  "sha256": "49e98ea9d4c6ddef0e7f70c57712c76234139d67b4940bb15f00b75e0667150e",
+  "sha256": "6b97e21c7c91bb669afa0e7d9598ebf40b65ebfed3cf96c0293f4c0863bed726",
   "problem": "OH7",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/nussinov.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -970,11 +970,11 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/julia_ka.md",
-  "sha256": "5db59d33ccf3ac45c45991c6158cb4fc76467ff95d3dec2034ccece300bb4105",
+  "sha256": "796dcf957003279cfa72a5f26ab186463970eb613d06b47bea9f366a2955bc09",
   "problem": "OH7",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/nussinov.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -989,7 +989,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/python_triton.md",
-  "sha256": "06c1e381b879179e2dc49e8e95d7b1e854fa9c1096f45da130ca2858547d3ccd",
+  "sha256": "5c36df5a281a33f8947be071f62e08708b60031a60a2772c8b5d66e8a7d70112",
   "problem": "OH7",
   "language": "Python",
   "level": "higher",
@@ -1008,11 +1008,11 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/python_warp.md",
-  "sha256": "896b101f260c2503c1d1c6dcb98d354c176ab993fa84668f9ce853cb41dd82f0",
+  "sha256": "98728850928fc55cd864c7b72ba50d46cb50c19950576178e4344ba3b3da2c17",
   "problem": "OH7",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/nussinov.md",
    "problem_set/templates/languages/python_warp.md",
@@ -1027,11 +1027,11 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/rust_cubecl.md",
-  "sha256": "b9789ac919672d71ecf6ca63ebbe4d06b812608554c10d0ff30c4fd09994a878",
+  "sha256": "b0c3ec30d60b5ef20842debd3f8d1c98b049fa30148132ab0ab66c20c8d0907f",
   "problem": "OH7",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/nussinov.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -1046,11 +1046,11 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/rust_cuda.md",
-  "sha256": "3c441b57a27c11e3ca56ad854ba32cb3874b217e01dd4eaf57be7f3b89238010",
+  "sha256": "79afd7715428a24e321b79fd15bff29dcd74cd09cb6cd84f7f16dfb0989a5100",
   "problem": "OH7",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/nussinov.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -1065,7 +1065,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/cpp_cuda.md",
-  "sha256": "49ca3b7c094f9944bfe1cf198b01a23bb6bc9e832cf0f708342457f28ad7d4a4",
+  "sha256": "5521f49d1b8de72770c06fd18d600707a45ed8a6656eda3c0805a5976511aaa1",
   "problem": "OH8",
   "language": "C++",
   "level": "explicit",
@@ -1084,11 +1084,11 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/cpp_kokkos.md",
-  "sha256": "dd1aa829b5f4faaeb9ed5f24d3c8efc45e214fc643406a690cef7ae2978d0962",
+  "sha256": "1a4fe3808bc4b6a918c3e0f6643165b986936fe6fed816d5d6dfef49cf687846",
   "problem": "OH8",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/trisolv.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -1103,11 +1103,11 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/julia_cuda.md",
-  "sha256": "a3f69a394986a5a388c8307c1682350e8b73c95238132851ec79c07c584ceb2e",
+  "sha256": "7d61f2170092755bfb1c2210e738d5a1b56ee5c1947adf4a53f38acc7f0e57c8",
   "problem": "OH8",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/trisolv.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -1122,11 +1122,11 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/julia_ka.md",
-  "sha256": "eba8f440e4f27edd39fc49c0fb84b7e5cf61b8ae66d39f3066fbf7650a5d2d82",
+  "sha256": "f2804b3fd94fdcc08f2e292d9ab65dc1feeff0c356fd216a702dd5db65e12f6e",
   "problem": "OH8",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/trisolv.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -1141,7 +1141,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/python_triton.md",
-  "sha256": "1c45dacf1395feb9652361791cbdd86f435943bc4664946837d1f603450b95e3",
+  "sha256": "f9ce10c96c4bff7a64985031c5a2718ab5ff228ed4551740a32945f690b76d3a",
   "problem": "OH8",
   "language": "Python",
   "level": "higher",
@@ -1160,11 +1160,11 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/python_warp.md",
-  "sha256": "5a74f2d2ab8c993fedf7f30adb5ec50fe3b4e4922a063a5d07f6ad588ab5c4f7",
+  "sha256": "b26224fd9b95477fe105041bf70c5bda946dfbfb608c90fbda796a0bead64efc",
   "problem": "OH8",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/trisolv.md",
    "problem_set/templates/languages/python_warp.md",
@@ -1179,11 +1179,11 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/rust_cubecl.md",
-  "sha256": "d48fdc5733979e8e9af2a7934d3a97ffbad1bfe60efa5a5254902af366f84596",
+  "sha256": "025b04c60c3b1a580a418c2c76171b134c8e87f47fcc2bcfc9234d9e7f1eb047",
   "problem": "OH8",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/trisolv.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -1198,11 +1198,11 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/rust_cuda.md",
-  "sha256": "f6a1cfdd0bccb46b3ed21c5a57e4b76c7a3d5fb92347165f1757c0ad07d6b949",
+  "sha256": "444df67975925c6b1bd40de58fc02022ca7452f5e14379febe0cfb31c0c4f95b",
   "problem": "OH8",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/trisolv.md",
    "problem_set/templates/languages/rust_cuda.md",
@@ -1217,7 +1217,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/cpp_cuda.md",
-  "sha256": "a84153624627609960ea690749730fd188bff09b5d8f9a6703b62b51db869484",
+  "sha256": "a01d302fb2e3827d745af21f2fd2528549ced7d9b1e8aff3f99590055c8e422d",
   "problem": "OH9",
   "language": "C++",
   "level": "explicit",
@@ -1236,11 +1236,11 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/cpp_kokkos.md",
-  "sha256": "1aa2489ba0b0c2e2a1efd1377b443c761c10b71b049618df8b9f5345b0f56c31",
+  "sha256": "7b2c692e54696fc2d6fe551b1063a614494e2ef2d4a8ebc56c0bde55ffab39a0",
   "problem": "OH9",
   "language": "C++",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/spgemm_hash.md",
    "problem_set/templates/languages/cpp_kokkos.md",
@@ -1255,11 +1255,11 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/julia_cuda.md",
-  "sha256": "2f6aa257ee0b3917416531b2b4130bec59c5db207fb20e7437e66e7aa4118f75",
+  "sha256": "01ecadf8ce646f9f4afac86a3fa9bbed437fd1e2fe6f21f913ed152ea00b2abe",
   "problem": "OH9",
   "language": "Julia",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/spgemm_hash.md",
    "problem_set/templates/languages/julia_cuda.md",
@@ -1274,11 +1274,11 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/julia_ka.md",
-  "sha256": "54a0612c50bd8f027dfc2aa5f06ccfbe18e7e01938bcc7792a12da359f82f72f",
+  "sha256": "3c190a804698c5c8d0f193aa1b56af5079d37f8ab6b56daa557c1d2264433345",
   "problem": "OH9",
   "language": "Julia",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/spgemm_hash.md",
    "problem_set/templates/languages/julia_ka.md",
@@ -1293,7 +1293,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/python_triton.md",
-  "sha256": "d0bef31e868df4481013ff75a48df44bbe7e4167635019a37a4662e0113aa73b",
+  "sha256": "04981558de54fc2c16694ed5ddc68ac78180951793f099a5285563e807eef006",
   "problem": "OH9",
   "language": "Python",
   "level": "higher",
@@ -1312,11 +1312,11 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/python_warp.md",
-  "sha256": "d1495daf40949614c182ec8c1469b80fc73851e9ef4245d4a8ae4b89f225c163",
+  "sha256": "e87cf53d8bb4730b4326d6712ee8eda1584ee63203258587a72798f2abcdd592",
   "problem": "OH9",
   "language": "Python",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "native: `python` on the GPU",
   "templates": [
    "problem_set/templates/kernels/spgemm_hash.md",
    "problem_set/templates/languages/python_warp.md",
@@ -1331,11 +1331,11 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/rust_cubecl.md",
-  "sha256": "dc47be8b4f556979cf93adaf7f33e067ea2b39613a0eb13caf4df7ccb271f4e1",
+  "sha256": "c57c996925a6d97521a238879d80432bf6528060460018ff1ba666337c9abaab",
   "problem": "OH9",
   "language": "Rust",
   "level": "higher",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/spgemm_hash.md",
    "problem_set/templates/languages/rust_cubecl.md",
@@ -1350,11 +1350,11 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/rust_cuda.md",
-  "sha256": "8f955d4c6f1c3816ca0e6cd955fc2d6e6e6cb3ed38d16e16d6bf3908c9e10797",
+  "sha256": "64583405694e2b78989ff94e23e5ba0f62771b7a3471374f745603d099579153",
   "problem": "OH9",
   "language": "Rust",
   "level": "explicit",
-  "judge": "adapter needed",
+  "judge": "wrapper",
   "templates": [
    "problem_set/templates/kernels/spgemm_hash.md",
    "problem_set/templates/languages/rust_cuda.md",

@@ -3,6 +3,7 @@ args: data:f64*, radius:f64*, out:f64*, N:i64, npt:i64
 symbol: azimint_hist_fp64
 pyname: azimint_hist
 pyargs: data radius npt out
+derive: N=data.size
 outputs: out
 tolerance: Every element must satisfy `|x - ref| <= a + 1e-9 * |ref|`, where `a` is at least 1e-11 and grows slightly with the length of the sums. The error of each whole output is also limited to about 1e-9 of its size. NaN and infinity must appear exactly where the reference has them.
 precision: Keep every floating-point value that affects the result in Float64.

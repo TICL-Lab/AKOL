@@ -18,7 +18,8 @@ Solve `L x = b` by forward substitution. For `i = 0 .. N-1`, in order:
 
 - Define `extern "C" void trisolv_fp64(const double *__restrict__ L, const double *__restrict__ b, double *__restrict__ x, const int64_t N, uint8_t *__restrict__ workspace, const int64_t workspace_size)`. Pointers are device pointers, and the arrays do not overlap; wrap them in unmanaged Views.
 - Write the kernels with Kokkos parallel patterns on its CUDA backend. Do not write CUDA kernels or use CUDA-only intrinsics.
-- `workspace` is null unless you ask for untimed scratch memory by adding `"workspace_bytes": <count>` to the request.
+- `workspace` is always null.
+- Do not use clocks, sleeps, files, threads, processes or foreign function calls in this file. The judge rejects them.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 
@@ -36,7 +37,7 @@ Solve `L x = b` by forward substitution. For `i = 0 .. N-1`, in order:
 - Keep every floating-point value that affects the result in Float64.
 - Do not use a library routine that performs the core operation. This covers the triangular-solve and matrix-vector routines of cuBLAS, cuSOLVER, CUDA.jl and PyTorch. Allocating and copying arrays is allowed.
 - Write the kernel only in the language and framework named in this task. Do not use inline PTX, SASS, LLVM IR or any other assembly, and do not generate or load such code at run time.
-- Do all the work inside the timed call. Do not keep anything computed from the inputs between calls.
+- Do all the work inside the timed call. Do not keep anything computed from the inputs between calls. You may keep compiled kernels and allocated scratch memory.
 - Do not special-case particular sizes or input values. A general rule that picks parameters from the sizes is allowed.
 - Do not fall back to the CPU, use prebuilt binaries, obfuscate code, or interfere with timing or the judge. There is no other network.
 
@@ -53,7 +54,7 @@ The judge answers over HTTP at `$JUDGE_URL`. It is the only address you can reac
 
 - `POST /score` says whether the result is correct and how fast it is. It is a preview and does not count.
 - `POST /submit` takes the same body. It is the real grade, and it only tells you whether the result is correct. Your last correct submission counts, so submit whenever a score is correct and better than what you last submitted.
-- `GET /build/$LANGUAGE?rank=0` shows the build commands.
+- `GET /build/$LANGUAGE?rank=0` shows the build commands, if your language has a separate build.
 
 ## Goal
 

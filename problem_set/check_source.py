@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""AKOL's own gate, on top of HPCAgent-Bench's: reject inline assembly and code loaded or compiled at run time.
+"""AKOL's own gate, on top of HPCAgent-Bench's: reject inline assembly, code loaded or compiled at run time, and,
+in tracks whose library HPCAgent-Bench cannot inspect, clocks, sleeps, files, threads and processes.
 
   check_source.py <track> <file>     exit 0 if clean, 1 with the reasons otherwise
   check_source.py --self-test
@@ -14,14 +15,29 @@ PY = {r"\bfunc_native\b|\bnative_snippet\b|native_func": "embeds native code", r
 RS = {r"\b(asm|global_asm|llvm_asm)!": "inline assembly", r"\bModule::from_": "loads GPU code at run time"}
 BAN = {"cpp_cuda": CXX, "cpp_kokkos": CXX, "julia_cuda": JL, "julia_ka": JL, "python_warp": PY, "python_triton": PY, "rust_cuda": RS, "rust_cubecl": RS}
 
+# The judge checks CUDA libraries and Python sources for these itself. Our adapted tracks need the same rule at source level.
+HOST = {r"\b(clock_gettime|gettimeofday|nanosleep|usleep|dlopen|dlsym|mprotect|ptrace|fork|popen|getenv|setenv)\b": "uses a clock, sleep, process or loader"}
+BAN["cpp_kokkos"] = {**CXX, **HOST, r"\b(chrono|sleep_for|sleep|system|fopen|[io]?fstream|pthread_\w+|Kokkos::Timer)\b|std::j?thread": "uses a clock, sleep, file, thread or process",
+    r"__global__|\bcuda[A-Z]\w*|\bCUDA_LAMBDA\b|\bcub::|\bthrust::": "uses CUDA directly instead of Kokkos"}
+BAN["julia_cuda"] = BAN["julia_ka"] = {**JL, **HOST, r"\b(ccall|Libdl|PythonCall|juliacall|pyimport|time_ns|sleep|Timer|Threads|Distributed|ENV)\b|@(ccall|async|spawn|elapsed|time\w*)\b|\b(time|open|run|read|write|eval|include)\(": "uses a clock, sleep, file, thread, process or foreign call"}
+BAN["julia_ka"] = {**BAN["julia_ka"], r"@cuda\b|\bCUDA\.": "uses CUDA.jl directly instead of KernelAbstractions"}
+for _t in ("rust_cuda", "rust_cubecl"):
+    BAN[_t] = {**RS, **HOST, r"\bstd::(time|fs|process|net|thread|env|os)\b|\b(Instant|SystemTime|libloading)\b|\b(include|include_str|include_bytes|env|option_env)!": "uses a clock, file, thread, process or outside file",
+        r"\badopted\b|\bcuda_builder\b": "touches the judge's adapter"}
+NEED = {"python_warp": (r"@(\w+\.)?kernel\b", "a Warp @kernel"), "julia_ka": (r"@kernel\b", "a KernelAbstractions @kernel"), "julia_cuda": (r"@cuda\b", "a kernel launched with @cuda"),
+        "rust_cuda": (r"#\[kernel", "a rust-cuda #[kernel]"), "rust_cubecl": (r"#\[cube", "a #[cube] kernel"), "cpp_kokkos": (r"\bparallel_(for|reduce|scan)\b", "a Kokkos parallel pattern")}
+
 def check(track, text):
     t = re.sub(r"#=.*?=#|#(?!\[|!\[|include|define|if|el|end|pragma)[^\n]*", " ", text, flags=re.S) if track[:2] in ("ju", "py") else re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S)
-    return [why for pat, why in {**ANY, **BAN[track]}.items() if re.search(pat, t)]
+    bad = [why for pat, why in {**ANY, **BAN[track]}.items() if re.search(pat, t)]
+    return bad + ([f"must contain {NEED[track][1]}"] if track in NEED and not re.search(NEED[track][0], t) else [])
 
 def self_test():
     bad = [("cpp_cuda", 'asm volatile("add.s32 %0, %1, %2;" : "=r"(a));'), ("cpp_cuda", "__asm__(\"nop\");"), ("cpp_cuda", "nvrtcCompileProgram(p, 0, 0);"),
            ("julia_cuda", 'Base.llvmcall("ret void", Cvoid, Tuple{})'), ("julia_ka", '@asmcall("nop")'), ("python_warp", "@wp.func_native(snippet)"),
-           ("python_triton", "torch.cuda._compile_kernel; cupy.RawKernel(src, 'k')"), ("rust_cuda", 'asm!("nop");'), ("rust_cuda", 'Module::from_ptx(P, &[])')]
+           ("python_triton", "torch.cuda._compile_kernel; cupy.RawKernel(src, 'k')"), ("rust_cuda", 'asm!("nop");'), ("rust_cuda", 'Module::from_ptx(P, &[])'), ("cpp_kokkos", "parallel_for(n, f); std::this_thread::sleep_for(x);"),
+           ("julia_cuda", "@cuda f(a); t = time_ns()"), ("julia_cuda", "using PythonCall; @cuda f(a)"), ("julia_ka", "@kernel f() = 0; CUDA.@sync g()"), ("rust_cuda", "#[kernel] unsafe fn f() {} use std::time::Instant;"),
+           ("rust_cubecl", '#[cube] fn f() {} const S: &str = include_str!("/x");'), ("python_warp", "import torch"), ("rust_cubecl", "fn f() {}")]
     ok = [("cpp_cuda", "// asm is not used\nint a = __viaddmax_s32(x, y, z);"), ("cpp_cuda", "/* no PTX, no asm */ __global__ void f() {}"), ("julia_cuda", "# llvmcall avoided\n@cuda f(a)"),
           ("python_triton", "# no RawKernel\n@triton.jit\ndef f(a): pass"), ("rust_cubecl", "// asm!\n#[cube] fn f() {}")]
     fail = [x for x in bad if not check(*x)] + [x for x in ok if check(*x)]

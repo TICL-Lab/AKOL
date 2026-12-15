@@ -4,7 +4,7 @@ Nine GPU kernels and 72 prompts for comparing programming languages and abstract
 
 **In one line:** testing is copied from HPCAgent-Bench, the rest follows Omokage without its harness, and the language comparison is AKOL's. [DESIGN.md](DESIGN.md) starts with what each paper did and what we take from it.
 
-**Status:** proposed, 16 Dec 2026. Nothing has been run on a GPU. The prompts cannot run yet: the naive starting versions do not exist, and six of the eight tracks need a judge adapter.
+**Status:** proposed, 16 Dec 2026. Nothing has been run on a GPU. Every track now has a route to the copied judge ([judge/](judge)), tested without a GPU. Starting versions exist only for `gemm`.
 
 | File | Content |
 |---|---|
@@ -12,6 +12,8 @@ Nine GPU kernels and 72 prompts for comparing programming languages and abstract
 | [PROBLEMS.md](PROBLEMS.md) | One card per kernel: sizes, results, bounds, source links, cautions |
 | [../prompts/problem_set/](../prompts/problem_set) | The prompts, as `<kernel>/<track>.md` |
 | `prompts.json` | Each prompt's hash, templates and source files |
+| [judge/](judge) | Connects all eight tracks to the copied judge |
+| `gemm/` | Naive starting version in every track |
 | `check_source.py` | Rejects inline PTX, SASS and other assembly |
 | [../third_party/](../third_party) | Unmodified copy of HPCAgent-Bench's judge and our nine kernels |
 
@@ -37,14 +39,14 @@ Core six in bold. Tiers are our judgment. Omokage results are pass count out of 
 
 | Track | Language | Level | Status | Copied judge |
 |---|---|---|---|---|
-| `cpp_cuda` | C++ | explicit | in the 2 Dec design | supported |
-| `cpp_kokkos` | C++ | higher | proposed | adapter needed |
-| `julia_cuda` | Julia | explicit | exists for Gray-Scott | adapter needed |
-| `julia_ka` | Julia | higher | exists for Gray-Scott | adapter needed |
-| `python_warp` | Python | explicit | proposed | adapter needed |
-| `python_triton` | Python | higher | exists for Gray-Scott | supported |
-| `rust_cuda` | Rust | explicit | in the 2 Dec design | adapter needed |
-| `rust_cubecl` | Rust | higher | exists for Gray-Scott | adapter needed |
+| `cpp_cuda` | C++ | explicit | in the 2 Dec design | direct |
+| `cpp_kokkos` | C++ | higher | proposed | wrapper |
+| `julia_cuda` | Julia | explicit | exists for Gray-Scott | wrapper |
+| `julia_ka` | Julia | higher | exists for Gray-Scott | wrapper |
+| `python_warp` | Python | explicit | proposed | direct |
+| `python_triton` | Python | higher | exists for Gray-Scott | direct |
+| `rust_cuda` | Rust | explicit | in the 2 Dec design | wrapper |
+| `rust_cubecl` | Rust | higher | exists for Gray-Scott | wrapper |
 
 - **Same text in every track,** except the interface section, the track's name and the file to edit.
 - **No hints.** The prompts do not name the technique, the benchmark or any published result.
@@ -76,7 +78,8 @@ Core six in bold. Tiers are our judgment. Omokage results are pass count out of 
 
 ## Before the first run
 
-1. Write the naive starting version for each kernel and track, and the six judge adapters ([DESIGN.md](DESIGN.md), Section 10).
+1. On a Linux GPU machine, run `judge/setup.sh`, then grade the `gemm` starting version in all eight tracks. Nothing has been compiled for a GPU yet.
+1. Write the naive starting version of the other eight kernels in each track.
 2. Run the copied judge on a Linux GPU machine with its own secret seeds, and confirm the signatures for `azimint_hist` and `spgemm_hash`, which follow the written rule but have no C reference to compare with.
 3. Derive H200 bounds. `azimint_hist` and `spgemm_hash` have none published, and `gemver` needs a new one.
 4. Check the `trisolv` inputs. The benchmark's generator makes the matrix easy for iterative methods, which could allow a shortcut.
@@ -90,6 +93,7 @@ Core six in bold. Tiers are our judgment. Omokage results are pass count out of 
 | `python3 build.py --verify` | Downloads the pinned kernel files and compares hashes |
 | `python3 render_prompts.py --check` | Confirms the prompts match their templates |
 | `python3 check_prompts.py` | Tests the prompt formulas against the copied kernels (needs numpy) |
+| `python3 judge/test_judge.py` | Tests argument passing for every kernel, and the front end (needs numpy and a C compiler) |
 | `python3 check_source.py --self-test` | Tests the assembly check |
 | `cd ../third_party && shasum -a 256 -c SHA256SUMS` | Confirms the HPCAgent-Bench copy is unmodified |
 | `python3 build.py --repo <clone> --fig2 <attainment.pdf>` | Rebuilds the data files and cards |

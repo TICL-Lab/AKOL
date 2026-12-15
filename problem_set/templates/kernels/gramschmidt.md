@@ -3,6 +3,7 @@ args: A:f64*, Q:f64*, R:f64*, M:i64, N:i64
 symbol: gramschmidt_fp64
 pyname: kernel
 pyargs: A Q R N
+derive: M=A.shape[0]
 outputs: A Q R
 tolerance: Every element must satisfy `|x - ref| <= a + 1e-9 * |ref|`, where `a` is at least 1e-11 and grows slightly with the length of the sums. The error of each whole output is also limited to about 1e-9 of its size. NaN and infinity must appear exactly where the reference has them.
 precision: Keep every floating-point value that affects the result in Float64.

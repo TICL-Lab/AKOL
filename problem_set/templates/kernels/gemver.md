@@ -3,6 +3,7 @@ args: alpha:f64, beta:f64, A:f64*, u1:f64*, v1:f64*, u2:f64*, v2:f64*, w:f64*, x
 symbol: gemver_fp64
 pyname: kernel
 pyargs: alpha beta A u1 v1 u2 v2 w x y z
+derive: N=A.shape[0]
 outputs: A x w
 tolerance: Every element must satisfy `|x - ref| <= a + 1e-9 * |ref|`, where `a` is at least 1e-11 and grows slightly with the length of the sums. The error of each whole output is also limited to about 1e-9 of its size. NaN and infinity must appear exactly where the reference has them.
 precision: Keep every floating-point value that affects the result in Float64.

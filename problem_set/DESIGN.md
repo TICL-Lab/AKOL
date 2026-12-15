@@ -42,7 +42,7 @@ The code is an unmodified copy in `third_party/HPCAgent-Bench`. **We do not take
 
 ### What is AKOL's own
 
-Comparing languages and abstraction levels, the ban on assembly, the budget analysis in Section 6, the technique chosen for each kernel, and the adapters for languages their judge does not support.
+Comparing languages and abstraction levels, the ban on assembly, the budget analysis in Section 6, the technique chosen for each kernel, and the wrapper that lets their judge grade languages it does not support.
 
 ### Instructions this design follows (16 Dec 2026)
 
@@ -119,6 +119,8 @@ After the session, the judge grades every saved version in one batch with the `s
 
 Model time depends on provider speed and load, so report it separately. Compile time is part of a language's real cost, so keep it in active time and also show it alone.
 
+The judge's front end logs every `score` and `submit` with its time, build time, source and answer.
+
 ## 6. Budgets needed to reach a result
 
 Sessions are uncapped, so budgets are read from the curves afterwards.
@@ -164,7 +166,7 @@ These are rough estimates from Omokage's four large Claude models: 75% of $7,128
 
 - **Main outcome:** HPCAgent-Bench's task score. Its CPU baseline is the same for every track, so the score compares languages directly.
 - **Also reported:** raw GPU time, and share of the hardware bound as in Omokage.
-- **Check the timing method.** Tracks graded through an adapter must use the same GPU-event timing, or they cannot be compared.
+- **Same timing in every track.** The judge's GPU events time them all. Measure the wrapper's fixed cost with an empty kernel in each track, and report it.
 - **Pairing:** compare tracks within the same kernel and agent.
 - **Failures:** report the pass rate beside every speed summary, so a track cannot look fast by failing the hard kernels.
 - **Techniques:** label what each solution used with Omokage's goal G1 families, and compare them by language and level.
@@ -180,18 +182,35 @@ These are rough estimates from Omokage's four large Claude models: 75% of $7,128
 | Judge | Own `bench` service | Copy of HPCAgent-Bench's judge | User decision, 16 Dec |
 | Speedup baseline | Naive version in the same language | HPCAgent-Bench's CPU baseline | Comes with their judge |
 | Inline PTX and SASS | Not mentioned | Forbidden in every track | User decision, 16 Dec, for CUDA; extended to all tracks |
-| Libraries and lower precision | Forbidden | Still forbidden **[decide]** | Omokage allows both |
+| Libraries and lower precision | Forbidden | Still forbidden (confirmed 16 Dec) | Omokage allows both |
 
 The last row matters most. Forbidding libraries and lower precision keeps the languages comparable, and it means Omokage's scores on `gemm` and `gramschmidt` are not targets for us.
 
-## 10. What the copied judge still needs
+## 10. One judge for all languages
 
-| Gap | Detail |
+The test cases, hidden inputs, checks, timing and scoring are the same for every track, because the same copied judge runs them. Their judge already passes GPU arrays to a Python function and times it, which is how it grades Triton. `judge/wrap.py` uses that route for the other languages.
+
+| Track | What happens | Copying inside the timed call |
+|---|---|---|
+| `cpp_cuda`, `python_triton` | Their judge grades the file directly | none |
+| `python_warp` | Graded directly as Python on the GPU | none |
+| `cpp_kokkos`, `rust_cuda` | Built as a library; a generated Python function passes it the same GPU pointers | none |
+| `julia_cuda`, `julia_ka` | Loaded into Julia inside the judge's process, which wraps the same GPU pointers | none |
+| `rust_cubecl` | As for Rust, with a small patch so that CubeCL can use memory it did not allocate | none |
+
+**What differs between tracks**
+
+- **Call cost:** wrapped tracks pay for one Python-to-native call, and CubeCL also waits for its own queue. This should matter only for very short kernels, but it must be measured.
+- **Library check:** the judge inspects CUDA libraries for clocks and sleeps. It does not see inside wrapped libraries, so `check_source.py` bans them in the source.
+- **Scratch memory:** their judge can give CUDA untimed scratch memory. We turn this off, because the other tracks cannot have it.
+
+**Still open**
+
+| Item | Detail |
 |---|---|
-| Languages | It grades CUDA and Triton on the GPU. Kokkos, CUDA.jl, KernelAbstractions, Warp, rust-cuda and CubeCL need adapters |
-| Easiest adapters | Kokkos and rust-cuda can build a library with the same C function. Warp can follow the Triton route |
-| Hardest adapters | Julia and CubeCL, which need a way to receive device arrays inside the timed call |
+| GPU test | No track has been built or graded on a GPU. Start with the `gemm` starting versions |
 | Seeds | Each deployment must create its own secret seeds. The ones in the copy are public |
-| Platform | Their judge is built for Linux and needs DaCe. It has not been run here |
+| Platform | Their judge needs Linux and DaCe, and has not been run by us |
+| rust-cuda | Needs LLVM 7 and a fixed nightly compiler. It is the likeliest track to need more work |
 | Other kernels | Only our nine were copied. Code that lists the full set may need a check |
-| License | It is GPL-3.0-or-later. Sharing AKOL with this copy inside means meeting that license's terms. AKOL has no license file yet **[decide]** |
+| License | The copy is GPL-3.0-or-later. Sharing AKOL with it inside means meeting that license's terms. The user accepts this for testing (16 Dec). AKOL has no license file yet, so settle it before sharing the repo |

@@ -1,0 +1,13 @@
+[package]
+name = "akol_candidate"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+members = ["kernels"]
+[lib]
+crate-type = ["cdylib"]
+[dependencies]
+cust = { git = "https://github.com/Rust-GPU/rust-cuda", rev = "3a82c35a7196731fb60eebdac2a40d2b1bf0ba95" }
+cuda_std = { git = "https://github.com/Rust-GPU/rust-cuda", rev = "3a82c35a7196731fb60eebdac2a40d2b1bf0ba95" }
+[build-dependencies]
+cuda_builder = { git = "https://github.com/Rust-GPU/rust-cuda", rev = "3a82c35a7196731fb60eebdac2a40d2b1bf0ba95", features = ["rustc_codegen_nvvm"] }

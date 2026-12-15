@@ -20,6 +20,7 @@ def args(k):
     return {"ARGS_C": ", ".join(c + ["uint8_t *__restrict__ workspace", "const int64_t workspace_size"]),
             "ARGS_RS": ", ".join(rs + ["workspace: *mut u8", "workspace_size: i64"]),
             "ARGS_JL": ", ".join(f"{n}::" + (f"CuVector{{{T[b(t)][1]}}}" if ptr(t) else T[b(t)][1]) for n, t in a),
+            "ARGS_CUBE": ", ".join(f"{n}: " + ("&Handle" if ptr(t) else b(t)) for n, t in a),
             "ARGS_N": ", ".join(n for n, t in a), "SYMBOL": k["symbol"], "PYNAME": k["pyname"],
             "PYARGS": ", ".join(k["pyargs"].split()), "OUTPUTS": ", ".join(f"`{n}`" for n in out)}
 
@@ -48,4 +49,4 @@ def main(check):
     else: mf.write_text(text)
     print(f"{len(man)} prompts", "OUT OF DATE: " + ", ".join(bad) if bad else "ok"); return bool(bad)
 
-sys.exit(main("--check" in sys.argv))
+if __name__ == "__main__": sys.exit(main("--check" in sys.argv))

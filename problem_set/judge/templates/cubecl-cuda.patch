@@ -1,0 +1,39 @@
+diff -ruN a/src/adopted.rs b/src/adopted.rs
+--- a/src/adopted.rs	1970-01-01 03:00:00
++++ b/src/adopted.rs	2026-12-16 01:05:57
+@@ -0,0 +1,12 @@
++//! AKOL: buffers redirected to memory that CubeCL did not allocate.
++use std::{collections::BTreeMap, sync::RwLock};
++static MAP: RwLock<BTreeMap<u64, (u64, u64)>> = RwLock::new(BTreeMap::new());
++/// Send accesses to the `bytes` at `own` to `outside` instead.
++pub fn add(own: u64, bytes: u64, outside: u64) { MAP.write().unwrap().insert(own, (bytes, outside)); }
++pub fn clear() { MAP.write().unwrap().clear(); }
++pub(crate) fn resolve(ptr: u64) -> u64 {
++    match MAP.read().unwrap().range(..=ptr).next_back() {
++        Some((own, (bytes, outside))) if ptr - own < *bytes => outside + (ptr - own),
++        _ => ptr,
++    }
++}
+diff -ruN a/src/compute/storage/gpu.rs b/src/compute/storage/gpu.rs
+--- a/src/compute/storage/gpu.rs	2026-12-16 01:05:57
++++ b/src/compute/storage/gpu.rs	2026-12-16 01:05:57
+@@ -171,7 +171,7 @@
+ 
+         let offset = handle.offset();
+         let size = handle.size();
+-        let ptr = self.ptr_bindings.register(ptr + offset);
++        let ptr = self.ptr_bindings.register(crate::adopted::resolve(ptr + offset));
+ 
+         Ok(GpuResource::new(
+             *ptr,
+diff -ruN a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2026-12-16 01:05:57
++++ b/src/lib.rs	2026-12-16 01:05:57
+@@ -2,6 +2,7 @@
+ extern crate derive_new;
+ extern crate alloc;
+ 
++pub mod adopted;
+ pub mod compiler;
+ mod compute;
+ mod device;

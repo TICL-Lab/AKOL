@@ -37,7 +37,7 @@ Compute the pattern of `C = A * B`, where `A` is M x K, `B` is K x N, and both a
 - Narrower integers inside the kernel are allowed if the result stays exact for every allowed input. The outputs stay Int64.
 - Do not use a library routine that performs the core operation. This covers cuSPARSE, its Julia wrappers, PyTorch sparse products, and library scans, sorts and hash tables. Built-in operations that run inside your own kernel are allowed. Allocating and copying arrays is allowed.
 - Write the kernel only in the language and framework named in this task. Do not use inline PTX, SASS, LLVM IR or any other assembly, and do not generate or load such code at run time.
-- Do all the work inside the timed call. Do not keep anything computed from the inputs between calls.
+- Do all the work inside the timed call. Do not keep anything computed from the inputs between calls. You may keep compiled kernels and allocated scratch memory.
 - Do not special-case particular sizes or input values. A general rule that picks parameters from the sizes is allowed.
 - Do not fall back to the CPU, use prebuilt binaries, obfuscate code, or interfere with timing or the judge. There is no other network.
 
@@ -54,7 +54,7 @@ The judge answers over HTTP at `$JUDGE_URL`. It is the only address you can reac
 
 - `POST /score` says whether the result is correct and how fast it is. It is a preview and does not count.
 - `POST /submit` takes the same body. It is the real grade, and it only tells you whether the result is correct. Your last correct submission counts, so submit whenever a score is correct and better than what you last submitted.
-- `GET /build/$LANGUAGE?rank=0` shows the build commands.
+- `GET /build/$LANGUAGE?rank=0` shows the build commands, if your language has a separate build.
 
 ## Goal
 

@@ -1,0 +1,12 @@
+[package]
+name = "akol_candidate"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[lib]
+crate-type = ["cdylib"]
+[dependencies]
+cubecl = { version = "=0.11.4", default-features = false, features = ["cuda"] }
+pollster = "=0.4.0"
+[patch.crates-io]
+cubecl-cuda = { path = "/opt/akol/vendor/cubecl-cuda-0.11.4" }

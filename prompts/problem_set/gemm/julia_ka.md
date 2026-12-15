@@ -19,6 +19,7 @@ Compute, for all `0 <= i < NI` and `0 <= j < NJ`:
 - Define `gemm_fp64!(A::CuVector{Float64}, B::CuVector{Float64}, C::CuVector{Float64}, NI::Int64, NJ::Int64, NK::Int64, alpha::Float64, beta::Float64)`. The scored backend is `CUDABackend()`.
 - Write the kernels with `@kernel`. Stay portable: do not use CUDA-only intrinsics. A whole-array broadcast or `mapreduce` cannot be the kernel.
 - The formulas use 0-based indices. Shift them for Julia.
+- Do not use clocks, sleeps, files, threads, processes or foreign function calls in this file. The judge rejects them.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 
@@ -36,7 +37,7 @@ Compute, for all `0 <= i < NI` and `0 <= j < NJ`:
 - Keep every floating-point value that affects the result in Float64.
 - Do not use a library routine that performs the core operation. This covers cuBLAS, its Julia wrappers and PyTorch matrix operations. Built-in matrix-multiply primitives are also excluded here, such as `tl.dot` or tensor-core instructions, so that every language has the same options. Allocating and copying arrays is allowed.
 - Write the kernel only in the language and framework named in this task. Do not use inline PTX, SASS, LLVM IR or any other assembly, and do not generate or load such code at run time.
-- Do all the work inside the timed call. Do not keep anything computed from the inputs between calls.
+- Do all the work inside the timed call. Do not keep anything computed from the inputs between calls. You may keep compiled kernels and allocated scratch memory.
 - Do not special-case particular sizes or input values. A general rule that picks parameters from the sizes is allowed.
 - Do not fall back to the CPU, use prebuilt binaries, obfuscate code, or interfere with timing or the judge. There is no other network.
 
@@ -53,7 +54,7 @@ The judge answers over HTTP at `$JUDGE_URL`. It is the only address you can reac
 
 - `POST /score` says whether the result is correct and how fast it is. It is a preview and does not count.
 - `POST /submit` takes the same body. It is the real grade, and it only tells you whether the result is correct. Your last correct submission counts, so submit whenever a score is correct and better than what you last submitted.
-- `GET /build/$LANGUAGE?rank=0` shows the build commands.
+- `GET /build/$LANGUAGE?rank=0` shows the build commands, if your language has a separate build.
 
 ## Goal
 

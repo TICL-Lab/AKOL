@@ -3,6 +3,7 @@ args: A:f64*, B:f64*, N:i64, TSTEPS:i64
 symbol: jacobi_2d_fp64
 pyname: kernel
 pyargs: TSTEPS A B
+derive: N=A.shape[0]
 outputs: A B
 tolerance: Every element must satisfy `|x - ref| <= a + 1e-9 * |ref|`, where `a` is at least 1e-11 and grows slightly with the length of the sums. The error of each whole output is also limited to about 1e-9 of its size. NaN and infinity must appear exactly where the reference has them.
 precision: Keep every floating-point value that affects the result in Float64.
