@@ -1,0 +1,34 @@
+# HPCAgent-Bench benchmark manifest -- adding a benchmark: see README.md.
+# provenance: {kind: derived, upstream: polybench, via: [npbench]}
+name: Gram-Schmidt decomposition
+short-name: Gram-Schmidt
+level: 2
+parameters:
+  S:
+    M: 70
+    N: 60
+  M:
+    M: 1750
+    N: 1500
+  # XL is bounded by time, not memory: the C reference is the translated loop nest (~2 M N^2 multiply-adds, no
+  # BLAS), 40 s at M=3290, N=2820 (gcc-14 -O3 -march=native, EPYC 7A53) and the parallel numba reference 44 s
+  # (32 threads). The old XL (12686 x 10873, 57x the work) took ~2300 s (C) and ~4350 s (numba) a rep, past the
+  # 300 s per-rep cap for both baselines. Graded inputs drawn in [0.5, 1] x XL run 5-44 s; L sits between M and XL.
+  L:
+    M: 2400
+    N: 2057
+  XL:
+    M: 3290
+    N: 2820
+constraints:
+# Q has full column rank only for M >= N: past the rank its columns are arbitrary and numpy and numba disagree.
+- M >= N
+args:
+  A: {shape: "(M, N)", out: true}
+  Q: {shape: "(M, N)", out: true}
+  R: {shape: "(N, N)", out: true}
+chain_length:
+  # a column takes at most N rank-1 updates, each scaled by an M-term dot
+  A: M + N
+  Q: M + N
+  R: M + N

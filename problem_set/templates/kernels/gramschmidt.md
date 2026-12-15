@@ -1,6 +1,10 @@
 title: a QR factorization
 args: A:f64*, Q:f64*, R:f64*, M:i64, N:i64
-tolerance: Float64 outputs must satisfy `|x - ref| <= a + 1e-9 * |ref|` for every element. Here `a` is at least 1e-11, plus a small allowance for reordered sums. NaN or infinity where the reference has none is a failure.
+symbol: gramschmidt_fp64
+pyname: kernel
+pyargs: A Q R N
+outputs: A Q R
+tolerance: Every element must satisfy `|x - ref| <= a + 1e-9 * |ref|`, where `a` is at least 1e-11 and grows slightly with the length of the sums. The error of each whole output is also limited to about 1e-9 of its size. NaN and infinity must appear exactly where the reference has them.
 precision: Keep every floating-point value that affects the result in Float64.
 forbidden: This covers cuSOLVER, MAGMA, and the QR, Cholesky and matrix-product routines of cuBLAS, CUDA.jl and PyTorch.
 ---

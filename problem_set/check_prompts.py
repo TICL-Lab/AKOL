@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the prompts' formulas against the pinned HPCAgent-Bench kernels on tiny inputs (needs numpy).
 
-  check_prompts.py --repo <HPCAgent-Bench clone at the pinned commit>
+  check_prompts.py [--repo <HPCAgent-Bench clone>]     default: the copy in ../third_party/HPCAgent-Bench
 
 Each function below is a direct loop version of what templates/kernels/<name>.md says. CPU only, a few seconds."""
 import argparse, importlib.util, json, pathlib
@@ -72,7 +72,7 @@ def inputs(r):
             "trisolv": (u(n, n) + 4 * n * np.eye(n), np.full(n, -999.0), u(n), n), "spgemm_hash": (Ai, Ap, Bi, Bp, 50, 40, np.full(4000, -1), np.zeros(41, np.int64))}
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--repo", required=True); a = ap.parse_args(); bad = 0
+    ap = argparse.ArgumentParser(); ap.add_argument("--repo", default=HERE.parent / "third_party" / "HPCAgent-Bench"); a = ap.parse_args(); bad = 0
     for p in json.loads((HERE / "problems.json").read_text())["problems"]:
         n = p["name"]; f = pathlib.Path(a.repo) / next(x["path"] for x in p["hpcagent_bench"]["files"] if x["role"] == "kernel definition")
         sp = importlib.util.spec_from_file_location(n, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)

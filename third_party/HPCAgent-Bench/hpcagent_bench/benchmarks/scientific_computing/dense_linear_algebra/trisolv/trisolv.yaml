@@ -1,0 +1,21 @@
+# HPCAgent-Bench benchmark manifest -- adding a benchmark: see README.md.
+# provenance: {kind: derived, upstream: polybench, via: [npbench]}
+name: Triangular solver
+short-name: Trisolv
+level: 2
+parameters:
+  S:
+    N: 2000
+  M:
+    N: 11409
+  L:
+    N: 16135
+  XL:
+    N: 23169
+args:
+  L: (N, N)
+  x: {shape: "(N,)", out: true}
+  b: (N,)
+chain_length:
+  # x[i] subtracts the i-term dot L[i, :i] @ x[:i]: at most N terms
+  x: N

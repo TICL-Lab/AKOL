@@ -1,0 +1,37 @@
+# HPCAgent-Bench benchmark manifest -- adding a benchmark: see README.md.
+# provenance: {kind: derived, upstream: pyfai, via: [npbench]}
+name: Azimuthal Integration, Hist
+short-name: Azimint Hist
+level: 2
+parameters:
+  S:
+    N: 400000
+    npt: 1000
+  M:
+    N: 100000000
+    npt: 1000
+  L:
+    N: 161363531
+    npt: 1000
+  XL:
+    N: 260381892
+    npt: 1000
+  fuzzed:
+    N:
+    - 1000000
+    - 260381892
+    npt: 1000
+args:
+  data: {shape: "(N,)", partitioned: true}
+  radius: {shape: "(N,)", partitioned: true}
+  out: {shape: "(npt,)", out: true}
+mpi:
+  decomposition:
+    axis:
+    - N
+    work_exponent: 1
+# fp32 (F22, measured at S, seed 0): a radius within one fp32 ulp of a bin edge lands in the neighbouring
+# bin when the binning arithmetic runs in fp32 instead of fp64, so every correct fp32 build is 1.8e-3
+# relative off the fp64-computed answer (the C oracle's cast ABI). 3x the worst.
+conditioning_by_precision:
+  fp32: {rtol: 6.0e-3}

@@ -1,0 +1,34 @@
+# HPCAgent-Bench benchmark manifest -- adding a benchmark: see README.md.
+# provenance: {kind: derived, upstream: polybench, via: [npbench]}
+# Aspect-ratio sibling of gemm: same implementation (module_name), same ABI, NK-dominant shapes.
+# The rungs are BYTE-MATCHED to gemm's, so a speedup that differs between the two is the aspect
+# ratio and not the working-set size. NI = NJ = n, NK = 16n.
+name: GEMM, Long K
+short-name: GEMM, Long K
+module_name: gemm
+level: 1
+parameters:
+  S:
+    NI: 331
+    NJ: 331
+    NK: 5296
+  M:
+    NI: 650
+    NJ: 650
+    NK: 10400
+  L:
+    NI: 1499
+    NJ: 1499
+    NK: 23984
+  XL:
+    NI: 3455
+    NJ: 3455
+    NK: 55280
+public:
+  description: "The shapes have a long K: NI = NJ, and NK is 16 times NI, so A and B are thin panels and C is small."
+args:
+  alpha: {}
+  beta: {}
+  C: {shape: "(NI, NJ)", out: true}
+  A: (NI, NK)
+  B: (NK, NJ)

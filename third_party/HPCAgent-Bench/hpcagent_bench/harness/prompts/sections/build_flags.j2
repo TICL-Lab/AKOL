@@ -1,0 +1,72 @@
+{% if build_families | selectattr("cc") | list %}
+### Build flags per compiler family
+You do not choose the flags. They come from the harness matrix. You choose the family with the
+submission's `compiler` field ({% for f in build_families %}`{{ f.family }}`{% if f.default %}, the default{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}), and the judge builds the baseline and
+your candidate with the family you name.
+{% for f in build_families %}
+
+**{{ f.family }}**{{ " (`" ~ f.cc ~ "`)" if f.cc else "" }}{{ ": " ~ f.note if f.note else "" }}
+{% if f.commands %}
+```sh
+{% for c in f.commands %}{{ c }}
+{% endfor %}```
+{% else %}
+Not provisioned in this image. Name a family whose commands are shown above.
+{% endif %}
+{% endfor %}
+{% else %}
+### Build commands
+You do not choose the flags, and {{ language }} has one toolchain, so the `compiler` field does not apply.
+The judge compiles and links each unit with:
+```sh
+{% for c in compile_commands %}{{ c }}
+{% endfor %}```
+{% endif %}
+{% if language == "cpp" %}
+
+On `gcc` and `llvm` the `<execution>` policies (`std::execution::par`, `par_unseq`) dispatch into oneTBB
+and `-ltbb` is linked for you, so use them and declare no library for them. `nvhpc` is the exception, and
+only when its commands are shown above: there they compile under `-stdpar` with no TBB. A family shown as
+not provisioned builds with the default family, whatever your `compiler` field says.
+{% endif %}
+{% if mimalloc_linked %}
+
+The allocator is mimalloc. `-lmimalloc` is on the link line above and preloaded process-wide, so
+`malloc` and `new` are already a fast thread-local allocator. Declare no library for it. Allocation
+still costs, so hoisting a buffer out of a hot loop still pays, and a pool allocator of your own does
+not beat `malloc` here.
+{% endif %}
+{% if language in ("c", "cpp", "fortran") %}
+
+Stacks: the main thread's stack is raised to its hard limit (`ulimit -s "$(ulimit -H -s)"`), and every
+OpenMP worker thread gets a {{ thread_stack_mb }} MiB stack (`OMP_STACKSIZE`). Per-thread scratch larger than
+that, such as an array sized by the input inside a parallel region, overflows it: allocate it on the heap,
+where it counts against the kernel's memory budget.
+
+Two flags on that line decide what your source may contain:
+{% endif %}
+{% if language in ("c", "cpp") %}
+{% if language == "c" %}
+- `-std=c23` selects the ISO C23 dialect and not the `gnu` default. `-pedantic-errors` is not passed,
+  so common GNU extensions (stack VLAs, statement expressions) still compile. C23 brings `constexpr`,
+  `typeof`, `nullptr` and bare `bool`, `true` and `false`, and any compile-time extent the ABI does not
+  pass arrives declared at the top of your stub as `constexpr int64_t`.
+{% endif %}
+{% if language == "cpp" %}
+- `-std=c++20` selects the ISO dialect and not the `gnu++` default. `-pedantic-errors` is not passed, so
+  common GNU extensions still compile, and stack VLAs (`int a[n];`) build in C++ on this toolchain even
+  though ISO C++ has none. Strict mode does reject designated initializers out of declaration order
+  (`{.b=1,.a=2}`, list them in member order) and the unprefixed `typeof` (write `__typeof__`).
+{% endif %}
+- `-D_POSIX_C_SOURCE=199309L` asks glibc for POSIX.1b-1993, the realtime slice: `clock_gettime`,
+  `struct timespec`, `nanosleep`. Strict ISO hides them, and the reference kernels time themselves with
+  them. Anything added to POSIX later stays hidden: `strdup` and `strnlen` (they need `200809L`) and
+  `posix_memalign` (`200112L`) do not declare. Use ISO equivalents. `aligned_alloc` is C11 and
+  available, and a hand-written copy replaces `strdup`.
+{% elif language == "fortran" %}
+- `-std=f2018` is strict Fortran 2018. GNU extensions the compiler accepts by default (`real*8` typing,
+  Cray pointers, non-standard intrinsics) are rejected. Write standard F2018 and use `iso_c_binding`
+  types (`real(c_double)`, `integer(c_int64_t)`) instead of kind numbers you assume.
+{% endif %}
+
+Do not hardcode optimization flags (`-O3`, `-march=...`) in your source or in the `build` field.

@@ -1,0 +1,167 @@
+# The container backend table: one row per runtime, in preference order (`oci` resolves to its first installed member,
+# and to its first member when nothing is installed). hpcagent_bench/cluster/container_runtime.sh reads it for the launch
+# argv, as does helpers/scripts/run_agent_in_container.sh, which needs no Python; hpcagent_bench/containers.py reads
+# family, kind and harbor_env. Format: `<backend>.<field>=<value>`, one per line; blank lines and `#` comments are
+# ignored. Values are whitespace-separated tokens. Adding a backend: docs/runtime.md.
+#
+# OCI IS A STANDARD, NOT A RUNTIME. Docker and podman are both implementations of it; neither
+# one IS it. So `oci` below is an ALIAS a caller may select to mean "any OCI-compliant runtime
+# this machine has", and it resolves to a concrete implementation. It is not a runtime itself
+# and nothing is ever launched as `oci`.
+#
+# There is ONE distributed image per hardware target (cpu / nvidia / amd) and it is OCI. That
+# choice is forced by the direction of the conversions: an OCI image converts INTO SquashFS
+# (Alps' engine) or a SIF (apptainer), and neither converts back. Ship a SIF and a docker user
+# has nothing to run.
+#
+# NOTHING has to be converted by hand. Each backend pulls the OCI reference from the registry
+# and does its own conversion:
+#
+#   apptainer pull docker://<registry>/hpcagent_bench:<hw>     -> SIF, built on the spot
+#   EDF:  image = "<registry>#hpcagent_bench:<hw>"             -> SquashFS, pulled and cached by CE
+#   docker/podman run <registry>/hpcagent_bench:<hw>           -> no conversion at all
+#
+# A pre-imported .sqsh or a prebuilt .sif is an OPTIMISATION (it skips the per-job pull), never a
+# requirement. Sites convert because pulling an OCI image over a parallel filesystem is slow,
+# which is the whole reason SquashFS and SIF exist.
+#
+# One TAG can still cover both CPU architectures: a multi-arch manifest list built with
+# `docker buildx build --platform linux/amd64,linux/arm64 --push` lets the registry hand each
+# host the right manifest. GH200 nodes are aarch64, so an amd64-only image fails there at exec
+# time -- the tag must contain an arm64 manifest, not merely exist.
+#
+# CAVEAT, and it is the reason this benchmark cannot promise a container is enough: one COMPILED
+# image is portable, not performance-portable. MPI (Open MPI vs MPICH), BLAS/LAPACK and Fortran
+# have no common ABI, and vectorisation and GPU codegen are baked in at build time -- see XaaS
+# (Hoefler et al., IEEE CiSE 2024, arXiv:2401.04552; Copik et al., SC'25, arXiv:2509.17914). On a
+# site whose fabric or math library differs, the image runs and the NUMBER is wrong. That is what
+# the Cray hooks below exist to paper over, and why a distributed run must enable them.
+#
+# NATIVE is a first-class member, not the absence of one. A site with no container runtime at
+# all still has to be able to run the benchmark, and saying so as a backend keeps that path on
+# the same launch seam as the others instead of in a special case at every call site.
+#
+# Each row declares a FAMILY and a KIND. The family is the image form and contract; the row is
+# one IMPLEMENTATION of it.
+#
+#   family=oci     -- consumes the shipped OCI image unconverted. docker and podman are two
+#                     implementations of one standard: same verb, same bind/workdir/env flags,
+#                     same tag. They differ in the GPU flag spellings below, and docker needs a
+#                     daemon plus a root-equivalent group.
+#   family=sif     -- a SIF converted from that same OCI image (apptainer). One-way: a SIF
+#                     cannot be handed back to docker, which is why it is never the artifact
+#                     we distribute.
+#   family=ce      -- CSCS Alps' container engine. Podman underneath, with a SquashFS layer
+#                     format (converted from the OCI image, again one-way) and pre-defined Cray
+#                     OCI hooks that are what actually give the container correct, fast access
+#                     to the GPU and the NIC. Kept SEPARATE from `oci` on purpose: selecting an
+#                     OCI runtime must never silently resolve to the one implementation that
+#                     cannot be launched locally and that fails without an EDF. Same runtime,
+#                     different contract -- and the contract is what a caller has to get right.
+#   family=native  -- no container. The command runs on the host as-is. For a site with no
+#                     runtime installed, and for a developer who wants the harness on bare
+#                     metal; it consumes no image and converts nothing.
+#
+#   kind=exec      -- the backend WRAPS the command:  <backend> <verb> ... <image> <cmd...>
+#   kind=srun_env  -- the backend is selected by a SLURM FLAG and there is no wrapper at all:
+#                     `srun --environment=<edf.toml> <cmd...>`. The EDF file declares the image,
+#                     the mounts, the workdir and the env, so every flag field below is empty
+#                     for such a row and reading one would be a category error.
+#   kind=none      -- no wrapper and no flag: the command is already the launch. Same empty
+#                     flag fields, same reason.
+#
+# A multi-node inference endpoint (a vLLM behind >1 node) is a ray cluster of these
+# single-node containers exposing ONE URL -- no container ever spans nodes.
+#
+# An exec row's `programs` names the executables that implement it, first found on PATH wins (default: the row's
+# own name): apptainer's is `apptainer singularity`, as a site may ship only the older singularity.
+#
+# An exec row forwards the job environment with `<env> NAME`; `inherits_env=1` says the runtime inherits it instead.
+#
+# The names the local launcher forwards besides HPCAGENT_BENCH_*.
+global.passthrough=ANTHROPIC_API_KEY HPCAGENT_BENCH_LOCAL_MODEL
+
+# Rootfs hardening fields (`isolation.agent_rootfs` = read-only; hpcagent_bench/cluster/container_runtime.sh
+# adds them to an AGENT step only):
+#   <backend>.rootfs_ro -- the flag that makes the root filesystem read-only; empty for a runtime whose image
+#                         form is immutable by default (a SIF: --writable is never passed, so there is nothing
+#                         to opt out of).
+#   <backend>.tmpfs     -- the flag that mounts a tmpfs at one path; the agent's writable scratch (its /tmp and
+#                         /dev/shm, nosuid,nodev, exec kept -- the launch venv's binaries and the JIT's objects
+#                         run and load from /tmp) goes there. Empty: the scratch arrives as plain binds of the
+#                         host dirs instead, as the CE EDF binds them.
+#
+# <backend>.agent_hostfs -- the flags that keep the runtime's own default host binds out of an AGENT step, so it sees
+# what role_mounts and role_binds name and nothing else, as under ce. Empty for a runtime that binds nothing by
+# default (docker, podman). apptainer binds the host home and the step's working directory -- the checkout's
+# experiments/, every setup's .env and problems file, beside the references -- which the seal covers only when they
+# sit under the host home.
+#
+# The OCI image under a daemon. Needs dockerd and a root-equivalent group, so it is the laptop / cloud-VM path, never
+# the HPC one. First because it is the implementation most users have. The seal (seal.py, seal_worker.py) needs
+# user, mount and pid namespaces and a fresh /proc: docker's default seccomp profile refuses the namespaces and its
+# masked /proc paths refuse the mount, so the row turns both off (seccomp=unconfined, systempaths=unconfined, the
+# spelling of podman's unmask=ALL). A container then filters no syscalls: the seal is what isolates graded and
+# agent code, and the host is the one docker trusts with a root-equivalent group anyway.
+docker.family=oci
+docker.kind=exec
+docker.verb=run --rm --network host --security-opt seccomp=unconfined --security-opt systempaths=unconfined
+docker.bind=--volume
+docker.workdir=-w
+docker.env=--env
+docker.rootfs_ro=--read-only
+docker.tmpfs=--tmpfs
+docker.gpu.nvidia=--gpus all
+docker.gpu.amd=--device /dev/kfd --device /dev/dri --group-add video
+docker.image_form=tag
+docker.image_default=hpcagent_bench:{hw}
+docker.harbor_env=docker
+
+# Rootless, daemonless OCI: runs unprivileged on both a laptop and an HPC login node.
+podman.family=oci
+podman.kind=exec
+podman.verb=run --rm --network host --security-opt unmask=ALL
+podman.bind=--volume
+podman.workdir=-w
+podman.env=--env
+podman.rootfs_ro=--read-only
+podman.tmpfs=--tmpfs
+podman.gpu.nvidia=--device nvidia.com/gpu=all
+podman.gpu.amd=--device /dev/kfd --device /dev/dri --group-add keep-groups
+podman.image_form=tag
+podman.image_default=hpcagent_bench:{hw}
+podman.harbor_env=podman
+
+# SIF conversion of the same OCI image (`apptainer build ... docker-archive:...`).
+apptainer.family=sif
+apptainer.kind=exec
+apptainer.programs=apptainer singularity
+# --no-eval: the OCI runscript otherwise re-splits the arguments through `eval`, so a quoted `bash -c` script breaks.
+apptainer.verb=run --no-eval
+apptainer.bind=--bind
+apptainer.workdir=--pwd
+apptainer.inherits_env=1
+apptainer.rootfs_ro=
+apptainer.tmpfs=
+apptainer.agent_hostfs=--no-mount home,cwd
+apptainer.gpu.nvidia=--nv
+apptainer.gpu.amd=--rocm
+apptainer.image_form=sif
+apptainer.image_default=hpcagent_bench-{hw}.sif
+apptainer.harbor_env=singularity
+
+# CSCS Alps container engine: no wrapper argv. The container comes from the EDF passed to srun
+# (--environment=<edf>) and the command runs unwrapped, so this row carries no verb/bind/workdir/env.
+ce.family=ce
+ce.kind=srun_env
+ce.image_form=edf
+ce.harbor_env=
+
+# No container. Not a degraded mode -- a supported one: a site with no runtime installed still
+# has to be able to run the benchmark, and a developer on bare metal is the common local case.
+# It consumes no image, so image_form is empty and asking it for one is an error, exactly as it
+# is for ce.
+native.family=native
+native.kind=none
+native.image_form=
+native.harbor_env=

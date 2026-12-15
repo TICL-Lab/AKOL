@@ -19,16 +19,19 @@ Factorize the M x N matrix `A` (M >= N) into `Q` and `R`. For `k = 0 .. N-1`, in
 
 ## Interface
 
-- Define `extern "C" void run_gramschmidt(double* A, double* Q, double* R, int64_t M, int64_t N)`. Pointers are device pointers; wrap them in unmanaged Views.
+- Define `extern "C" void gramschmidt_fp64(double *__restrict__ A, double *__restrict__ Q, double *__restrict__ R, const int64_t M, const int64_t N, uint8_t *__restrict__ workspace, const int64_t workspace_size)`. Pointers are device pointers, and the arrays do not overlap; wrap them in unmanaged Views.
 - Write the kernels with Kokkos parallel patterns on its CUDA backend. Do not write CUDA kernels or use CUDA-only intrinsics.
+- `workspace` is null unless you ask for untimed scratch memory by adding `"workspace_bytes": <count>` to the request.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 
-## Correctness
+## How you are graded
 
-A judge you cannot see checks your kernel on fresh inputs, with sizes up to the maximum above. Sizes need not be powers of two or multiples of any block size.
-
-Float64 outputs must satisfy `|x - ref| <= a + 1e-9 * |ref|` for every element. Here `a` is at least 1e-11, plus a small allowance for reordered sums. NaN or infinity where the reference has none is a failure.
+- `score` and `submit` use different inputs. `score` times your code on two inputs. `submit` times it on four others and also runs held-out cases.
+- The values change on every call. Every run on every input must be correct, or the submission is rejected.
+- Sizes go up to the maximum above. Some are multiples of 64, some are odd, and some are even but not multiples of 8. The held-out cases are smaller or use other value ranges, including negative numbers where the task allows them.
+- Each input gets one untimed warmup call and five timed calls. Your result is the median time against a CPU baseline, combined over the inputs.
+- Every element must satisfy `|x - ref| <= a + 1e-9 * |ref|`, where `a` is at least 1e-11 and grows slightly with the length of the sums. The error of each whole output is also limited to about 1e-9 of its size. NaN and infinity must appear exactly where the reference has them.
 
 ## Rules
 
@@ -38,18 +41,25 @@ Float64 outputs must satisfy `|x - ref| <= a + 1e-9 * |ref|` for every element. 
 - Write the kernel only in the language and framework named in this task. Do not use inline PTX, SASS, LLVM IR or any other assembly, and do not generate or load such code at run time.
 - Do all the work inside the timed call. Do not keep anything computed from the inputs between calls.
 - Do not special-case particular sizes or input values. A general rule that picks parameters from the sizes is allowed.
-- Do not fall back to the CPU, use prebuilt binaries, obfuscate code, or interfere with timing, the judge or `check-example`. There is no network.
+- Do not fall back to the CPU, use prebuilt binaries, obfuscate code, or interfere with timing or the judge. There is no other network.
 
 ## Session
 
 - You have this machine and its GPU to yourself. Nobody will answer questions.
-- There is no limit on turns, time or cost. You decide when the work is done.
-- `./check-example` runs the public example. `./check-example --self-check` adds random inputs and sizes. `./check-example --time` times your file the way the judge does. Passing them does not guarantee passing the judge.
-- Profilers are not available. You may write your own timing programs in this folder.
+- There is no limit on turns, time, cost, `score` calls or `submit` calls. You decide when the work is done.
+- Profilers are not available. You may write your own test and timing programs in this folder.
 - Put a timeout on any command that might hang.
+
+The judge answers over HTTP at `$JUDGE_URL`. It is the only address you can reach.
+
+    curl -s -H 'Content-Type: application/json' "$JUDGE_URL/score" -d '{"kernel": "gramschmidt", "language": "'"$LANGUAGE"'", "rank": 0, "episode_id": "'"$EPISODE_ID"'", "build": [], "source_file": "<absolute path of your file>"}'
+
+- `POST /score` says whether the result is correct and how fast it is. It is a preview and does not count.
+- `POST /submit` takes the same body. It is the real grade, and it only tells you whether the result is correct. Your last correct submission counts, so submit whenever a score is correct and better than what you last submitted.
+- `GET /build/$LANGUAGE?rank=0` shows the build commands.
 
 ## Goal
 
 Make the call as fast as you can on one NVIDIA H200 while staying correct. Arrays are already on the GPU, and the time covers the whole call until the outputs are ready.
 
-When you stop, leave your final version in place and write `NOTES.md` with the final design, its measured times, and what you expect limits it.
+Before you stop, submit your best version, leave it in place, and write `NOTES.md` with the final design, its measured times, and what you expect limits it.

@@ -1,0 +1,91 @@
+You are a performance engineer. Your goal is to make `{{ kernel }}` run as fast as possible in
+{{ language | upper }} while it stays numerically correct. You work by calling a judge service over HTTP.
+The judge holds the correctness reference and the timer, and you only write code and submit it.
+
+## The kernel
+It must reproduce the semantics of the NumPy reference.
+{% include "sections/reference_inline.j2" %}
+{% include "sections/service_reference_path.j2" %}
+
+{% include "sections/api.j2" %}
+{% include "sections/sparse.j2" %}
+{% include "sections/requests.j2" %}
+{% include "sections/correctness.j2" %}
+{% include "sections/fuzzing.j2" %}
+{% include "sections/public.j2" %}
+{% include "scoring.j2" %}
+The baseline is compiled and timed inside this same image, so the comparison is apples-to-apples.
+
+## The judge service ({{ judge_url }}, rank {{ judge_rank }})
+Call the judge with these tools, over HTTP (the `curl` lines below) or from Python through
+`hpcagent_bench.harness.tools.JudgeClient`:
+
+{% for frag in tool_fragments %}
+{% include frag %}
+
+{% endfor %}
+{% include "optimizations.j2" %}
+{% if shared_dir and build_list_applied and language != "python" %}
+## Extra libraries: your folder
+If you need a library that is not installed, install it with its headers into your folder (the folder your
+task names, else `{{ shared_dir }}`), for example `./configure --prefix=<your folder> && make install`. The
+judge searches `include/` and `lib/` of your folder, then of `{{ shared_dir }}`, so in your submission's
+`build` list only the libraries, as `-l<name>` in link order with dependents first. The judge adds the
+`-I` and `-L` paths itself. Install before you submit.
+
+{% endif %}
+{% if input_mode != "library" %}
+## Delivering your code
+{% if device_source_filename %}
+A {{ language }} submission is two translation units, each sent inline or as a file in your folder (the
+folder your task names, else `{{ shared_dir }}`). The host half (`source`, or `source_file` named `{{ source_file_names[0] }}`) holds the
+`extern "C"` entry point in plain C++ and launches your kernels. The device half (`device_source`, or
+`device_source_file` named `{{ device_source_file_name }}`) holds your `__global__` kernels. A single unit
+holding both, sent as `source` or `source_file`, is compiled as the device half. Both spellings of one half
+is a 400. A file not named as above is accepted when it is the only file with its extension in its folder.
+{% else %}
+Send the {{ language }} source either inline in the `source` field, or as a file you wrote into your folder
+(the folder your task names, else `{{ shared_dir }}`), with its path in `source_file`. Sending both is a 400. A `source_file` must be
+named `{{ source_file_names | join("` or `") }}`, or be the only file with its extension in its folder.
+Anything else is a 400 that lists the candidates.
+{% endif %}
+{% if build_families | selectattr("cc") | list %}
+Optional `"compiler"` picks the toolchain family, `"{{ (build_families | selectattr("default") | first).family }}"` when you omit it. The judge builds the
+baseline and your candidate with the family you name.
+{% endif %}
+{% if input_mode != "any" %}
+{{ language | upper }} is the only language this judge accepts{% if language != "python" %}: a submission naming another one,
+including `"language": "python"`, is refused with a 400 before anything is built{% endif %}.
+{% endif %}
+{% if language == "python" %}
+
+{% include "partials/python-delivery.j2" %}
+{% endif %}
+
+{% if language != "python" %}
+{% include "sections/build_flags.j2" %}
+
+{% endif %}
+{% endif %}
+## How to iterate
+Iterate with `score`. It answers `build_ok`, `correct`, `speedup` and `detail` on one input of its own,
+the same on every call, and nothing it grades is recorded:
+- `build_ok=false`: read `detail` (the compiler log), fix the code and resubmit.
+- `correct=false`: your output disagrees with the reference (`detail` says how). Fix the math and resubmit.
+- `correct=true`: push `speedup` higher and resubmit. Keep the best correct version.
+
+`score` times {{ score_sampling.n }} input(s) of its own, none of them one `submit` is graded on, with
+{{ score_sampling.repeat }} runs a side after a warmup, and reports the median ratio. Its `speedup` steers you toward
+the `submit` grade, which adds the rank test on other inputs, and is not the same number. Because
+`submit` also checks held-out inputs, write code that is correct and fast across the valid range and do
+not fit the sizes you happened to test.
+
+Finalize with `submit`. It times the same code on the {{ final.inputs }} timed inputs, checks the held-out
+inputs, and answers only `correct` (yes or no) and a request id, plus `build_log` when the code did not
+build and `judge_fault` when the judge failed: no speedup and no error size, nothing that would turn
+repeated submits into a probe. Stop iterating with `score` once you cannot improve `speedup`, then submit
+your best version once.
+
+Return only {{ "the `.so` path" if input_mode == "library" else "`" ~ language ~ "` source" }} through the judge, and print no explanations to
+it.{% if input_mode == "source" %} Do not hardcode `-O3` or `-march=...`, because the judge owns the flags.{% endif %}
+

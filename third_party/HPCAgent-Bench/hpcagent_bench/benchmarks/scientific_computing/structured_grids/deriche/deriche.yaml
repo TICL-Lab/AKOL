@@ -1,0 +1,31 @@
+# HPCAgent-Bench benchmark manifest -- adding a benchmark: see README.md.
+# provenance: {kind: derived, upstream: polybench, via: [npbench]}
+name: Deriche Edge Detector
+short-name: Deriche
+level: 3
+parameters:
+  S:
+    W: 400
+    H: 200
+  M:
+    W: 15360
+    H: 8640
+  L:
+    W: 18179
+    H: 10226
+  XL:
+    W: 21515
+    H: 12102
+config:
+  # Smoothing coefficient of the recursive Gaussian filter (PolyBench's "parameter of the filter").
+  alpha: {domain: [0.25, 0.5], selects: physical}
+public:
+  variables:
+    alpha:
+      values: [0.25, 0.5]
+      description: "the smoothing coefficient of the recursive Gaussian filter"
+args:
+  imgIn: (W, H)
+  imgOut: {shape: "(W, H)", out: true}
+chain_length:
+  imgOut: H + W

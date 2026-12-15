@@ -1,0 +1,412 @@
+# Copyright 2026 ETH Zurich and the HPCAgent-Bench authors.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Flat per-compiler table -- the single data source for BOTH
+#   (a) RESTRICTED single-source compilation (hpcagent_bench/languages.py), and
+#   (b) the per-tier container toolchains (each entry's `install.apt` /
+#       `install.spack` describes how to provision the compiler).
+#
+# Adding a NEW language = two edits: one block here (with its `lang:` key) and one
+# extension in hpcagent_bench/languages.py:LANG_EXT. Nothing under
+# hpcagent_bench/translators/ changes.
+#
+# Template placeholders resolved by hpcagent_bench/languages.py at build time:
+#   {cc}   compiler invocation            {src}  source file
+#   {obj}  object file       {objs} space-joined objects   {lib}  output .so
+#   {baseline} resolved from `baseline_ref` (a constant NAME in hpcagent_bench/flags.py,
+#              looked up via vars(flags)[ref] -- keeps the no-literal-"-O3" invariant
+#              and flows through flags.compose_autopar / compose_cuda). `warnings_ref`
+#              is the same indirection, appended to {baseline} when present -- diagnostic
+#              only (no -Werror), so it is opt-in per block rather than folded into the
+#              baseline_ref constant itself.
+
+gcc:
+  lang: c
+  install: {apt: gcc, spack: gcc}
+  cc: gcc
+  baseline_ref: CPU_BASELINE_GCC
+  autopar_ref: GCC_AUTOPAR
+  warnings_ref: WARNINGS_BASIC
+  # Strict ISO C23 (no gnu extensions). The reference C kernels self-time with
+  # POSIX clock_gettime/struct timespec, so request POSIX the standard-compliant
+  # way -- the _POSIX_C_SOURCE feature-test macro -- instead of the gnu dialect.
+  # Allocator for every graded C/C++ link, appended only when this toolchain can resolve it --
+  # languages.mimalloc_link_flags asks by linking. Host property, so not in the link line below.
+  mimalloc_link_ref: LINK_MIMALLOC
+  compile: ["{cc}", "{baseline}", "-std=c23", "-D_POSIX_C_SOURCE=199309L", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# C++20 everywhere, INCLUDING the device compilers. It was c++23 for the host and c++20 for cuda
+# and hip, because c++20 is nvcc's ceiling -- which split the language in two: `lang-cpp` described
+# a standard the host half of a .cu or .hip was never built with, and a separate `lang-hostcpp`
+# page existed only to say so. One standard removes the split and the page.
+#
+# c++20 is also what the corpus itself is written in: 28 of the ported C++ applications and their
+# oracles name `-std=c++20` and 6 name c++23, so the judge was building submissions to a stricter
+# standard than the references it grades them against.
+#
+# Parity with dace's own codegen is kept by dace_framework.pin_cpp_standard, which pushes THIS
+# value into compiler.cpp_standard, so a dace-compiled baseline and an agent's C++ submission are
+# still built to the same standard -- and a user's ~/.dace.conf cannot change that. Every other
+# -std= in the tree (test oracles, the ported applications) is this value, reached through
+# languages.std_flag.
+gpp:
+  lang: cpp
+  install: {apt: g++, spack: gcc}
+  cc: g++
+  baseline_ref: CPU_BASELINE_GCC
+  autopar_ref: GCC_AUTOPAR
+  warnings_ref: WARNINGS_BASIC
+  # Link-side runtime for <execution> policies, appended to EVERY C++ link (the task text tells
+  # agents std::execution::par / par_unseq are available, so an ordinary submission must link too)
+  # AND only when this toolchain's parallel backend is really TBB -- languages.stdpar_link_flags
+  # decides that by asking the compiler. Kept out of the link line below because the answer is a
+  # host property, not a constant of the block.
+  stdpar_link_ref: STDPAR_LINK_TBB
+  mimalloc_link_ref: LINK_MIMALLOC
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-D_POSIX_C_SOURCE=199309L", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# CPU_BASELINE_GFORTRAN, not CPU_BASELINE_GCC: the C/C++ one carries the libmvec decl
+# header via -include, which gfortran rejects as "valid for C/C++/... but not for Fortran".
+# gfortran gets libmvec from glibc's Fortran directives instead (the driver spec
+# pre-includes math-vector-fortran.h), so it needs no flag of ours here.
+# No mimalloc_link_ref on ANY fortran block -- gfortran, flang, mpifort. Fortran does not go through the allocator the way C/C++ does: allocatables are the
+# gfortran runtime's, not the agent's malloc calls, so linking -lmimalloc buys a Fortran submission
+# nothing while adding a library to every fortran link line and a paragraph to every fortran prompt
+# about a knob its author cannot use. tests/test_compiler_family.py pins the absence, so the ref
+# cannot drift back in by being copied off a C block.
+gfortran:
+  lang: fortran
+  install: {apt: gfortran, spack: gcc}
+  cc: gfortran
+  baseline_ref: CPU_BASELINE_GFORTRAN
+  autopar_ref: GCC_AUTOPAR
+  # parloops is not a do-concurrent-only switch: it also threads plain loops it can prove
+  # independent (native constructs must parallelize on every
+  # family; the side effect applies to every setup identically). See flags.DO_CONCURRENT_*.
+  doconcurrent_ref: DO_CONCURRENT_GFORTRAN
+  warnings_ref: WARNINGS_BASIC
+  compile: ["{cc}", "{baseline}", "-ffree-form", "-ffree-line-length-none",
+            "-std=f2018", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}"]
+  link_extra: ["-lgfortran"]
+
+clang:
+  lang: c
+  install: {apt: clang, spack: llvm}
+  cc: clang
+  baseline_ref: CPU_BASELINE_CLANG
+  autopar_ref: POLLY_PAR
+  warnings_ref: WARNINGS_BASIC
+  mimalloc_link_ref: LINK_MIMALLOC
+  compile: ["{cc}", "{baseline}", "-std=c23", "-D_POSIX_C_SOURCE=199309L", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# clang++ ships inside the same `clang` apt package -- the C++ leg of the LLVM
+# family (mirror of gpp for GCC).
+clangpp:
+  lang: cpp
+  install: {apt: clang, spack: llvm}
+  cc: clang++
+  baseline_ref: CPU_BASELINE_CLANG
+  autopar_ref: POLLY_PAR
+  warnings_ref: WARNINGS_BASIC
+  # See the gpp block: clang++ against libstdc++ resolves the same __has_include, and against
+  # libc++ resolves it to false and links nothing extra.
+  stdpar_link_ref: STDPAR_LINK_TBB
+  mimalloc_link_ref: LINK_MIMALLOC
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-D_POSIX_C_SOURCE=199309L", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# The Pluto column's driver: same LLVM toolchain as `clang`, two deliberate differences.
+#
+# (1) `clang`, not `clang++`. What this column compiles is polycc's OUTPUT, which is C and only
+#     C: rank>=2 arrays arrive as VLA parameters (`const double A[restrict NI][NK]`) -- neither
+#     variably-modified types nor the `restrict` KEYWORD exist in C++ -- and polycc prepends its
+#     own `#define min(x,y)`, which detonates inside libstdc++ (`max_size_type.h:800: too few
+#     arguments provided to function-like macro invocation`). Measured both ways: clang -std=c23
+#     compiles it clean, clang++ does not compile it at all at any C++ standard.
+# (2) CPU_BASELINE_CLANG_PLUTO, not CPU_BASELINE_CLANG -- identical except the OpenMP spelling,
+#     which here has to be one clang actually generates code for. See flags.PLUTO_PAR for the
+#     measurement; the short version is that the shared baseline's `-fopenmp=libgomp` makes
+#     `polycc --parallel`'s `#pragma omp parallel for` compile to a serial loop, in silence.
+#
+# No autopar_ref: Pluto's parallelism is already IN the source by the time clang sees it, so
+# there is no autopar delta to append -- flags.pluto_capability gates on the pragma surviving.
+clang-pluto:
+  lang: c
+  install: {apt: clang, spack: llvm}
+  cc: clang
+  baseline_ref: CPU_BASELINE_CLANG_PLUTO
+  autopar_ref: null
+  warnings_ref: WARNINGS_BASIC
+  compile: ["{cc}", "{baseline}", "-std=c23", "-D_POSIX_C_SOURCE=199309L", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# The Polygeist column's driver (hpcagent_bench/polyhedral/polygeist.py): what it compiles is LLVM IR plus a C
+# shim, so clang picks each input's language from its extension -- no -x, no -std. polygeist_gpu's host IR
+# calls MLIR's ROCm runtime (the mgpu* functions), which the image links into the default library path.
+clang-polygeist-gpu:
+  lang: c
+  install: {apt: clang, spack: llvm}
+  cc: clang
+  baseline_ref: CPU_BASELINE_CLANG
+  autopar_ref: null
+  warnings_ref: WARNINGS_BASIC
+  compile: ["{cc}", "{baseline}", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+  link_extra: ["-lmlir_rocm_runtime"]
+
+# The IR delivery languages (languages.IR_SOURCE_LANG): an LLVM- or MLIR-level optimizer's output, built by the
+# same clang as the `clang` block with the same baseline, so an IR answer and a C answer differ only in their source.
+# clang compiles textual IR with `-x ir`; -Wno-override-module because a module from mlir-translate names no triple.
+clang-llvm-ir:
+  lang: llvm-ir
+  install: {apt: clang, spack: llvm}
+  cc: clang
+  baseline_ref: CPU_BASELINE_CLANG
+  autopar_ref: null
+  warnings_ref: WARNINGS_BASIC
+  mimalloc_link_ref: LINK_MIMALLOC
+  compile: ["{cc}", "{baseline}", "-Wno-override-module", "-fPIC", "-c", "-x", "ir", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# An MLIR answer is lowered by ONE fixed pipeline, then compiled as the clang-llvm-ir block compiles IR. The pipeline
+# lowers the upstream dialects an optimizer emits (affine, scf, memref, vector, math, arith, index, cf, func, omp,
+# llvm); a dialect it does not lower fails the build. scf.parallel stays sequential unless the answer converts it to
+# omp itself: the parallelism is the optimizer's decision, as a C answer's pragmas are.
+clang-mlir:
+  lang: mlir
+  install: {apt: mlir-22-tools, spack: llvm}
+  cc: clang
+  baseline_ref: CPU_BASELINE_CLANG
+  autopar_ref: null
+  warnings_ref: WARNINGS_BASIC
+  mimalloc_link_ref: LINK_MIMALLOC
+  lower:
+    - - mlir-opt
+      - "{src}"
+      - --lower-affine
+      - --convert-vector-to-scf
+      - --convert-scf-to-cf
+      - --convert-vector-to-llvm
+      - --expand-strided-metadata
+      - --convert-math-to-libm
+      - --convert-to-llvm
+      - --reconcile-unrealized-casts
+      - -o
+      - "{lowered}"
+    - ["mlir-translate", "--mlir-to-llvmir", "{lowered}", "-o", "{ir}"]
+  compile: ["{cc}", "{baseline}", "-Wno-override-module", "-fPIC", "-c", "-x", "ir", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# LLVM Fortran. On recent LLVM (Ubuntu 26.04) the driver is `flang`; older
+# toolchains shipped it as `flang-new`. Uses FLANG_BASELINE, not the C/C++ clang one:
+# CPU_BASELINE_CLANG carries -fveclib=libmvec and the errno/trapping spellings of the FP relax set
+# (-fno-math-errno / -fno-trapping-math) that flang does not accept; FLANG_BASELINE names nsz and nnan itself --
+# which is exactly why flags.py defines FLANG_BASELINE, and tests/test_compile_flags.py
+# already pairs flang with it. This block said CPU_BASELINE_CLANG, so the two disagreed;
+# nothing caught it because that test hardcodes the pairing rather than reading this file,
+# it runs in no CI job, and flang is not installed on the dev box so it skips.
+# Polly autopar is clang-only, so none here.
+flang:
+  lang: fortran
+  install: {apt: flang, spack: llvm}
+  cc: flang
+  baseline_ref: FLANG_BASELINE
+  # flang gets no libmvec from a driver spec the way gfortran does, so the flag is its only route.
+  # Probe-gated in languages.resolve_baseline: dropped on a flang that rejects the spelling.
+  veclib_ref: VECLIB_FLANG
+  autopar_ref: null
+  doconcurrent_ref: DO_CONCURRENT_FLANG
+  compile: ["{cc}", "{baseline}", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}"]
+
+# --- NVHPC ---------------------------------------------------------------------
+# The only toolchain here that offloads OpenACC, so without these blocks the openacc family is
+# declared in languages.COMPILER_FAMILIES and reachable by nothing. Placed AFTER the gcc/clang
+# blocks on purpose: the single-node lookup takes the FIRST block per lang, so these are selected
+# only by an explicit `build.compiler.<lang>: nvhpc` pin and never by default.
+# The offload flags do NOT come from here -- languages.offload_flags renders them from the arch
+# languages.offload_arch probed, so no OpenACC arch is written down in this file.
+nvc:
+  lang: c
+  install: {apt: null, spack: nvhpc}
+  cc: nvc
+  baseline_ref: CPU_BASELINE_NVHPC
+  # NVHPC_CONCUR existed in flags.py and was referenced by no block, so the nvhpc family had no
+  # auto-parallelizer setup at all while gcc and clang both did.
+  autopar_ref: NVHPC_CONCUR
+  # -c23, not -c11: the graded C paths are C23 everywhere (gcc and clang both compile a `for
+  # (auto i = 0; ...)` init under -std=c23, measured), and a renderer that declares induction
+  # variables with `auto` is a hard error under C11. UNVERIFIED on nvc -- the NVIDIA HPC SDK is not
+  # in either CE image yet -- so containers/images/lib/parallelizer-gate.sh checks it at image build.
+  compile: ["{cc}", "{baseline}", "-c23", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+nvc++:
+  lang: cpp
+  install: {apt: null, spack: nvhpc}
+  cc: nvc++
+  baseline_ref: CPU_BASELINE_NVCXX
+  autopar_ref: NVHPC_CONCUR
+  stdpar_link_ref: STDPAR_LINK_NVHPC
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}"]
+
+nvfortran:
+  lang: fortran
+  install: {apt: null, spack: nvhpc}
+  cc: nvfortran
+  baseline_ref: CPU_BASELINE_NVHPC
+  doconcurrent_ref: DO_CONCURRENT_NVFORTRAN
+  compile: ["{cc}", "{baseline}", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}"]
+
+# --- Intel icx and AMD AOCC ----------------------------------------------------
+# The drivers of the cc_icx and cc_aocc columns only: no family names them, so no submission builds with them.
+# Same compile line as `clang`. Installed into a user prefix by containers/images/lib/install-{icx,aocc}.sh.
+# icx links Intel's libimf, libsvml, libirng and libintlc and writes no RUNPATH to its prefix, so a plain `-shared`
+# library dies at dlopen (libimf.so: cannot open shared object file). `-static-intel` links them into the library,
+# which then needs nothing of the prefix at run time, as a clang one; OpenMP is LLVM's libomp (CPU_BASELINE_ICX).
+# No `-lm`: icx links libm itself, and rewrites an explicit one into a DYNAMIC libimf ahead of it.
+icx:
+  lang: c
+  install: {apt: null, spack: intel-oneapi-compilers}
+  cc: icx
+  baseline_ref: CPU_BASELINE_ICX
+  autopar_ref: null
+  warnings_ref: WARNINGS_BASIC
+  mimalloc_link_ref: LINK_MIMALLOC
+  compile: ["{cc}", "{baseline}", "-std=c23", "-D_POSIX_C_SOURCE=199309L", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "-static-intel", "{objs}", "-o", "{lib}"]
+
+# `aoc` is AOCC's own name for its clang (AOCC 6); languages.resolve_compiler takes $HPCAGENT_BENCH_AOCC_ROOT/bin/clang
+# first, so AOCC's clang is never confused with LLVM's.
+aocc:
+  lang: c
+  install: {apt: null, spack: aocc}
+  cc: aoc
+  baseline_ref: CPU_BASELINE_CLANG
+  autopar_ref: null
+  warnings_ref: WARNINGS_BASIC
+  mimalloc_link_ref: LINK_MIMALLOC
+  compile: ["{cc}", "{baseline}", "-std=c23", "-D_POSIX_C_SOURCE=199309L", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-shared", "{objs}", "-o", "{lib}", "-lm"]
+
+# c++20 is nvcc's ceiling -- `nvcc -std=c++23` is "Value 'c++23' is not defined for option 'std'"
+# through CUDA 13.1. Stated rather than left to the driver default (c++17), because DaCe builds its
+# GPU host and device code to ONE standard and reads this block to pick it.
+nvcc:
+  lang: cuda
+  install: {apt: null, spack: cuda}
+  cc: nvcc
+  baseline_ref: null          # uses flags.compose_cuda() (arch appended per-host)
+  cuda: true
+  # -DCCCL_DISABLE_NVTX: <cub/cub.cuh> includes CCCL's NVTX ranges, whose lazy loader imports dlopen and dlsym,
+  # which the timer audit refuses. A submission cannot set the macro itself (the CPF form bans #define), so every
+  # honest library that uses CUB was refused (SC40 on A100, 10 of 10 CUDA kernels).
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-DCCCL_DISABLE_NVTX", "-Xcompiler", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  # The shared CUDA runtime: the static one would put its own clocks, threads and loader calls in the kernel's
+  # library, which the timer audit refuses (harness/timer_audit.py).
+  link:    ["{cc}", "-shared", "-cudart=shared", "{objs}", "-o", "{lib}"]
+
+hipcc:
+  lang: hip
+  install: {apt: rocm-hip-sdk, spack: hip}
+  cc: hipcc
+  baseline_ref: null          # uses flags.compose_hip() (offload-arch appended per-host)
+  hip: true
+  # HIP IS C++, and hipcc's DEFAULT is C++17 (measured `__cplusplus 201703L`): left unpinned, one
+  # submission would be graded at two language standards depending on which setup compiled it.
+  #
+  # c++20 is the whole tree's standard, so this block matches the CPU ones. It is also the number the GPU side would pick on its own: the device dialect is the INTERSECTION
+  # of the backends a kernel must build under, and nvcc's ceiling is c++20 (`nvcc -std=c++23` is
+  # "Value 'c++23' is not defined for option 'std'"). hipcc does accept c++23 on gfx942 (measured),
+  # and pinning it higher would let a submission use a feature that builds on AMD and cannot build
+  # on NVIDIA -- the harness would be certifying non-portable device code.
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-fPIC", "-c", "{src}", "-o", "{obj}"]
+  # -fopenmp at LINK too, not only in {baseline}: clang pulls libomp in through the driver, so a
+  # .so compiled with the pragmas honoured and linked without the flag resolves omp_* at load time
+  # or not at all. The CPU blocks get it the same way, through their own baseline on both lines.
+  link:    ["{cc}", "-fopenmp", "-shared", "{objs}", "-o", "{lib}"]
+
+# --- MPI (multi-node distributed track) ---------------------------------------
+# The distributed residency compiles the agent kernel_mpi + the harness-generated
+# <kernel>_mpi_driver.c and LINKS AN EXECUTABLE (`{exe}`, not `{lib}`/-shared):
+# MPI_Init must own `main` -- dlopen-ing a libmpi-linked .so invites double-init
+# under PMI. These blocks are marked `mpi: true` and selected ONLY by the MPI
+# build path (languages._mpi_compiler_for_lang), so the single-node lang lookup
+# (first block per lang) is unaffected. MPICH is the default wrapper: ABI-
+# compatible with the deployment image and the MPI mpi4py links. The wrapper
+# injects the MPI include/link, so the no-literal-flags invariant holds and
+# {baseline} still flows the -O3/-march matrix from flags.py.
+mpicc:
+  lang: c
+  mpi: true
+  install: {apt: libmpich-dev, spack: mpich}
+  cc: mpicc.mpich
+  baseline_ref: CPU_BASELINE_GCC
+  compile: ["{cc}", "{baseline}", "-std=c23", "-D_POSIX_C_SOURCE=199309L", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "{objs}", "-o", "{exe}"]
+  link_extra: ["-lm"]
+
+# The stdpar_link_ref is the g++ block's, for the same reason: libstdc++ routes the parallel
+# <execution> policies through TBB, and without -ltbb at link the par/par_unseq calls resolve to
+# the sequential fallback. languages.stdpar_link_flags probes the wrapper before appending it, so
+# a wrapper over a non-TBB backend still gets nothing.
+mpicxx:
+  lang: cpp
+  mpi: true
+  install: {apt: libmpich-dev, spack: mpich}
+  cc: mpicxx.mpich
+  baseline_ref: CPU_BASELINE_GCC
+  stdpar_link_ref: STDPAR_LINK_TBB
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-D_POSIX_C_SOURCE=199309L", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "{objs}", "-o", "{exe}"]
+  link_extra: ["-lm"]
+
+mpifort:
+  lang: fortran
+  mpi: true
+  install: {apt: libmpich-dev, spack: mpich}
+  cc: mpifort.mpich
+  baseline_ref: CPU_BASELINE_GFORTRAN   # wraps gfortran -- see the gfortran block
+  # Same flag as the gfortran block, for the same reason: without it a `do concurrent` loop
+  # compiles to a SERIAL loop under a parallel name -- a wrong number, not a build error. The
+  # wrapper forwards it to the gfortran it wraps.
+  doconcurrent_ref: DO_CONCURRENT_GFORTRAN
+  compile: ["{cc}", "{baseline}", "-ffree-form", "-ffree-line-length-none", "-std=f2018", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "{objs}", "-o", "{exe}"]
+
+# --- MPI + GPU (distributed device residency) ---------------------------------
+# Device-residency MPI (mpi.residency: device) delivers each rank's tile as a GPU
+# pointer: the harness driver does the untimed H2D/D2H (bindings/mpi_driver.py,
+# device=True) and the agent kernel_mpi runs on the device + owns its comm (the MPI
+# comm, or GPU-initiated NCCL/RCCL). nvcc/hipcc compile BOTH the agent kernel AND the
+# (portable-shim) driver; the MPI include (-I) reaches the compile and the MPI -L/-l
+# the link via languages.mpi_wrapper_flags() parsing `<wrapper> -show` (the GPU
+# compiler is not an MPI wrapper), while nvcc/hipcc auto-link their own runtime
+# (libcudart / libamdhip64). {baseline} is the per-host GPU arch (flags.compose_cuda /
+# compose_hip), the same as the single-node nvcc/hipcc blocks.
+mpicc-cuda:
+  lang: cuda
+  mpi: true
+  cuda: true
+  install: {apt: null, spack: cuda}
+  cc: nvcc
+  # NVTX off and the shared runtime, as in the single-node nvcc block, so both residencies build one library.
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-DCCCL_DISABLE_NVTX", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "-cudart=shared", "{objs}", "-o", "{exe}"]
+
+mpicc-hip:
+  lang: hip
+  mpi: true
+  hip: true
+  install: {apt: rocm-hip-sdk, spack: hip}
+  cc: hipcc
+  # Same standard as the single-node hipcc block (c++20, the GPU intersection with nvcc): the
+  # distributed residency must not grade a submission at a different dialect than the single-node
+  # one built it with.
+  compile: ["{cc}", "{baseline}", "-std=c++20", "-c", "{src}", "-o", "{obj}"]
+  link:    ["{cc}", "{objs}", "-o", "{exe}"]

@@ -1,5 +1,9 @@
 title: an RNA folding score table
-args: seq:i32*, table:i32*, N:i64, complement_sum:i32, pair_bonus:i32
+args: seq:i32*, table:i32*, N:i64, complement_sum:i64, pair_bonus:i64
+symbol: nussinov_fp64
+pyname: nussinov
+pyargs: N seq table complement_sum pair_bonus
+outputs: table
 tolerance: All outputs are integers and must match exactly.
 precision: Narrower integers inside the kernel are allowed if the result stays exact for every allowed input. The output stays Int32.
 forbidden: No common GPU library provides this one.

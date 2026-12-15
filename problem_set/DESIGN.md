@@ -2,6 +2,59 @@
 
 Status: draft, 16 Dec 2026. Items marked **[decide]** are open. Nothing has been run.
 
+## 0. What each paper did, and what we take
+
+**In one line:** testing is copied from HPCAgent-Bench, the rest of the study follows Omokage, and Omokage's own harness is not used.
+
+### Omokage (Zhang et al., RIKEN, arXiv:2611.39217)
+
+**What they did.** They gave 28 models 30 PolyBench kernels as serial C and asked for CUDA versions on a B300 GPU. Each model ran in its own coding harness, once per kernel, with no limit on turns, time or cost. They compared each solution with a hardware bound, then studied the session records to see how agents worked, cheated and failed.
+
+| We take | Their section | Where it is used |
+|---|---|---|
+| Each model in its native harness, at highest effort | 5.1.3 | Section 3 |
+| No session limit; the agent decides when to stop | 1, 4 | Section 4, prompts |
+| One dedicated GPU, no network, profilers off | 4.3, 5.1.1 | Section 4, prompts |
+| Speed as a share of the hardware bound | 3.3 | Section 8 |
+| Active, model and tool time; tokens; list-price cost | 3.4 | Section 5 |
+| Analysis of session records, with goals G1 to G11 | 4.5, App. A | Section 8 |
+| A claimed bug counts only if a run reproduces it | 4.6 | Section 8 |
+| Seven of the nine kernels, with their published results | 5.1.2, Fig. 2 | Problem set |
+
+**We do not take:** their harness and orchestrator (no public code is named), their verifier, their Float32 setting, or their permission to use libraries, lower precision and inline PTX.
+
+### HPCAgent-Bench (Budanaz et al., ETH Zurich, arXiv:2610.20673)
+
+**What they did.** They built 722 kernels and a judge that grades any submitted code the same way. The judge holds secret inputs and the clock. They used it to test which changes to an agent's setup really matter, with three open-weight models, mainly on an AMD MI300A.
+
+| We copy | Their documentation | Where it is used |
+|---|---|---|
+| Judge service with `score` and `submit` | `agent_service_contract.md` | Prompts |
+| Secret input sizes and values, redrawn on every call | `measurement_statistics.md` | Judge |
+| Correctness tolerance, held-out cases, independent re-check | `numerical_validation.md`, `scoring.md` 1.2 | Judge |
+| Timing: one warmup and five timed calls on four inputs, GPU events | `scoring.md` 1.3 | Judge |
+| Speedup credited only if statistically significant | `scoring.md` 1.5 | Judge |
+| Anti-cheating gates | `anti_cheat.md` | Judge |
+| CPU baseline: the faster of C and Numba | `scoring.md` 1.4 | Judge |
+| All nine kernels and their function signatures | `abi_contract.md` | Problem set, prompts |
+
+The code is an unmodified copy in `third_party/HPCAgent-Bench`. **We do not take** their agent driver, prompts, skill packets, token limits, or the rest of their kernels.
+
+### What is AKOL's own
+
+Comparing languages and abstraction levels, the ban on assembly, the budget analysis in Section 6, the technique chosen for each kernel, and the adapters for languages their judge does not support.
+
+### Instructions this design follows (16 Dec 2026)
+
+| Instruction | Where |
+|---|---|
+| Problems only from these two benchmarks, easy to hard, each standing for a technique | [README.md](README.md) |
+| Different languages, and different abstraction levels per language | Section 2 |
+| Omokage-style model plus native harness | Section 3 |
+| Track time, and discuss the budget needed to reach a result | Sections 5 and 6 |
+| Strictly CUDA, no inline PTX or SASS, stated in the prompt | Section 2, prompts |
+| Testing copied directly from HPCAgent-Bench; the rest like Omokage, without their harness | Sections 0 and 4 |
+
 ## 1. Questions
 
 1. Does the language change how fast a kernel an agent produces?
@@ -20,7 +73,7 @@ Each language appears at two levels. The contrast within a row changes the abstr
 | Rust | rust-cuda | CubeCL |
 
 - **Explicit** means the programmer writes per-thread code for an NVIDIA GPU. **Higher** means tiles, parallel patterns or a portable kernel language.
-- **No assembly in any track.** Inline PTX, SASS and LLVM IR are forbidden, and every prompt says so. They would bypass the language and level being compared. Documented CUDA C++ intrinsics, including the DPX functions, count as CUDA C++. The judge needs a source check for this, covering `asm` in C++ and Rust, `llvmcall` and `@asmcall` in Julia, and code loaded or compiled at run time.
+- **No assembly in any track.** Inline PTX, SASS and LLVM IR are forbidden, and every prompt says so. They would bypass the language and level being compared. Documented CUDA C++ intrinsics, including the DPX functions, count as CUDA C++. HPCAgent-Bench has no gate for this, so `check_source.py` adds one. It must run before each grade.
 - **The levels are not equal steps.** Triton works on tiles, while KernelAbstractions still works per thread. Compare levels within a language first. Pool across languages only as a secondary result.
 - **Already in the repo for Gray-Scott:** CUDA.jl, KernelAbstractions, Triton and CubeCL. The repo's OpenCL track is not used here, because it is another explicit kernel language.
 - **Gate:** each track must express `nussinov` and `spgemm_hash` correctly before the set is frozen. A track that cannot is replaced.
@@ -42,10 +95,12 @@ We follow Omokage (Sec. 5.1.3): each model runs in one harness, at its highest r
 
 ## 4. Session
 
-This also follows Omokage unless marked AKOL.
+The session follows Omokage and the testing follows HPCAgent-Bench, unless marked AKOL.
 
-- One dedicated GPU per session, no network, profilers off, and the same folder layout for every agent.
-- No limit on turns, time or cost. The agent decides when to stop, and gets a public example and self-check but not the judge.
+- One dedicated GPU per session, no network except the judge and the model's own service, profilers off, and the same folder layout for every agent.
+- No limit on turns, time or cost. The agent decides when to stop.
+- The agent tests with HPCAgent-Bench's `score` and `submit`, in its unlimited mode (`multi`). `score` returns correctness and speedup on two inputs. `submit` is the real grade on four other inputs and returns only whether it is correct.
+- **This differs from Omokage,** whose agents never saw the judge's result. HPCAgent-Bench found that removing `score` makes agents slower, so our results are not directly comparable with Omokage's.
 - *AKOL:* one prompt per kernel, with only the interface section and file name changed per track.
 - *AKOL:* the harness saves a timestamped copy of the solution file each time it changes. The agent is not told, so its behaviour is not affected.
 
@@ -60,7 +115,7 @@ This also follows Omokage unless marked AKOL.
 | Cost | Tokens at list price on a recorded date | Omokage, Sec. 3.4 |
 | Best so far | Fastest correct saved version at each moment | AKOL |
 
-After the session, the judge checks and times every saved version in one batch. This gives a curve of best correct result against time, tokens and cost. The agent never sees these timings.
+After the session, the judge grades every saved version in one batch with the `submit` protocol. This gives a curve of best correct result against time, tokens and cost. The `score` answers give a rougher curve during the session.
 
 Model time depends on provider speed and load, so report it separately. Compile time is part of a language's real cost, so keep it in active time and also show it alone.
 
@@ -72,7 +127,7 @@ Sessions are uncapped, so budgets are read from the curves afterwards.
 
 | Target | Meaning |
 |---|---|
-| First correct | First saved version that passes the judge and beats the naive baseline |
+| First correct | First saved version that passes the judge and beats the naive version of its track |
 | 90% of own best | When the agent had most of its final speed |
 | Fixed fraction of the bound | Same absolute target in every track, for example 25% and 50% |
 | Reference speed | Matches an expert version, where one exists |
@@ -107,10 +162,13 @@ These are rough estimates from Omokage's four large Claude models: 75% of $7,128
 
 ## 8. Analysis
 
-- **Main outcome:** time of the final correct solution, on the same inputs in every track. Speedup over the naive baseline is secondary, because baselines differ by language.
+- **Main outcome:** HPCAgent-Bench's task score. Its CPU baseline is the same for every track, so the score compares languages directly.
+- **Also reported:** raw GPU time, and share of the hardware bound as in Omokage.
+- **Check the timing method.** Tracks graded through an adapter must use the same GPU-event timing, or they cannot be compared.
 - **Pairing:** compare tracks within the same kernel and agent.
 - **Failures:** report the pass rate beside every speed summary, so a track cannot look fast by failing the hard kernels.
 - **Techniques:** label what each solution used with Omokage's goal G1 families, and compare them by language and level.
+- **Session records:** analyze them with Omokage's goals G1 to G11. Count a bug only if a run reproduces it.
 
 ## 9. What this changes in the 2 December design
 
@@ -119,8 +177,21 @@ These are rough estimates from Omokage's four large Claude models: 75% of $7,128
 | Harness | mini-SWE-agent for every model | Native harness per model | User decision, 16 Dec |
 | Language factor | One toolchain per language | Two abstraction levels per language | User decision, 16 Dec |
 | Budget | 10 unscored and 5 scored runs | No cap; budgets read from curves | Follows from the Omokage style |
-| Judge feedback | Scores during the session | Local check only, judge at the end | Follows from the Omokage style |
+| Judge | Own `bench` service | Copy of HPCAgent-Bench's judge | User decision, 16 Dec |
+| Speedup baseline | Naive version in the same language | HPCAgent-Bench's CPU baseline | Comes with their judge |
 | Inline PTX and SASS | Not mentioned | Forbidden in every track | User decision, 16 Dec, for CUDA; extended to all tracks |
 | Libraries and lower precision | Forbidden | Still forbidden **[decide]** | Omokage allows both |
 
 The last row matters most. Forbidding libraries and lower precision keeps the languages comparable, and it means Omokage's scores on `gemm` and `gramschmidt` are not targets for us.
+
+## 10. What the copied judge still needs
+
+| Gap | Detail |
+|---|---|
+| Languages | It grades CUDA and Triton on the GPU. Kokkos, CUDA.jl, KernelAbstractions, Warp, rust-cuda and CubeCL need adapters |
+| Easiest adapters | Kokkos and rust-cuda can build a library with the same C function. Warp can follow the Triton route |
+| Hardest adapters | Julia and CubeCL, which need a way to receive device arrays inside the timed call |
+| Seeds | Each deployment must create its own secret seeds. The ones in the copy are public |
+| Platform | Their judge is built for Linux and needs DaCe. It has not been run here |
+| Other kernels | Only our nine were copied. Code that lists the full set may need a check |
+| License | It is GPL-3.0-or-later. Sharing AKOL with this copy inside means meeting that license's terms. AKOL has no license file yet **[decide]** |

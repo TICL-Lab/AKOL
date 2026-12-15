@@ -3,6 +3,8 @@ language: Python
 level: explicit
 file: candidate.py
 status: proposed
+judge: adapter needed
 ---
-- Define `run_{{KERNEL}}({{ARGS_N}})`, with the arguments in this order. Arrays are one-dimensional `warp.array` objects on the GPU.
+- Define `{{PYNAME}}({{PYARGS}})`. Arrays are CuPy arrays already on the GPU; wrap them in Warp arrays without copying.
+- Write the outputs ({{OUTPUTS}}) in place and return `None`.
 - Write the kernels with `@wp.kernel`. Do not embed native CUDA code.

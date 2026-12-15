@@ -1,0 +1,79 @@
+{% if source_mode == "any" and language != "python" %}
+## Delivery: a prebuilt shared library
+Return a prebuilt shared library `{{ lib_name }}` that exports `{{ symbol }}`: a plain C-ABI `.so` opened
+with `cffi` in ABI mode. It is not a Python extension, so no nanobind, pybind or `PyInit`. Export
+exactly the C symbol above, with C linkage. The machine-readable ABI (argument order, dtypes, shapes,
+const-ness, sparse packing) is this binding:
+```json
+{{ binding_json }}
+```
+`{{ abi_doc }}` is the normative ABI contract.
+
+Put `{{ lib_name }}` in your folder (the folder your task names, else `{{ shared_dir }}`) and set the
+response `library` field to that path. That is how the library reaches the judge. Every library your `.so`
+links must also be resolvable by the judge. Either install it with its headers into your folder (the judge
+searches its `include/` and `lib/`), or name its `-l<name>` in the response `build` field, in link order
+with dependents before dependencies. A dependency that is neither in your folder nor named as a link flag
+cannot be loaded.
+
+If you compile it yourself, match the harness build and always pass `-fPIC` and `-fopenmp`. The harness
+compiles the reference and restricted submissions with:
+```sh
+{{ compile_flags }}
+```
+If you use OpenMP or pthreads, list `-fopenmp` or `-lpthread` too, in `build`.
+
+Instead of a library you may return one source file (`source`, or `source_file` in your folder) with its
+`language` and `compiler` family. The judge compiles it with that family's command plus your `build` flags exactly
+as given, `-ffast-math` included, and links it into `{{ lib_name }}` itself: the link line stays the judge's.
+{% else %}
+{% if language == "python" %}
+## Delivery: a Python module
+{% include "partials/python-delivery.j2" %}
+{% elif device_source_filename %}
+## Delivery: two sources, the host half and the device half
+Return two sources in the same response. Deliver each half on its own, inline as text or as a file in
+your folder (the folder your task names, else `{{ shared_dir }}`). One half inline and the other a file is fine.
+
+- The host half is `{{ symbol }}`'s `extern "C"` entry point, in plain C++. It launches your kernels. It
+  does not allocate or copy the arrays, which arrive as device pointers. Send it inline as `source`,
+  written to `{{ source_filename }}`, or as a file: `source_file` named `{{ source_file_names[0] }}`.
+- The device half holds your `__global__` kernels and any `__device__` helpers, in
+  {{ device_language | upper }}. Send it inline as `device_source`, written to
+  `{{ device_source_filename }}`, or as a file: `device_source_file` named `{{ device_source_file_name }}`.
+
+You may instead send ONE unit holding both the entry point and the kernels, as `source` or as
+`source_file` (`{{ device_source_file_name }}` or `{{ source_file_names[0] }}`). It is then compiled as the
+device half. Both `device_source` and `device_source_file` together is a 400. With two halves, declare
+anything the host half calls across the file boundary (a launcher wrapper, or the kernel itself) so the two
+translation units link. Both are compiled by the {{ device_language | upper }} compiler and linked into
+`{{ lib_name }}` with exactly these commands. You do not choose the flags:
+{% else %}
+## Delivery: source
+Return your {{ language }} source as text. The harness writes it to `{{ source_filename }}` and compiles
+and links it to `{{ lib_name }}` with exactly the commands of the family you request. You do not choose
+the flags:
+{% endif %}
+{% if language != "python" %}
+
+{% include "sections/build_flags.j2" %}
+`-fopenmp` is always passed, so `#pragma omp` works. The floating-point flags are exactly
+`{{ compile_flags }}`. Use the response `build` field only for extra non-optimization flags, such as
+`-l<name>` to link a library (`-lpthread` for pthreads) in link order, dependents before dependencies.
+The judge adds the `-I` and `-L` paths for anything you installed into your folder.
+{% if input_mode not in ["any", "py-binding"] %}
+
+{{ language }} is the only language this task accepts. A submission naming another one, including
+`"language": "python"`, is refused with a 400 before anything is built.
+{% endif %}
+{% endif %}
+{% endif %}
+
+{% if residency != "device" and language != "python" and input_mode in ["any", "py-binding"] %}
+### Alternative delivery: a Python callable
+Instead of {{ language }}, you may deliver Python: set `"language": "python"`.
+{% include "partials/python-delivery.j2" %}
+C, C++, Fortran and a prebuilt `.so` take in-place buffers only, and only Python offers the functional
+form.
+
+{% endif %}
