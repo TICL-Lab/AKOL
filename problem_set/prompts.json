@@ -1,7 +1,7 @@
 [
  {
   "prompt": "prompts/problem_set/gemm/cpp_cuda.md",
-  "sha256": "c89c525c8ef1bc7ef3bf5306daeaf2fc317928b4f174073b1487cd8318ee7727",
+  "sha256": "067246bf71268501450a7885427c78212b929113c0da914892b4dc68b84c9fc7",
   "problem": "OH1",
   "language": "C++",
   "level": "explicit",
@@ -19,7 +19,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/cpp_kokkos.md",
-  "sha256": "373fcc95d03df19c0f659797951e009efca2e3bedfa926c66f34d37a4dfee263",
+  "sha256": "5d502394d3bcd07229ce4df6e8ac54091879dbbf453713e70259cd863d60f410",
   "problem": "OH1",
   "language": "C++",
   "level": "higher",
@@ -37,7 +37,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/julia_cuda.md",
-  "sha256": "59392e36cfed468a26178dd8026f29b5855af9e0577a2c3794b959e448ece331",
+  "sha256": "cbd7082e24b0b18d244b39d88f9399ba875b479c59cb4cf26a76a32fe5ebbf6f",
   "problem": "OH1",
   "language": "Julia",
   "level": "explicit",
@@ -55,7 +55,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/julia_ka.md",
-  "sha256": "4f74bf1d8893e36f8eda1d79ae38e3114d6d0bfe54e7d48b2e6103ff4ea15323",
+  "sha256": "04bcc6f75b033e83b986c424edae5c947e9e956caecdc4627902742aa8c59a47",
   "problem": "OH1",
   "language": "Julia",
   "level": "higher",
@@ -73,7 +73,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/python_triton.md",
-  "sha256": "8ddb9b706bbb7b7a9c05df2c369a39d5ca7d6c17ac42601d5590349cc25320df",
+  "sha256": "d5e28b4648b14be72fc235aaed90ff73062380687ae65b5d9ed9f7db76a09ffd",
   "problem": "OH1",
   "language": "Python",
   "level": "higher",
@@ -91,7 +91,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/python_warp.md",
-  "sha256": "1a5b9b5d77865c9e6958bdb1a6756090b19a0ae5614eb3288afd786bf0b1c083",
+  "sha256": "3fe90cfb1aa2e4d3e0c789d5e6d7bb1889d03a7325eb64460ccaebbdd7b1859b",
   "problem": "OH1",
   "language": "Python",
   "level": "explicit",
@@ -109,7 +109,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/rust_cubecl.md",
-  "sha256": "ee25c4429f9838d86915dfcd1c2d0c13d0001ad5d2b2c19d982bc382bc7330a6",
+  "sha256": "28e60b1ccb281ba2721c4b8ca499f94bd9dbc48051cd2d2fa9da6e52a5ab0faf",
   "problem": "OH1",
   "language": "Rust",
   "level": "higher",
@@ -127,7 +127,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemm/rust_cuda.md",
-  "sha256": "b4ed937498689965431035d2af44dae0871559bb9efba3669d82eb1d70341d92",
+  "sha256": "c4446b956118793ce3ba232129ae00453b83b2d7b741ddf4ec0635c3ef1606d0",
   "problem": "OH1",
   "language": "Rust",
   "level": "explicit",
@@ -145,7 +145,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/cpp_cuda.md",
-  "sha256": "a68c22190c4c3dee9f441cfd0c3191058e3ab762bbed851cf6588c6f8e27a760",
+  "sha256": "c2dc9ef52d279c7ecb7ad29216121b8b34081426bf1bb583f947c60f6b6a8142",
   "problem": "OH2",
   "language": "C++",
   "level": "explicit",
@@ -163,7 +163,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/cpp_kokkos.md",
-  "sha256": "86da06c090c616bbaec9c8063f0bb52aaae14a5d8dfed14ccc5b1474a42d00e4",
+  "sha256": "abb16e82c8b3ceb178214ba98b1759cf734fdb0890af5db27eb94b2b8f45df5b",
   "problem": "OH2",
   "language": "C++",
   "level": "higher",
@@ -181,7 +181,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/julia_cuda.md",
-  "sha256": "48ff2725bac1698e3c9f4274bf289acd716170c838df5611a6f85c3942e445d9",
+  "sha256": "ac58ab79e77e5b47ee8a4edeff5eda40b8ab3e2847407719378cc100eff7e64f",
   "problem": "OH2",
   "language": "Julia",
   "level": "explicit",
@@ -199,7 +199,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/julia_ka.md",
-  "sha256": "86e5ef79000effe28fd3b945c0142c51c6cb1b458032f5b9eec0b4a9afea2794",
+  "sha256": "ba47147958780815beddd162ba3c9522987ab26ca0ea08d172df90ebac728bcc",
   "problem": "OH2",
   "language": "Julia",
   "level": "higher",
@@ -217,7 +217,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/python_triton.md",
-  "sha256": "855cb51b2251e3f9c88329efd233c92b2918caf89c837f1dc76ae3fa56229a98",
+  "sha256": "fd2f91dc37716d5f29702a3e6d5680742e425ebf1641e0cb628d0eddf7588355",
   "problem": "OH2",
   "language": "Python",
   "level": "higher",
@@ -235,7 +235,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/python_warp.md",
-  "sha256": "8eb9d72be2ed5dce0953dc3298ea5d769d479dc2853048dd4906a671f8664e24",
+  "sha256": "a2791b6a8d7a8886cc19ae62373e481e7b626c8d2c38e59cae50a29134a6f8b0",
   "problem": "OH2",
   "language": "Python",
   "level": "explicit",
@@ -253,7 +253,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/rust_cubecl.md",
-  "sha256": "6d19c36627e9571d4adc1d9e2f2f4fc30ee025a4ee0d253230a4a724bd3ed5b6",
+  "sha256": "2ca74b5127f989b0e2e244045c8163f0eccc8fd3ff694e987e415c7b313b9b31",
   "problem": "OH2",
   "language": "Rust",
   "level": "higher",
@@ -271,7 +271,7 @@
  },
  {
   "prompt": "prompts/problem_set/jacobi_2d/rust_cuda.md",
-  "sha256": "bdd2bed762a2a0fd1f8f63c171cd9bd13e6d931a92a766fc7d42722e9843396f",
+  "sha256": "2af2d1d0971e3cc8a61c84d2472efa2e5d621d75c1ec428facd116708c629d9b",
   "problem": "OH2",
   "language": "Rust",
   "level": "explicit",
@@ -289,7 +289,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/cpp_cuda.md",
-  "sha256": "9aca88d8e5ce2d23c90e81fba10b01d8db1f81a45a9b4be7d8f7aaf42ffc939d",
+  "sha256": "8ae8d013218cc2c9a8afb798e1185365def8426f39a0f3bbc91f6aa1830be6f9",
   "problem": "OH3",
   "language": "C++",
   "level": "explicit",
@@ -307,7 +307,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/cpp_kokkos.md",
-  "sha256": "59e50fab352f9dcc2caf1bca780454d0462605d204ae730264dbaf9a1ec49407",
+  "sha256": "bc1ab1b365068efeee9a6696ee00e60cbefa5a9d6992c91203b5b32c4994444f",
   "problem": "OH3",
   "language": "C++",
   "level": "higher",
@@ -325,7 +325,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/julia_cuda.md",
-  "sha256": "0be4017003b590c3fa5e3c7f0c1f56a56558c4ed3d8837ba8761964cef17a299",
+  "sha256": "6496f8d899a2355f0a10b11ee883ca1ab308c22e407d92c48ba930c2380a2735",
   "problem": "OH3",
   "language": "Julia",
   "level": "explicit",
@@ -343,7 +343,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/julia_ka.md",
-  "sha256": "ce323792af529ea735756deb069fe938d5599df0826883758e0dca87d2de8c09",
+  "sha256": "93fcb8de18185d8a42b72156e58c5d2768b9055d4261b3dc0a73c958c7c2d3d4",
   "problem": "OH3",
   "language": "Julia",
   "level": "higher",
@@ -361,7 +361,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/python_triton.md",
-  "sha256": "5f4c7e2ccae48a719c6a24f43d3fa6bb86c08a5f0b48e67f00af6e02d520c332",
+  "sha256": "cfcab21304dbc42af73fc405d6a532c4364c950a90b082829bfab3efbb0ceac0",
   "problem": "OH3",
   "language": "Python",
   "level": "higher",
@@ -379,7 +379,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/python_warp.md",
-  "sha256": "52737a497be5c65a57f75fdfaf140e23d55b78a5656442aaa17c4262123d6dfc",
+  "sha256": "cf43711143776df5ed7be1802a74a4157b15f2eba31626017d0789732e392777",
   "problem": "OH3",
   "language": "Python",
   "level": "explicit",
@@ -397,7 +397,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/rust_cubecl.md",
-  "sha256": "bd610c37fdb77acde5e8c87fb856225981fdc930d9ab957098c3062feba13fde",
+  "sha256": "ea40ef7ace380e0a87ff4055601840b5c2dc1fb81f442c2bf2df294ec4a6ff64",
   "problem": "OH3",
   "language": "Rust",
   "level": "higher",
@@ -415,7 +415,7 @@
  },
  {
   "prompt": "prompts/problem_set/azimint_hist/rust_cuda.md",
-  "sha256": "7cc1aed9f679fc37af16657c8ade802da8a9053610dcd4dd2e22b439369dfdb7",
+  "sha256": "9db3df0d3b04a77ebc09e0d473ee1fe78f46e854e292ff6bf3917a376bdfbd01",
   "problem": "OH3",
   "language": "Rust",
   "level": "explicit",
@@ -433,7 +433,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/cpp_cuda.md",
-  "sha256": "70685447ff96c92ce2936a2c1cd92afb694568cbdf67d5bb121a9a4186c9a763",
+  "sha256": "c09b853ae096baab60c85c3c6d4796a25e0b3a18ac6380c21679eb0ba10ce624",
   "problem": "OH4",
   "language": "C++",
   "level": "explicit",
@@ -451,7 +451,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/cpp_kokkos.md",
-  "sha256": "2a8d8a538c6fa117def76099316827e407ad0106e00bcf6e09a257caf0f363bf",
+  "sha256": "eb2afa6a298b5844d482855d45a80a6b6f01393eea572453ae3ca352f510a9cf",
   "problem": "OH4",
   "language": "C++",
   "level": "higher",
@@ -469,7 +469,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/julia_cuda.md",
-  "sha256": "52a3f18ad75ad5914602e934e331a8f6b25c2cfce4ba5a0c346b55706c684d02",
+  "sha256": "d5a626e9ebfbc74e80ce4678ea64b30ac505b5cd357495659978b931ea676795",
   "problem": "OH4",
   "language": "Julia",
   "level": "explicit",
@@ -487,7 +487,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/julia_ka.md",
-  "sha256": "e1804282d3a7988f2bc01dcbfebc8e385868dfce4a6f85680dcc34b17fdd4226",
+  "sha256": "9f4883fa1ab192f27d8ce88c5d5553e48e6327d735731e069310773b1a224760",
   "problem": "OH4",
   "language": "Julia",
   "level": "higher",
@@ -505,7 +505,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/python_triton.md",
-  "sha256": "7c5fa22395a04c826fc5fd5fa0e7b75e63695f2d2fead06cde8e92f1da38a85e",
+  "sha256": "62e8c84161a1db3206fb12b09ff5a020a5423be1367f898d7dcb4ce9478d8a0f",
   "problem": "OH4",
   "language": "Python",
   "level": "higher",
@@ -523,7 +523,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/python_warp.md",
-  "sha256": "04c07a33d6f27041a368aca0e8d2689e89c32fbf46b217e4ed3ef023833d58ae",
+  "sha256": "02293e61dd9952e7d02dec0cff67e0d75e0fcbfd6da483243affda2a294d538c",
   "problem": "OH4",
   "language": "Python",
   "level": "explicit",
@@ -541,7 +541,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/rust_cubecl.md",
-  "sha256": "51d48e649e35676411501c0d06d29ef8aa2b391ad5dd86700a95919c61cf2e7e",
+  "sha256": "4d09199a3fcc48e5e88cd19db7d1b8db158eccdb1ad40eb67b1ab6c4006c1a22",
   "problem": "OH4",
   "language": "Rust",
   "level": "higher",
@@ -559,7 +559,7 @@
  },
  {
   "prompt": "prompts/problem_set/gemver/rust_cuda.md",
-  "sha256": "f4f815590751585096e4d5f622b020e1501ef3dcc7a5c0e6974e6350d8bd9a67",
+  "sha256": "1de5acafa0921b6008d9b080bcb9e3dce1c87b746f6ecf1d367178247df68191",
   "problem": "OH4",
   "language": "Rust",
   "level": "explicit",
@@ -577,7 +577,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/cpp_cuda.md",
-  "sha256": "dcee0168294380e69f181d6bf4108b0bd61a90f16ecba493d1896a154e7f8d05",
+  "sha256": "d993c00075ca8b7f7e13642fbcc21fa59570d599dd06bfe41ab7f5b65af7ee78",
   "problem": "OH5",
   "language": "C++",
   "level": "explicit",
@@ -595,7 +595,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/cpp_kokkos.md",
-  "sha256": "e11908d3805e79ab8dcf575bfed6b5029df038bb8ce76e1643d174618451cdd0",
+  "sha256": "6d45c74f8e31f1a0775ac318bddd49665b71fa4d408e0213ed612257a219f1d7",
   "problem": "OH5",
   "language": "C++",
   "level": "higher",
@@ -613,7 +613,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/julia_cuda.md",
-  "sha256": "ca01390632236e2f4bf3e72168c0b386f9c64b3451f3b793f985a5037c67395f",
+  "sha256": "8ad683c6600e37b3867e51a33b2aeaa312073d503df29aa8af54bc803a556678",
   "problem": "OH5",
   "language": "Julia",
   "level": "explicit",
@@ -631,7 +631,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/julia_ka.md",
-  "sha256": "8fe477ce896c5765c66d4ea7e251ee772560c0723eecf17da5374c9344deb95e",
+  "sha256": "e49931c4a70d92741ff08d63f99abd0a7c6d6f8d3006cd59376e58a41f99fc9c",
   "problem": "OH5",
   "language": "Julia",
   "level": "higher",
@@ -649,7 +649,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/python_triton.md",
-  "sha256": "805b4242a0595461c53d6ac848537907e3bf5734c4f696921b8770ca13338df6",
+  "sha256": "f4fed9472b22f48c195983ea2bc856cf3b1e564af4fdce759c28ec533c8aaf27",
   "problem": "OH5",
   "language": "Python",
   "level": "higher",
@@ -667,7 +667,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/python_warp.md",
-  "sha256": "10bdf7d02eab94074f4bd1adc426ddfcc8c2a8f83922d368114814af22453b86",
+  "sha256": "acb55f6ca3b3821048554bb52259a2d7ba402584d5d9a9d1a209a70b82e85b79",
   "problem": "OH5",
   "language": "Python",
   "level": "explicit",
@@ -685,7 +685,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/rust_cubecl.md",
-  "sha256": "240f8169755a79d2c2777c8fffb21c835a4ef1a470734e96761a1076f4fe161b",
+  "sha256": "3f3c8e0c3bcc97064c8c7d12d746377de557b2cb3b68f3bb0381bbc66492bd21",
   "problem": "OH5",
   "language": "Rust",
   "level": "higher",
@@ -703,7 +703,7 @@
  },
  {
   "prompt": "prompts/problem_set/gramschmidt/rust_cuda.md",
-  "sha256": "18dad7450934aa5bdbaa8c802de741d1e25d3251d92722cf3d7e0fd50120e362",
+  "sha256": "d0c5496d967261c6b5e90b985c49cc96a2396bc0ac814db73c04afa94315e1aa",
   "problem": "OH5",
   "language": "Rust",
   "level": "explicit",
@@ -721,7 +721,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/cpp_cuda.md",
-  "sha256": "ebb6e8e736a4d67ae1d72bb5e0372f364a4c1dfeb306a1ea94857d420f29c50f",
+  "sha256": "bf9bb90a9e48af8485005ff2f551836c992ee0367c8b10fd6a571f61b1379471",
   "problem": "OH6",
   "language": "C++",
   "level": "explicit",
@@ -739,7 +739,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/cpp_kokkos.md",
-  "sha256": "3a9e1a93dd54cd2b28ce3183e8eed957d95cc64e114a2da434d846f1a5082771",
+  "sha256": "ce1f3ebb9af13fd4ee6892596f572e26cafa1912c80e3e307c902b3bff625e74",
   "problem": "OH6",
   "language": "C++",
   "level": "higher",
@@ -757,7 +757,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/julia_cuda.md",
-  "sha256": "652f0211bf7894614f25c111740605f5ab0fd043acfd1cf126b8930b9e65e146",
+  "sha256": "94b6f8c3c5f2697f03cb074a36fbda75105aa8f861b40c2501cdbabcdaefecf8",
   "problem": "OH6",
   "language": "Julia",
   "level": "explicit",
@@ -775,7 +775,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/julia_ka.md",
-  "sha256": "f3565abae7de2b2704136cac71c9e9fa6fac27cf57b9c5ded6c2ee14bfef7dd4",
+  "sha256": "e4a5fe47bed3ad5fe654b87cd7fd0b70ce7e8550c0e85ff2bc461e26aaafd742",
   "problem": "OH6",
   "language": "Julia",
   "level": "higher",
@@ -793,7 +793,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/python_triton.md",
-  "sha256": "bcf679ac6206963d322adf9f5298a6c7f97e89c606ddbb43be8280726902c706",
+  "sha256": "b9f9979cc7ca268ebb809a4b50571de4e65dfa4193148bddd3fc9ec561bf38be",
   "problem": "OH6",
   "language": "Python",
   "level": "higher",
@@ -811,7 +811,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/python_warp.md",
-  "sha256": "595496ba4f4921c2d706af4d08f6c0de76669e151865ff1c62cecdd91e0112e3",
+  "sha256": "991fba2aba9c9fd190b7faa54c0fa30cb2854a93003eda2e31894c432b31b62f",
   "problem": "OH6",
   "language": "Python",
   "level": "explicit",
@@ -829,7 +829,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/rust_cubecl.md",
-  "sha256": "06dc57b60b8a84d89c50d82950d33c2e1777193442ce54e2298ae0cfac9c49f4",
+  "sha256": "97618c09a80f988380e4180addd4e7c980a26cedf67d11ea91f92fecaa0172a2",
   "problem": "OH6",
   "language": "Rust",
   "level": "higher",
@@ -847,7 +847,7 @@
  },
  {
   "prompt": "prompts/problem_set/deriche/rust_cuda.md",
-  "sha256": "4f59d4d6c8d2839741da9edb5226ba7f99b3cbd878ff9146d5f85969697321a1",
+  "sha256": "4e21318c6bfff5df13db44a5051fe6e99e43940f0e884fe089cb356639e60945",
   "problem": "OH6",
   "language": "Rust",
   "level": "explicit",
@@ -865,7 +865,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/cpp_cuda.md",
-  "sha256": "b5f2e6282ac7c3018d23eebe148b75a2f8119b3e5c6ff89eb2ea94402f4d6bcd",
+  "sha256": "070c7ae8e792eda002df8802bffb763b048f17554b10080e827181cf05ae8f57",
   "problem": "OH7",
   "language": "C++",
   "level": "explicit",
@@ -883,7 +883,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/cpp_kokkos.md",
-  "sha256": "04a8db2555f3379dde7239e10a040822bb520029e1af6dbc4f076d6152b03e49",
+  "sha256": "f3a478f2b26fa3c9944d5d365d7ffcc04e44b61a0b649f82354ca301d0ec6390",
   "problem": "OH7",
   "language": "C++",
   "level": "higher",
@@ -901,7 +901,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/julia_cuda.md",
-  "sha256": "3c9f102d86d0147772a0ad3f41f79f88a0dbb57ca3e7c30106b8122e3488e6b2",
+  "sha256": "0f804c75ca719ba3d28ec8418f76b690cb8df426104d0c0cf105bb418e2fd2ed",
   "problem": "OH7",
   "language": "Julia",
   "level": "explicit",
@@ -919,7 +919,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/julia_ka.md",
-  "sha256": "853bb7b5e7822d39b1a5fe7739de78870dddf760c2a93dacaa1f2fbc0669ccad",
+  "sha256": "37c0e8ff793864ee143994baeba03c974c1fa8cbc9461f951ae0df2e5452f541",
   "problem": "OH7",
   "language": "Julia",
   "level": "higher",
@@ -937,7 +937,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/python_triton.md",
-  "sha256": "b92cd276a4fd925f47939602674466ef66e2ef8f1abfadc9809d165fa5d32eb2",
+  "sha256": "dcbbc9daf95fa55089ef04acce5c727d5bd599f370139dbdaf98f845309c748c",
   "problem": "OH7",
   "language": "Python",
   "level": "higher",
@@ -955,7 +955,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/python_warp.md",
-  "sha256": "574dbd1aeb9201aebceaa4350ac1894d5b69797af7e3242aba2f7449a2defa17",
+  "sha256": "9ea7474f04effb032a3bbe947c8658316fdff31665ae745a8dfae5bb2ec28afd",
   "problem": "OH7",
   "language": "Python",
   "level": "explicit",
@@ -973,7 +973,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/rust_cubecl.md",
-  "sha256": "81270d115e0ba19c446b4e65ed9f0d0e4c664ebec59c5d8622771497a3f64138",
+  "sha256": "cfa9755ad817faee94cd70ce4cac50d7daaa8cb1690e4f22db7e3f9bd66a5322",
   "problem": "OH7",
   "language": "Rust",
   "level": "higher",
@@ -991,7 +991,7 @@
  },
  {
   "prompt": "prompts/problem_set/nussinov/rust_cuda.md",
-  "sha256": "0ccd7d539a954c1655c46ecc323ed01ac0449743e68ac4eb40c640ea442eb295",
+  "sha256": "51568c0f6705b6433b7cb9c1ec471ce6c292e73b533bca63f6b0cb6a9e185a6e",
   "problem": "OH7",
   "language": "Rust",
   "level": "explicit",
@@ -1009,7 +1009,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/cpp_cuda.md",
-  "sha256": "5880bf48e16dfeb90af97a816b0f22604b68c7d7b16f181e654c85fbd238b1d9",
+  "sha256": "ee180d25225b57bab8da80786f8ce95f1dd90add42adc66207b17b60cc71319f",
   "problem": "OH8",
   "language": "C++",
   "level": "explicit",
@@ -1027,7 +1027,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/cpp_kokkos.md",
-  "sha256": "14528930b5fb529b13f55fdb4c51ba5a737dd9991b2e8599e790d78b677668f0",
+  "sha256": "18a474525d3b508ee8a3665f599950d94f134dd6032ed1e680c7e273b3087084",
   "problem": "OH8",
   "language": "C++",
   "level": "higher",
@@ -1045,7 +1045,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/julia_cuda.md",
-  "sha256": "9d3da79818c77ddd0e944d4e46e2e8a6379fdc36dfb1cab16f6cb16880863424",
+  "sha256": "cc3d573ca15ba004898f19d608a0563fed3be04b5370233c2500a90c391b35ca",
   "problem": "OH8",
   "language": "Julia",
   "level": "explicit",
@@ -1063,7 +1063,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/julia_ka.md",
-  "sha256": "4d799211b497b8d811c69a8876caf67fa9629efa537da87a5cf05be4bfc2ce83",
+  "sha256": "dfd7548f3cf065ad368abee0d288fce7a6994217b848e1c3db444661616b8a63",
   "problem": "OH8",
   "language": "Julia",
   "level": "higher",
@@ -1081,7 +1081,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/python_triton.md",
-  "sha256": "2d230d14181186f9ad6b263c9249538c16c00bb80249a1b09115255b66238abc",
+  "sha256": "3915650700296bf625b2de3ba91b552b6a139c6ef0144c8fe7e6b64f729de353",
   "problem": "OH8",
   "language": "Python",
   "level": "higher",
@@ -1099,7 +1099,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/python_warp.md",
-  "sha256": "1436eedb2d63a63a8c9b314a6b9cbdc8c5a294298ad27f0602612627c11a3d2e",
+  "sha256": "7b2cf63270aa0c807e75707210e26cb90244e8bf1fa00dab39fccc328b070e45",
   "problem": "OH8",
   "language": "Python",
   "level": "explicit",
@@ -1117,7 +1117,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/rust_cubecl.md",
-  "sha256": "09119a74f25d5525b6efd961a9c0ffc64c1338cdb7808125b88c50af12fc0752",
+  "sha256": "399a44d1d00418f78fd7ba52cfd90b8807b3fae0d5cb192280466260e0134310",
   "problem": "OH8",
   "language": "Rust",
   "level": "higher",
@@ -1135,7 +1135,7 @@
  },
  {
   "prompt": "prompts/problem_set/trisolv/rust_cuda.md",
-  "sha256": "2b98f7d7aa08750a62e932aa490aa73c6c6f5088dd8a7fe13028f559df4ff87c",
+  "sha256": "18b532baab872995302713965dedbc9747b6051b27c21069d4560689e92d4853",
   "problem": "OH8",
   "language": "Rust",
   "level": "explicit",
@@ -1153,7 +1153,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/cpp_cuda.md",
-  "sha256": "e6bdae912b2f5735f3efc81e60791564b07b9f9231c834177599709acade733e",
+  "sha256": "787cecca9971f56c98ebab1c764e981234ded6949a3ed7d63c956c1735daa571",
   "problem": "OH9",
   "language": "C++",
   "level": "explicit",
@@ -1171,7 +1171,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/cpp_kokkos.md",
-  "sha256": "c7883d29d8fc9945186e8008dfced33cc5773f5062d055ede0b20e5209da1404",
+  "sha256": "e1d82cdc1f32fb240321701e990fa19dd9287b511371d07f2e75a432ff0c9375",
   "problem": "OH9",
   "language": "C++",
   "level": "higher",
@@ -1189,7 +1189,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/julia_cuda.md",
-  "sha256": "cb1daf7a1e08455e4a80be1375a6dccecea20b8939f3c2e42b939b69c4aa73af",
+  "sha256": "a453aa9ab07c8ea57852edc7f74d0e774705ae401c862a01b09ccf484099a066",
   "problem": "OH9",
   "language": "Julia",
   "level": "explicit",
@@ -1207,7 +1207,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/julia_ka.md",
-  "sha256": "6e5b0a75e431b8fa17d4c96b2bf0c8f7acc7c4e2e38220c1bc0718d39bb83daa",
+  "sha256": "1d6e7c99cb7fd144fc1098bccdfe2fbb57d49f08ee379f8557c5746b3cbfc6f5",
   "problem": "OH9",
   "language": "Julia",
   "level": "higher",
@@ -1225,7 +1225,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/python_triton.md",
-  "sha256": "4be4562eb8fb184e8ea04582d3294c024fb8e312dbab9ce153c304f92da3ebf8",
+  "sha256": "5c66ebad66731daf07cf4cc8ce3d3b3218c67fd2ea6616c0d8c74d33656629f9",
   "problem": "OH9",
   "language": "Python",
   "level": "higher",
@@ -1243,7 +1243,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/python_warp.md",
-  "sha256": "6ae7efe65a6824e408ee81ef9a0af80dfb4c365bf30cd29e68771009f7999a04",
+  "sha256": "996549f4bc3c45a25af5c1cd5c633cd015d181dc246a7dcb214daab7896fda73",
   "problem": "OH9",
   "language": "Python",
   "level": "explicit",
@@ -1261,7 +1261,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/rust_cubecl.md",
-  "sha256": "9f8023732e16bd716a53f859c71e6c11fa6b183a6b99a604dec7ee7dd665d4ad",
+  "sha256": "33526075a29371762e2beeb1281c61e201f58273ea0eee3893c61721ea9fc24f",
   "problem": "OH9",
   "language": "Rust",
   "level": "higher",
@@ -1279,7 +1279,7 @@
  },
  {
   "prompt": "prompts/problem_set/spgemm_hash/rust_cuda.md",
-  "sha256": "ff3ac82d37e93b42eeb8dafff42801973b50090398d1a32e6c87f603e5152912",
+  "sha256": "0b1bce9f2f15463921d54d0ded7a7a402de163e7e18f550bb156459ccbff10c8",
   "problem": "OH9",
   "language": "Rust",
   "level": "explicit",

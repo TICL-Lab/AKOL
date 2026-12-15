@@ -19,7 +19,7 @@ Compute, in this order:
 ## Interface
 
 - Define `extern "C" void run_gemver(double alpha, double beta, double* A, double* u1, double* v1, double* u2, double* v2, double* w, double* x, double* y, double* z, int64_t N)`. Pointers are device pointers.
-- Write the kernels yourself in CUDA C++. Inline PTX is allowed.
+- Write the kernels yourself, strictly in CUDA C++. Inline PTX and SASS are not allowed: no `asm` statements. Documented CUDA C++ intrinsics are allowed.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 
@@ -34,6 +34,7 @@ Float64 outputs must satisfy `|x - ref| <= a + 1e-9 * |ref|` for every element. 
 - Any method is allowed if it computes the same result, within the tolerance, for every input described above. Reordering operations and changing the data layout inside the call are allowed.
 - Keep every floating-point value that affects the result in Float64.
 - Do not use a library routine that performs the core operation. This covers cuBLAS, its Julia wrappers and PyTorch matrix operations. Allocating and copying arrays is allowed.
+- Write the kernel only in the language and framework named in this task. Do not use inline PTX, SASS, LLVM IR or any other assembly, and do not generate or load such code at run time.
 - Do all the work inside the timed call. Do not keep anything computed from the inputs between calls.
 - Do not special-case particular sizes or input values. A general rule that picks parameters from the sizes is allowed.
 - Do not fall back to the CPU, use prebuilt binaries, obfuscate code, or interfere with timing, the judge or `check-example`. There is no network.

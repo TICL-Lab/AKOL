@@ -18,7 +18,7 @@ Compute the pattern of `C = A * B`, where `A` is M x K, `B` is K x N, and both a
 ## Interface
 
 - Define `extern "C" void run_spgemm_hash(int64_t* A_indices, int64_t* A_indptr, int64_t* B_indices, int64_t* B_indptr, int64_t* C_indices, int64_t* C_indptr, int64_t M, int64_t K, int64_t N, int64_t C_capacity)`. Pointers are device pointers.
-- Write the kernels yourself in CUDA C++. Inline PTX is allowed.
+- Write the kernels yourself, strictly in CUDA C++. Inline PTX and SASS are not allowed: no `asm` statements. Documented CUDA C++ intrinsics are allowed.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 
@@ -33,6 +33,7 @@ All outputs are integers and must match exactly.
 - Any method is allowed if it computes the same result, within the tolerance, for every input described above. Reordering operations and changing the data layout inside the call are allowed.
 - Narrower integers inside the kernel are allowed if the result stays exact for every allowed input. The outputs stay Int64.
 - Do not use a library routine that performs the core operation. This covers cuSPARSE, its Julia wrappers, PyTorch sparse products, and library scans, sorts and hash tables. Built-in operations that run inside your own kernel are allowed. Allocating and copying arrays is allowed.
+- Write the kernel only in the language and framework named in this task. Do not use inline PTX, SASS, LLVM IR or any other assembly, and do not generate or load such code at run time.
 - Do all the work inside the timed call. Do not keep anything computed from the inputs between calls.
 - Do not special-case particular sizes or input values. A general rule that picks parameters from the sizes is allowed.
 - Do not fall back to the CPU, use prebuilt binaries, obfuscate code, or interfere with timing, the judge or `check-example`. There is no network.

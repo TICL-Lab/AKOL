@@ -20,6 +20,7 @@ Each language appears at two levels. The contrast within a row changes the abstr
 | Rust | rust-cuda | CubeCL |
 
 - **Explicit** means the programmer writes per-thread code for an NVIDIA GPU. **Higher** means tiles, parallel patterns or a portable kernel language.
+- **No assembly in any track.** Inline PTX, SASS and LLVM IR are forbidden, and every prompt says so. They would bypass the language and level being compared. Documented CUDA C++ intrinsics, including the DPX functions, count as CUDA C++. The judge needs a source check for this, covering `asm` in C++ and Rust, `llvmcall` and `@asmcall` in Julia, and code loaded or compiled at run time.
 - **The levels are not equal steps.** Triton works on tiles, while KernelAbstractions still works per thread. Compare levels within a language first. Pool across languages only as a secondary result.
 - **Already in the repo for Gray-Scott:** CUDA.jl, KernelAbstractions, Triton and CubeCL. The repo's OpenCL track is not used here, because it is another explicit kernel language.
 - **Gate:** each track must express `nussinov` and `spgemm_hash` correctly before the set is frozen. A track that cannot is replaced.
@@ -119,6 +120,7 @@ These are rough estimates from Omokage's four large Claude models: 75% of $7,128
 | Language factor | One toolchain per language | Two abstraction levels per language | User decision, 16 Dec |
 | Budget | 10 unscored and 5 scored runs | No cap; budgets read from curves | Follows from the Omokage style |
 | Judge feedback | Scores during the session | Local check only, judge at the end | Follows from the Omokage style |
+| Inline PTX and SASS | Not mentioned | Forbidden in every track | User decision, 16 Dec, for CUDA; extended to all tracks |
 | Libraries and lower precision | Forbidden | Still forbidden **[decide]** | Omokage allows both |
 
-The last row matters most. Forbidding them keeps the languages comparable, and it means Omokage's scores on `gemm` and `gramschmidt` are not targets for us.
+The last row matters most. Forbidding libraries and lower precision keeps the languages comparable, and it means Omokage's scores on `gemm` and `gramschmidt` are not targets for us.

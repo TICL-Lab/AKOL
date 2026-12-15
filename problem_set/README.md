@@ -56,6 +56,7 @@ Core six in bold. Tiers are our judgment. Omokage results are pass count out of 
 | Omokage operation and byte counts | Same paper, Table 2, reviewed values | `problems.json` |
 | Float64 tolerance | HPCAgent-Bench, `hpcagent_bench/docs/numerical_validation.md` | `templates/kernels/` |
 | Session style | Omokage, Sec. 4 and 5.1 | `templates/rules.md` |
+| No inline PTX or SASS | User decision, 16 Dec 2026 | `templates/rules.md`, `templates/languages/cpp_cuda.md` |
 | Library and precision rules | AKOL's 2 December design, Sec. 4.4 and 4.5 | `templates/rules.md` |
 | Technique per kernel | "Basis" line on each card | `problems.json` |
 
@@ -63,7 +64,7 @@ Core six in bold. Tiers are our judgment. Omokage results are pass count out of 
 
 ## Reading the published results
 
-- **Omokage** divides the hardware-bound time by the measured time, on an NVIDIA B300 in Float32 (Int32 for `nussinov`). It allowed libraries and lower precision. Ours are Float64 on an H200 with neither, so its percentages show relative difficulty and are not targets.
+- **Omokage** divides the hardware-bound time by the measured time, on an NVIDIA B300 in Float32 (Int32 for `nussinov`). It allowed libraries, lower precision and inline PTX. Ours are Float64 on an H200 with none of these, so its percentages show relative difficulty and are not targets.
 - **HPCAgent-Bench** results are C on a CPU, from three open-weight models in three setups, one run each.
 - `omokage_cells.csv` leaves out the figure's marks for noted bugs and changed algorithms.
 
