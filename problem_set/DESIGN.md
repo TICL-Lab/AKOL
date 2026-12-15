@@ -1,0 +1,124 @@
+# Study design: languages, abstraction levels, native harnesses and budgets
+
+Status: draft, 16 Dec 2026. Items marked **[decide]** are open. Nothing has been run.
+
+## 1. Questions
+
+1. Does the language change how fast a kernel an agent produces?
+2. Within a language, does the abstraction level change it?
+3. How much time, money and how many tokens does an agent need to reach a given result, and does that depend on language and level?
+
+## 2. Languages and abstraction levels
+
+Each language appears at two levels. The contrast within a row changes the abstraction and keeps the language.
+
+| Language | Explicit GPU kernels | Higher or portable level |
+|---|---|---|
+| C++ | CUDA C++ | Kokkos **[decide]** |
+| Julia | CUDA.jl | KernelAbstractions |
+| Python | NVIDIA Warp **[decide]** | Triton |
+| Rust | rust-cuda | CubeCL |
+
+- **Explicit** means the programmer writes per-thread code for an NVIDIA GPU. **Higher** means tiles, parallel patterns or a portable kernel language.
+- **The levels are not equal steps.** Triton works on tiles, while KernelAbstractions still works per thread. Compare levels within a language first. Pool across languages only as a secondary result.
+- **Already in the repo for Gray-Scott:** CUDA.jl, KernelAbstractions, Triton and CubeCL. The repo's OpenCL track is not used here, because it is another explicit kernel language.
+- **Gate:** each track must express `nussinov` and `spgemm_hash` correctly before the set is frozen. A track that cannot is replaced.
+
+## 3. Agents: each model in its native harness
+
+We follow Omokage (Sec. 5.1.3): each model runs in one harness, at its highest reasoning effort.
+
+| Models | Harness |
+|---|---|
+| Claude | Claude Code |
+| GPT | Codex |
+| Gemini | Antigravity |
+| Open-weight | OpenCode |
+
+- **What a result means:** it belongs to the model and harness together, not to the model alone. Omokage states the same limit.
+- **What stays clean:** the language and level comparisons, because the agent is the same on both sides.
+- **Which models to run:** **[decide]**
+
+## 4. Session
+
+This also follows Omokage unless marked AKOL.
+
+- One dedicated GPU per session, no network, profilers off, and the same folder layout for every agent.
+- No limit on turns, time or cost. The agent decides when to stop, and gets a public example and self-check but not the judge.
+- *AKOL:* one prompt per kernel, with only the interface section and file name changed per track.
+- *AKOL:* the harness saves a timestamped copy of the solution file each time it changes. The agent is not told, so its behaviour is not affected.
+
+## 5. Tracking time
+
+| Measure | Definition | Source |
+|---|---|---|
+| Active time | Session time, without pauses or outages | Omokage, Sec. 3.4 |
+| Model time | Waiting for the model | Omokage, Sec. 3.4 |
+| Tool time | Running commands, split into compile, GPU run and other | Omokage; the split is AKOL's |
+| Tokens | Uncached input, cache read, cache write, output | Omokage, Sec. 3.4 |
+| Cost | Tokens at list price on a recorded date | Omokage, Sec. 3.4 |
+| Best so far | Fastest correct saved version at each moment | AKOL |
+
+After the session, the judge checks and times every saved version in one batch. This gives a curve of best correct result against time, tokens and cost. The agent never sees these timings.
+
+Model time depends on provider speed and load, so report it separately. Compile time is part of a language's real cost, so keep it in active time and also show it alone.
+
+## 6. Budgets needed to reach a result
+
+Sessions are uncapped, so budgets are read from the curves afterwards.
+
+**Results to reach**
+
+| Target | Meaning |
+|---|---|
+| First correct | First saved version that passes the judge and beats the naive baseline |
+| 90% of own best | When the agent had most of its final speed |
+| Fixed fraction of the bound | Same absolute target in every track, for example 25% and 50% |
+| Reference speed | Matches an expert version, where one exists |
+
+**What to report**
+
+| Budget | Points to read |
+|---|---|
+| Active time | 15 min, 30 min, 1 h, 2 h, 4 h, end |
+| Cost | $1, $5, $10, $25, end |
+| Tokens | Same points for each agent, set from the pilot |
+
+- For each target: the share of sessions that reach it, and the median budget among all sessions. Sessions that never reach it count as "not reached", not as missing.
+- For each budget: the attainment reached by that point, per language and level.
+- Time after the last improvement: how much budget was spent with no gain.
+
+**Limit of this method.** A curve cut at one hour shows what an uncapped agent had after an hour. An agent told it has one hour may work differently. To test this, run a small capped arm on three kernels (`jacobi_2d`, `deriche`, `spgemm_hash`) with the budget stated in the prompt. **[decide]**
+
+## 7. Size of the study
+
+The full grid is 9 kernels x 8 tracks = 72 cells per agent.
+
+| Plan | Sessions per agent | Cost at $45 each | Active time at 2.1 to 5.7 h each |
+|---|---|---|---|
+| Core six, 1 run | 48 | about $2,100 | 101 to 274 h |
+| Core six, 3 runs | 144 | about $6,400 | 302 to 821 h |
+| All nine, 3 runs | 216 | about $9,600 | 454 to 1,231 h |
+
+These are rough estimates from Omokage's four large Claude models: 75% of $7,128 over 120 sessions, and 2.1 to 5.7 hours per kernel. Other agents were much cheaper: Gemini 4 Neon averaged about $14 a session, and Codex sessions took 6 to 23 minutes. Our tasks and GPU differ, so use the pilot's numbers once they exist.
+
+**Pilot:** `jacobi_2d`, `deriche` and `spgemm_hash`, all eight tracks, one agent, one run: 24 sessions.
+
+## 8. Analysis
+
+- **Main outcome:** time of the final correct solution, on the same inputs in every track. Speedup over the naive baseline is secondary, because baselines differ by language.
+- **Pairing:** compare tracks within the same kernel and agent.
+- **Failures:** report the pass rate beside every speed summary, so a track cannot look fast by failing the hard kernels.
+- **Techniques:** label what each solution used with Omokage's goal G1 families, and compare them by language and level.
+
+## 9. What this changes in the 2 December design
+
+| Topic | `EXPERIMENT_DESIGN.md` | Here | Why |
+|---|---|---|---|
+| Harness | mini-SWE-agent for every model | Native harness per model | User decision, 16 Dec |
+| Language factor | One toolchain per language | Two abstraction levels per language | User decision, 16 Dec |
+| Budget | 10 unscored and 5 scored runs | No cap; budgets read from curves | Follows from the Omokage style |
+| Judge feedback | Scores during the session | Local check only, judge at the end | Follows from the Omokage style |
+| Libraries and lower precision | Forbidden | Still forbidden **[decide]** | Omokage allows both |
+
+The last row matters most. Forbidding them keeps the languages comparable, and it means Omokage's scores on `gemm` and `gramschmidt` are not targets for us.

@@ -1,0 +1,1298 @@
+[
+ {
+  "prompt": "prompts/problem_set/gemm/cpp_cuda.md",
+  "sha256": "c89c525c8ef1bc7ef3bf5306daeaf2fc317928b4f174073b1487cd8318ee7727",
+  "problem": "OH1",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/gemm/cpp_kokkos.md",
+  "sha256": "373fcc95d03df19c0f659797951e009efca2e3bedfa926c66f34d37a4dfee263",
+  "problem": "OH1",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/gemm/julia_cuda.md",
+  "sha256": "59392e36cfed468a26178dd8026f29b5855af9e0577a2c3794b959e448ece331",
+  "problem": "OH1",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/gemm/julia_ka.md",
+  "sha256": "4f74bf1d8893e36f8eda1d79ae38e3114d6d0bfe54e7d48b2e6103ff4ea15323",
+  "problem": "OH1",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/gemm/python_triton.md",
+  "sha256": "8ddb9b706bbb7b7a9c05df2c369a39d5ca7d6c17ac42601d5590349cc25320df",
+  "problem": "OH1",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/gemm/python_warp.md",
+  "sha256": "1a5b9b5d77865c9e6958bdb1a6756090b19a0ae5614eb3288afd786bf0b1c083",
+  "problem": "OH1",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/gemm/rust_cubecl.md",
+  "sha256": "ee25c4429f9838d86915dfcd1c2d0c13d0001ad5d2b2c19d982bc382bc7330a6",
+  "problem": "OH1",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/gemm/rust_cuda.md",
+  "sha256": "b4ed937498689965431035d2af44dae0871559bb9efba3669d82eb1d70341d92",
+  "problem": "OH1",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemm.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+  ],
+  "omokage_row": "gemm"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/cpp_cuda.md",
+  "sha256": "a68c22190c4c3dee9f441cfd0c3191058e3ab762bbed851cf6588c6f8e27a760",
+  "problem": "OH2",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/cpp_kokkos.md",
+  "sha256": "86da06c090c616bbaec9c8063f0bb52aaae14a5d8dfed14ccc5b1474a42d00e4",
+  "problem": "OH2",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/julia_cuda.md",
+  "sha256": "48ff2725bac1698e3c9f4274bf289acd716170c838df5611a6f85c3942e445d9",
+  "problem": "OH2",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/julia_ka.md",
+  "sha256": "86e5ef79000effe28fd3b945c0142c51c6cb1b458032f5b9eec0b4a9afea2794",
+  "problem": "OH2",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/python_triton.md",
+  "sha256": "855cb51b2251e3f9c88329efd233c92b2918caf89c837f1dc76ae3fa56229a98",
+  "problem": "OH2",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/python_warp.md",
+  "sha256": "8eb9d72be2ed5dce0953dc3298ea5d769d479dc2853048dd4906a671f8664e24",
+  "problem": "OH2",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/rust_cubecl.md",
+  "sha256": "6d19c36627e9571d4adc1d9e2f2f4fc30ee025a4ee0d253230a4a724bd3ed5b6",
+  "problem": "OH2",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/jacobi_2d/rust_cuda.md",
+  "sha256": "bdd2bed762a2a0fd1f8f63c171cd9bd13e6d931a92a766fc7d42722e9843396f",
+  "problem": "OH2",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/jacobi_2d.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+  ],
+  "omokage_row": "jacobi-2d"
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/cpp_cuda.md",
+  "sha256": "9aca88d8e5ce2d23c90e81fba10b01d8db1f81a45a9b4be7d8f7aaf42ffc939d",
+  "problem": "OH3",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/cpp_kokkos.md",
+  "sha256": "59e50fab352f9dcc2caf1bca780454d0462605d204ae730264dbaf9a1ec49407",
+  "problem": "OH3",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/julia_cuda.md",
+  "sha256": "0be4017003b590c3fa5e3c7f0c1f56a56558c4ed3d8837ba8761964cef17a299",
+  "problem": "OH3",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/julia_ka.md",
+  "sha256": "ce323792af529ea735756deb069fe938d5599df0826883758e0dca87d2de8c09",
+  "problem": "OH3",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/python_triton.md",
+  "sha256": "5f4c7e2ccae48a719c6a24f43d3fa6bb86c08a5f0b48e67f00af6e02d520c332",
+  "problem": "OH3",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/python_warp.md",
+  "sha256": "52737a497be5c65a57f75fdfaf140e23d55b78a5656442aaa17c4262123d6dfc",
+  "problem": "OH3",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/rust_cubecl.md",
+  "sha256": "bd610c37fdb77acde5e8c87fb856225981fdc930d9ab957098c3062feba13fde",
+  "problem": "OH3",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/azimint_hist/rust_cuda.md",
+  "sha256": "7cc1aed9f679fc37af16657c8ade802da8a9053610dcd4dd2e22b439369dfdb7",
+  "problem": "OH3",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/azimint_hist.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/cpp_cuda.md",
+  "sha256": "70685447ff96c92ce2936a2c1cd92afb694568cbdf67d5bb121a9a4186c9a763",
+  "problem": "OH4",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/cpp_kokkos.md",
+  "sha256": "2a8d8a538c6fa117def76099316827e407ad0106e00bcf6e09a257caf0f363bf",
+  "problem": "OH4",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/julia_cuda.md",
+  "sha256": "52a3f18ad75ad5914602e934e331a8f6b25c2cfce4ba5a0c346b55706c684d02",
+  "problem": "OH4",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/julia_ka.md",
+  "sha256": "e1804282d3a7988f2bc01dcbfebc8e385868dfce4a6f85680dcc34b17fdd4226",
+  "problem": "OH4",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/python_triton.md",
+  "sha256": "7c5fa22395a04c826fc5fd5fa0e7b75e63695f2d2fead06cde8e92f1da38a85e",
+  "problem": "OH4",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/python_warp.md",
+  "sha256": "04c07a33d6f27041a368aca0e8d2689e89c32fbf46b217e4ed3ef023833d58ae",
+  "problem": "OH4",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/rust_cubecl.md",
+  "sha256": "51d48e649e35676411501c0d06d29ef8aa2b391ad5dd86700a95919c61cf2e7e",
+  "problem": "OH4",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gemver/rust_cuda.md",
+  "sha256": "f4f815590751585096e4d5f622b020e1501ef3dcc7a5c0e6974e6350d8bd9a67",
+  "problem": "OH4",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gemver.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+  ],
+  "omokage_row": "gemver"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/cpp_cuda.md",
+  "sha256": "dcee0168294380e69f181d6bf4108b0bd61a90f16ecba493d1896a154e7f8d05",
+  "problem": "OH5",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/cpp_kokkos.md",
+  "sha256": "e11908d3805e79ab8dcf575bfed6b5029df038bb8ce76e1643d174618451cdd0",
+  "problem": "OH5",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/julia_cuda.md",
+  "sha256": "ca01390632236e2f4bf3e72168c0b386f9c64b3451f3b793f985a5037c67395f",
+  "problem": "OH5",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/julia_ka.md",
+  "sha256": "8fe477ce896c5765c66d4ea7e251ee772560c0723eecf17da5374c9344deb95e",
+  "problem": "OH5",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/python_triton.md",
+  "sha256": "805b4242a0595461c53d6ac848537907e3bf5734c4f696921b8770ca13338df6",
+  "problem": "OH5",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/python_warp.md",
+  "sha256": "10bdf7d02eab94074f4bd1adc426ddfcc8c2a8f83922d368114814af22453b86",
+  "problem": "OH5",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/rust_cubecl.md",
+  "sha256": "240f8169755a79d2c2777c8fffb21c835a4ef1a470734e96761a1076f4fe161b",
+  "problem": "OH5",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/gramschmidt/rust_cuda.md",
+  "sha256": "18dad7450934aa5bdbaa8c802de741d1e25d3251d92722cf3d7e0fd50120e362",
+  "problem": "OH5",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/gramschmidt.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+  ],
+  "omokage_row": "gramschmidt"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/cpp_cuda.md",
+  "sha256": "ebb6e8e736a4d67ae1d72bb5e0372f364a4c1dfeb306a1ea94857d420f29c50f",
+  "problem": "OH6",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/cpp_kokkos.md",
+  "sha256": "3a9e1a93dd54cd2b28ce3183e8eed957d95cc64e114a2da434d846f1a5082771",
+  "problem": "OH6",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/julia_cuda.md",
+  "sha256": "652f0211bf7894614f25c111740605f5ab0fd043acfd1cf126b8930b9e65e146",
+  "problem": "OH6",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/julia_ka.md",
+  "sha256": "f3565abae7de2b2704136cac71c9e9fa6fac27cf57b9c5ded6c2ee14bfef7dd4",
+  "problem": "OH6",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/python_triton.md",
+  "sha256": "bcf679ac6206963d322adf9f5298a6c7f97e89c606ddbb43be8280726902c706",
+  "problem": "OH6",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/python_warp.md",
+  "sha256": "595496ba4f4921c2d706af4d08f6c0de76669e151865ff1c62cecdd91e0112e3",
+  "problem": "OH6",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/rust_cubecl.md",
+  "sha256": "06dc57b60b8a84d89c50d82950d33c2e1777193442ce54e2298ae0cfac9c49f4",
+  "problem": "OH6",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/deriche/rust_cuda.md",
+  "sha256": "4f59d4d6c8d2839741da9edb5226ba7f99b3cbd878ff9146d5f85969697321a1",
+  "problem": "OH6",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/deriche.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+  ],
+  "omokage_row": "deriche"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/cpp_cuda.md",
+  "sha256": "b5f2e6282ac7c3018d23eebe148b75a2f8119b3e5c6ff89eb2ea94402f4d6bcd",
+  "problem": "OH7",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/cpp_kokkos.md",
+  "sha256": "04a8db2555f3379dde7239e10a040822bb520029e1af6dbc4f076d6152b03e49",
+  "problem": "OH7",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/julia_cuda.md",
+  "sha256": "3c9f102d86d0147772a0ad3f41f79f88a0dbb57ca3e7c30106b8122e3488e6b2",
+  "problem": "OH7",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/julia_ka.md",
+  "sha256": "853bb7b5e7822d39b1a5fe7739de78870dddf760c2a93dacaa1f2fbc0669ccad",
+  "problem": "OH7",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/python_triton.md",
+  "sha256": "b92cd276a4fd925f47939602674466ef66e2ef8f1abfadc9809d165fa5d32eb2",
+  "problem": "OH7",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/python_warp.md",
+  "sha256": "574dbd1aeb9201aebceaa4350ac1894d5b69797af7e3242aba2f7449a2defa17",
+  "problem": "OH7",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/rust_cubecl.md",
+  "sha256": "81270d115e0ba19c446b4e65ed9f0d0e4c664ebec59c5d8622771497a3f64138",
+  "problem": "OH7",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/nussinov/rust_cuda.md",
+  "sha256": "0ccd7d539a954c1655c46ecc323ed01ac0449743e68ac4eb40c640ea442eb295",
+  "problem": "OH7",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/nussinov.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+  ],
+  "omokage_row": "nussinov"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/cpp_cuda.md",
+  "sha256": "5880bf48e16dfeb90af97a816b0f22604b68c7d7b16f181e654c85fbd238b1d9",
+  "problem": "OH8",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/cpp_kokkos.md",
+  "sha256": "14528930b5fb529b13f55fdb4c51ba5a737dd9991b2e8599e790d78b677668f0",
+  "problem": "OH8",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/julia_cuda.md",
+  "sha256": "9d3da79818c77ddd0e944d4e46e2e8a6379fdc36dfb1cab16f6cb16880863424",
+  "problem": "OH8",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/julia_ka.md",
+  "sha256": "4d799211b497b8d811c69a8876caf67fa9629efa537da87a5cf05be4bfc2ce83",
+  "problem": "OH8",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/python_triton.md",
+  "sha256": "2d230d14181186f9ad6b263c9249538c16c00bb80249a1b09115255b66238abc",
+  "problem": "OH8",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/python_warp.md",
+  "sha256": "1436eedb2d63a63a8c9b314a6b9cbdc8c5a294298ad27f0602612627c11a3d2e",
+  "problem": "OH8",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/rust_cubecl.md",
+  "sha256": "09119a74f25d5525b6efd961a9c0ffc64c1338cdb7808125b88c50af12fc0752",
+  "problem": "OH8",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/trisolv/rust_cuda.md",
+  "sha256": "2b98f7d7aa08750a62e932aa490aa73c6c6f5088dd8a7fe13028f559df4ff87c",
+  "problem": "OH8",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/trisolv.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+  ],
+  "omokage_row": "trisolv"
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/cpp_cuda.md",
+  "sha256": "e6bdae912b2f5735f3efc81e60791564b07b9f9231c834177599709acade733e",
+  "problem": "OH9",
+  "language": "C++",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/cpp_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/cpp_kokkos.md",
+  "sha256": "c7883d29d8fc9945186e8008dfced33cc5773f5062d055ede0b20e5209da1404",
+  "problem": "OH9",
+  "language": "C++",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/cpp_kokkos.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/julia_cuda.md",
+  "sha256": "cb1daf7a1e08455e4a80be1375a6dccecea20b8939f3c2e42b939b69c4aa73af",
+  "problem": "OH9",
+  "language": "Julia",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/julia_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/julia_ka.md",
+  "sha256": "6e5b0a75e431b8fa17d4c96b2bf0c8f7acc7c4e2e38220c1bc0718d39bb83daa",
+  "problem": "OH9",
+  "language": "Julia",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/julia_ka.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/python_triton.md",
+  "sha256": "4be4562eb8fb184e8ea04582d3294c024fb8e312dbab9ce153c304f92da3ebf8",
+  "problem": "OH9",
+  "language": "Python",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/python_triton.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/python_warp.md",
+  "sha256": "6ae7efe65a6824e408ee81ef9a0af80dfb4c365bf30cd29e68771009f7999a04",
+  "problem": "OH9",
+  "language": "Python",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/python_warp.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/rust_cubecl.md",
+  "sha256": "9f8023732e16bd716a53f859c71e6c11fa6b183a6b99a604dec7ee7dd665d4ad",
+  "problem": "OH9",
+  "language": "Rust",
+  "level": "higher",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/rust_cubecl.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ },
+ {
+  "prompt": "prompts/problem_set/spgemm_hash/rust_cuda.md",
+  "sha256": "ff3ac82d37e93b42eeb8dafff42801973b50090398d1a32e6c87f603e5152912",
+  "problem": "OH9",
+  "language": "Rust",
+  "level": "explicit",
+  "templates": [
+   "problem_set/templates/kernels/spgemm_hash.md",
+   "problem_set/templates/languages/rust_cuda.md",
+   "problem_set/templates/rules.md"
+  ],
+  "defined_by": [
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+   "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+  ],
+  "omokage_row": null
+ }
+]

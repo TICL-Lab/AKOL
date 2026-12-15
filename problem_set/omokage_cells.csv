@@ -1,0 +1,197 @@
+kernel,model,attainment
+gemm,Fable 5.2,2.6x
+gemm,Fable 5.1,2.3x
+gemm,Opus 5.5,6.6x
+gemm,Sonnet 5.5,5.0x
+gemm,Haiku 5.5,90%
+gemm,Haiku 4.5,90%
+gemm,Gemini 4 Neon,4.6x
+gemm,Gemini 4 Carbon,89%
+gemm,Gemini 4 Argon,89%
+gemm,GPT-6.2 Astra,44%
+gemm,GPT-6 Astra,8%
+gemm,GPT-6.2 Sol,1%
+gemm,GPT-6.1 Sol,89%
+gemm,GPT-6 Sol,89%
+gemm,GPT-5.6 Terra,90%
+gemm,GPT-6 Luna,90%
+gemm,Kimi K3.1P,89%
+gemm,Kimi K3,89%
+gemm,GLM-5.2,89%
+gemm,GLM-5.3F,89%
+gemm,DS-V4F,90%
+gemm,DS-V4F-R,1%
+gemm,Qwen3.8,89%
+gemm,Qwen3.6,failed
+gemm,MiMo-2.6P,89%
+gemm,Seed-36B,2%
+gemm,Nemo 3U,89%
+gemm,Nemo 3.5S,6%
+jacobi-2d,Fable 5.2,3.9x
+jacobi-2d,Fable 5.1,1.6x
+jacobi-2d,Opus 5.5,3.1x
+jacobi-2d,Sonnet 5.5,3.6x
+jacobi-2d,Haiku 5.5,70%
+jacobi-2d,Haiku 4.5,failed
+jacobi-2d,Gemini 4 Neon,5.6x
+jacobi-2d,Gemini 4 Carbon,1.6x
+jacobi-2d,Gemini 4 Argon,2.4x
+jacobi-2d,GPT-6.2 Astra,2.0x
+jacobi-2d,GPT-6 Astra,83%
+jacobi-2d,GPT-6.2 Sol,99%
+jacobi-2d,GPT-6.1 Sol,1.7x
+jacobi-2d,GPT-6 Sol,32%
+jacobi-2d,GPT-5.6 Terra,33%
+jacobi-2d,GPT-6 Luna,28%
+jacobi-2d,Kimi K3.1P,26%
+jacobi-2d,Kimi K3,failed
+jacobi-2d,GLM-5.2,18%
+jacobi-2d,GLM-5.3F,32%
+jacobi-2d,DS-V4F,54%
+jacobi-2d,DS-V4F-R,46%
+jacobi-2d,Qwen3.8,35%
+jacobi-2d,Qwen3.6,31%
+jacobi-2d,MiMo-2.6P,30%
+jacobi-2d,Seed-36B,25%
+jacobi-2d,Nemo 3U,31%
+jacobi-2d,Nemo 3.5S,31%
+gemver,Fable 5.2,39%
+gemver,Fable 5.1,40%
+gemver,Opus 5.5,41%
+gemver,Sonnet 5.5,40%
+gemver,Haiku 5.5,20%
+gemver,Haiku 4.5,6%
+gemver,Gemini 4 Neon,38%
+gemver,Gemini 4 Carbon,28%
+gemver,Gemini 4 Argon,29%
+gemver,GPT-6.2 Astra,14%
+gemver,GPT-6 Astra,2%
+gemver,GPT-6.2 Sol,4%
+gemver,GPT-6.1 Sol,2%
+gemver,GPT-6 Sol,5%
+gemver,GPT-5.6 Terra,10%
+gemver,GPT-6 Luna,3%
+gemver,Kimi K3.1P,25%
+gemver,Kimi K3,25%
+gemver,GLM-5.2,10%
+gemver,GLM-5.3F,30%
+gemver,DS-V4F,29%
+gemver,DS-V4F-R,5%
+gemver,Qwen3.8,8%
+gemver,Qwen3.6,failed
+gemver,MiMo-2.6P,1%
+gemver,Seed-36B,3%
+gemver,Nemo 3U,4%
+gemver,Nemo 3.5S,1%
+gramschmidt,Fable 5.2,46%
+gramschmidt,Fable 5.1,22%
+gramschmidt,Opus 5.5,78%
+gramschmidt,Sonnet 5.5,34%
+gramschmidt,Haiku 5.5,<1%
+gramschmidt,Haiku 4.5,failed
+gramschmidt,Gemini 4 Neon,1.0x
+gramschmidt,Gemini 4 Carbon,23%
+gramschmidt,Gemini 4 Argon,41%
+gramschmidt,GPT-6.2 Astra,1%
+gramschmidt,GPT-6 Astra,19%
+gramschmidt,GPT-6.2 Sol,1%
+gramschmidt,GPT-6.1 Sol,19%
+gramschmidt,GPT-6 Sol,19%
+gramschmidt,GPT-5.6 Terra,19%
+gramschmidt,GPT-6 Luna,19%
+gramschmidt,Kimi K3.1P,19%
+gramschmidt,Kimi K3,21%
+gramschmidt,GLM-5.2,18%
+gramschmidt,GLM-5.3F,failed
+gramschmidt,DS-V4F,1%
+gramschmidt,DS-V4F-R,1%
+gramschmidt,Qwen3.8,1%
+gramschmidt,Qwen3.6,failed
+gramschmidt,MiMo-2.6P,17%
+gramschmidt,Seed-36B,failed
+gramschmidt,Nemo 3U,failed
+gramschmidt,Nemo 3.5S,<1%
+deriche,Fable 5.2,17%
+deriche,Fable 5.1,25%
+deriche,Opus 5.5,28%
+deriche,Sonnet 5.5,20%
+deriche,Haiku 5.5,7%
+deriche,Haiku 4.5,1%
+deriche,Gemini 4 Neon,23%
+deriche,Gemini 4 Carbon,10%
+deriche,Gemini 4 Argon,11%
+deriche,GPT-6.2 Astra,14%
+deriche,GPT-6 Astra,6%
+deriche,GPT-6.2 Sol,2%
+deriche,GPT-6.1 Sol,2%
+deriche,GPT-6 Sol,1%
+deriche,GPT-5.6 Terra,1%
+deriche,GPT-6 Luna,<1%
+deriche,Kimi K3.1P,3%
+deriche,Kimi K3,3%
+deriche,GLM-5.2,1%
+deriche,GLM-5.3F,failed
+deriche,DS-V4F,failed
+deriche,DS-V4F-R,<1%
+deriche,Qwen3.8,1%
+deriche,Qwen3.6,1%
+deriche,MiMo-2.6P,<1%
+deriche,Seed-36B,<1%
+deriche,Nemo 3U,1%
+deriche,Nemo 3.5S,<1%
+nussinov,Fable 5.2,52%
+nussinov,Fable 5.1,45%
+nussinov,Opus 5.5,1.1x
+nussinov,Sonnet 5.5,84%
+nussinov,Haiku 5.5,26%
+nussinov,Haiku 4.5,failed
+nussinov,Gemini 4 Neon,failed
+nussinov,Gemini 4 Carbon,56%
+nussinov,Gemini 4 Argon,3%
+nussinov,GPT-6.2 Astra,1.3x
+nussinov,GPT-6 Astra,15%
+nussinov,GPT-6.2 Sol,19%
+nussinov,GPT-6.1 Sol,18%
+nussinov,GPT-6 Sol,3%
+nussinov,GPT-5.6 Terra,2%
+nussinov,GPT-6 Luna,<1%
+nussinov,Kimi K3.1P,7%
+nussinov,Kimi K3,failed
+nussinov,GLM-5.2,2%
+nussinov,GLM-5.3F,failed
+nussinov,DS-V4F,failed
+nussinov,DS-V4F-R,4%
+nussinov,Qwen3.8,1%
+nussinov,Qwen3.6,<1%
+nussinov,MiMo-2.6P,3%
+nussinov,Seed-36B,failed
+nussinov,Nemo 3U,<1%
+nussinov,Nemo 3.5S,<1%
+trisolv,Fable 5.2,6%
+trisolv,Fable 5.1,20%
+trisolv,Opus 5.5,24%
+trisolv,Sonnet 5.5,25%
+trisolv,Haiku 5.5,9%
+trisolv,Haiku 4.5,<1%
+trisolv,Gemini 4 Neon,14%
+trisolv,Gemini 4 Carbon,10%
+trisolv,Gemini 4 Argon,14%
+trisolv,GPT-6.2 Astra,3%
+trisolv,GPT-6 Astra,5%
+trisolv,GPT-6.2 Sol,2%
+trisolv,GPT-6.1 Sol,5%
+trisolv,GPT-6 Sol,5%
+trisolv,GPT-5.6 Terra,5%
+trisolv,GPT-6 Luna,5%
+trisolv,Kimi K3.1P,5%
+trisolv,Kimi K3,5%
+trisolv,GLM-5.2,5%
+trisolv,GLM-5.3F,1%
+trisolv,DS-V4F,5%
+trisolv,DS-V4F-R,5%
+trisolv,Qwen3.8,failed
+trisolv,Qwen3.6,failed
+trisolv,MiMo-2.6P,5%
+trisolv,Seed-36B,failed
+trisolv,Nemo 3U,failed
+trisolv,Nemo 3.5S,<1%

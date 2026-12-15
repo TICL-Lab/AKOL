@@ -1,0 +1,676 @@
+{
+ "sources": {
+  "hpcagent_bench": {
+   "repo": "https://github.com/spcl/HPCAgent-Bench",
+   "commit": "8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff",
+   "license": "GPL-3.0",
+   "paper": "arXiv:2610.20673",
+   "results_file": "web/public/data/leaderboard.json"
+  },
+  "omokage": {
+   "paper": "arXiv:2611.39217v1",
+   "public_code": null,
+   "figure2_pdf_sha256": "c46e457f15ef51a02748037e566bd230579a1051247b63079d86e64c66037f83"
+  }
+ },
+ "problems": [
+  {
+   "id": "OH1",
+   "name": "gemm",
+   "tier": "easy",
+   "core_six": true,
+   "upstream": "PolyBench/C 4.2.1 gemm (via NPBench)",
+   "technique": {
+    "main": "tiling for data reuse",
+    "also": [
+     "register and shared-memory blocking",
+     "wide loads"
+    ],
+    "basis": "judgment: from the code"
+   },
+   "hpcagent_bench": {
+    "selector": "gemm",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm",
+    "level": 1,
+    "xl_sizes": {
+     "NI": 8813,
+     "NJ": 9548,
+     "NK": 10283
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py",
+      "sha256": "bbdca11c96a5fd2238cd5a3ca5e49fb4afae4644a5e45b7b927ddf4409a6d9e9",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml",
+      "sha256": "831f4e5b8c60c7ae03fb88c35afac874fac40c64755b16eb123c470dd94e27f3",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py",
+      "sha256": "cc2fc9d8ac27a8546afacd8b4619f62962c197ab825ba54c384d03330c92b497",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_triton.py",
+      "sha256": "5d34d9fe304753d83ed60af7f1071076b70e5aff6c89c5e29a2d589f02f0b1da",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_triton.py"
+     },
+     {
+      "role": "C reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_reference.c",
+      "sha256": "bb07000418aec5505adf43d9378adab4dae9c3a5a0502fcff09417149206e86e",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemm/gemm_reference.c"
+     }
+    ],
+    "results": {
+     "runs": 9,
+     "solved": 9,
+     "min_speedup": 0.505,
+     "max_speedup": 1.103
+    }
+   },
+   "omokage": {
+    "kernel": "gemm",
+    "figure2_row": "gemm",
+    "passed": 27,
+    "models": 28,
+    "median_passed_percent": 89.0,
+    "best": "6.6x",
+    "best_model": "Opus 5.5",
+    "bound_type": "C",
+    "table2_ops": "2 ni nj nk",
+    "table2_bytes": "4 (2 ni nj + ni nk + nj nk)",
+    "dtype": "FP32"
+   },
+   "notes": [
+    "Omokage's best scores use tensor cores and reduced precision, and many others call cuBLAS. AKOL's design rules exclude all three, so do not use these percentages as targets."
+   ]
+  },
+  {
+   "id": "OH2",
+   "name": "jacobi_2d",
+   "tier": "easy",
+   "core_six": true,
+   "upstream": "PolyBench/C 4.2.1 jacobi-2d (via NPBench)",
+   "technique": {
+    "main": "temporal blocking",
+    "also": [
+     "shared-memory tiling",
+     "ping-pong buffers"
+    ],
+    "basis": "paper: Fig. 2 marks, Sec. 5.2"
+   },
+   "hpcagent_bench": {
+    "selector": "jacobi_2d",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d",
+    "level": 2,
+    "xl_sizes": {
+     "TSTEPS": 88,
+     "N": 11546
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py",
+      "sha256": "d2a7776a0e4c57301c733ce7acb94777f2ad29f4294423c11058f19ab60790ec",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml",
+      "sha256": "c8ba8df04fa437a42a59a4362f0b26104eae70541f3dec6da6fbd03ce5a7ccf6",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py",
+      "sha256": "12472ca51e96fbe0d00891a7ae1af96cbae4341ef266df46cf77fc6101680e17",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_triton.py",
+      "sha256": "1280d0940f3dab3a13bc547e7e0460a22929e3d1e267bbf4ea0e4b7edf5d2d80",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_triton.py"
+     },
+     {
+      "role": "C reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_reference.c",
+      "sha256": "bcb00125f89b7dbaeb90d8edc927b6002608d2dfc4c8f41e57522465a98df13b",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/jacobi_2d/jacobi_2d_reference.c"
+     }
+    ],
+    "results": {
+     "runs": 9,
+     "solved": 9,
+     "min_speedup": 1.679,
+     "max_speedup": 5.198
+    }
+   },
+   "omokage": {
+    "kernel": "jacobi-2d",
+    "figure2_row": "jacobi-2d",
+    "passed": 26,
+    "models": 28,
+    "median_passed_percent": 50.0,
+    "best": "5.6x",
+    "best_model": "Gemini 4 Neon",
+    "bound_type": "M",
+    "table2_ops": "10 T (n-2)^2",
+    "table2_bytes": "16 T n^2",
+    "dtype": "FP32"
+   },
+   "notes": [
+    "One T is two sweeps: Omokage reports 1,658 sweeps for its instance, so T = 829 (derived). HPCAgent-Bench presets stop at T = 88.",
+    "HPCAgent-Bench grades both A and B, so a temporally blocked solution must also produce the second-to-last sweep.",
+    "Above the bound is legitimate here. Report algorithm changes (frequency-space methods) separately."
+   ]
+  },
+  {
+   "id": "OH3",
+   "name": "azimint_hist",
+   "tier": "easy",
+   "core_six": false,
+   "upstream": "pyFAI azimuthal integration (via NPBench)",
+   "technique": {
+    "main": "avoiding write contention",
+    "also": [
+     "private histograms",
+     "reduction scheme"
+    ],
+    "basis": "judgment: from the code"
+   },
+   "hpcagent_bench": {
+    "selector": "azimint_hist",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist",
+    "level": 2,
+    "xl_sizes": {
+     "N": 260381892,
+     "npt": 1000
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py",
+      "sha256": "69677cf992743aa30b9d7895ad39c3fbe0460669016b71c4993d1b181c232b9e",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml",
+      "sha256": "e8a03d8be3ca97a543beff4c4f00314196ea725b5158f92b5b3d1fe91d208819",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py",
+      "sha256": "8ff50e9aaf2ee6a85da6aa8a8b617e2845447e1b701a782c63bde45b9b338047",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_triton.py",
+      "sha256": "31c10596ea8455f23d264a429b34c613e4355a57728858f5039259faac31115f",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/map_reduce/azimint_hist/azimint_hist_triton.py"
+     }
+    ],
+    "results": null
+   },
+   "omokage": null,
+   "notes": [
+    "The tier is a judgment: no published agent result was found in either source.",
+    "260 million points fall into 1,000 bins at XL. An AKOL bound is needed; reading both inputs once is at least 8 N bytes in FP32.",
+    "The generator draws the radius uniformly, so bins fill evenly. Skewed inputs would be an AKOL addition."
+   ]
+  },
+  {
+   "id": "OH4",
+   "name": "gemver",
+   "tier": "medium",
+   "core_six": true,
+   "upstream": "PolyBench/C 4.2.1 gemver (via NPBench)",
+   "technique": {
+    "main": "fusing passes over a matrix",
+    "also": [
+     "wide loads",
+     "fewer memory passes"
+    ],
+    "basis": "judgment: from the code"
+   },
+   "hpcagent_bench": {
+    "selector": "gemver",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver",
+    "level": 2,
+    "xl_sizes": {
+     "N": 23166
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py",
+      "sha256": "94dfa526bdfe73f92d5136328a95926b93414de72d0bfabb85d51d36db6ada9a",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml",
+      "sha256": "96d25274611de698636fcf087de279e776deacb359d24e391ca4b6c3cbcc7871",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py",
+      "sha256": "88fdd837d22f1700c3c922ff726d091c9a1178f2839aa098d02eddf1472a4e39",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_triton.py",
+      "sha256": "13d046f648cbfc146f324a3c8f5c7a6469c9ea3d0adb5721fbfc9b7e5419c3cc",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_triton.py"
+     },
+     {
+      "role": "C reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_reference.c",
+      "sha256": "36b0b3a09c5457ac571bc8b62fb921157a56424f49d4bb0b88384f04fdaf368f",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gemver/gemver_reference.c"
+     }
+    ],
+    "results": null
+   },
+   "omokage": {
+    "kernel": "gemver",
+    "figure2_row": "gemver",
+    "passed": 27,
+    "models": 28,
+    "median_passed_percent": 10.0,
+    "best": "41%",
+    "best_model": "Opus 5.5",
+    "bound_type": "M",
+    "table2_ops": "4 n^2",
+    "table2_bytes": "4 n (n + 9)",
+    "dtype": "FP32"
+   },
+   "notes": [
+    "Omokage's bound counts one pass over A. HPCAgent-Bench also grades the updated A, so at least 8 n^2 bytes move in FP32. Do not reuse Omokage's percentages as targets."
+   ]
+  },
+  {
+   "id": "OH5",
+   "name": "gramschmidt",
+   "tier": "medium",
+   "core_six": false,
+   "upstream": "PolyBench/C 4.2.1 gramschmidt (via NPBench)",
+   "technique": {
+    "main": "blocking: panel plus trailing update",
+    "also": [
+     "algebraic rewrite",
+     "library call"
+    ],
+    "basis": "judgment: from the code"
+   },
+   "hpcagent_bench": {
+    "selector": "gramschmidt",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt",
+    "level": 2,
+    "xl_sizes": {
+     "M": 3290,
+     "N": 2820
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py",
+      "sha256": "96d6010df55b763c7449bcf6cb2b8230d49255d7005d5b4506544bf724d7f620",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml",
+      "sha256": "19317dbda00e36c361d5541e73868d93ac3da50cb0b13248e6198a3f62d2e3bd",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py",
+      "sha256": "08b834adb05c2616b85431c012846c125dc2bb3c5cd7d3264eb5a2753aabe909",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_triton.py",
+      "sha256": "6be0b567b401a10a61c7be2b3b2057e44029920bfd04e843a2e6e776bf8fc3b1",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_triton.py"
+     },
+     {
+      "role": "C reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_reference.c",
+      "sha256": "a6e45e692c19c06ffee5b2a0f556f2fb96cba9b9adc2b617c0977ee01d66ea0b",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/gramschmidt/gramschmidt_reference.c"
+     }
+    ],
+    "results": null
+   },
+   "omokage": {
+    "kernel": "gramschmidt",
+    "figure2_row": "gramschmidt",
+    "passed": 23,
+    "models": 28,
+    "median_passed_percent": 19.0,
+    "best": "1.0x",
+    "best_model": "Gemini 4 Neon",
+    "bound_type": "C",
+    "table2_ops": "m n (2n + 3)",
+    "table2_bytes": "2 n (4m + n + 1)",
+    "dtype": "FP32"
+   },
+   "notes": [
+    "HPCAgent-Bench grades the overwritten A as well as Q and R, which limits how far a library QR can replace the loop."
+   ]
+  },
+  {
+   "id": "OH6",
+   "name": "deriche",
+   "tier": "medium",
+   "core_six": true,
+   "upstream": "PolyBench/C 4.2.1 deriche (via NPBench)",
+   "technique": {
+    "main": "parallelizing recurrences",
+    "also": [
+     "data layout",
+     "transposes"
+    ],
+    "basis": "judgment: from the code and the repo's Triton version"
+   },
+   "hpcagent_bench": {
+    "selector": "deriche",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche",
+    "level": 3,
+    "xl_sizes": {
+     "W": 21515,
+     "H": 12102
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py",
+      "sha256": "d0ce44bf4695e1e842da79d426d0cd929656fee8d9cb3cc22d9918ce728d1b2b",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml",
+      "sha256": "e985e343c38623b4d62e90d9363ef8d93010220383ec3e1a129c504dfd91f914",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py",
+      "sha256": "074c4d23f0b4fe9d2e35428a13ba9ef620069cceec2a6402645dd0cb14f175d9",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_triton.py",
+      "sha256": "153048a2337de77a00998c4c1cc81a998371885465db5f638bb5644ebb7ad7bd",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_triton.py"
+     },
+     {
+      "role": "C reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_reference.c",
+      "sha256": "b2bdaf7fee1b820da02830f28265405013fba591aa8fb6c0b4699abc751630da",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/structured_grids/deriche/deriche_reference.c"
+     }
+    ],
+    "results": null
+   },
+   "omokage": {
+    "kernel": "deriche",
+    "figure2_row": "deriche",
+    "passed": 26,
+    "models": 28,
+    "median_passed_percent": 2.0,
+    "best": "28%",
+    "best_model": "Opus 5.5",
+    "bound_type": "M",
+    "table2_ops": "32 h w",
+    "table2_bytes": "8 h w",
+    "dtype": "FP32"
+   },
+   "notes": [
+    "The bound counts one read and one write of the image. Intermediate results between the row and column passes are not counted, so the practical ceiling is probably lower."
+   ]
+  },
+  {
+   "id": "OH7",
+   "name": "nussinov",
+   "tier": "hard",
+   "core_six": true,
+   "upstream": "PolyBench/C 4.2.1 nussinov (via NPBench)",
+   "technique": {
+    "main": "wavefront scheduling",
+    "also": [
+     "blocking",
+     "16-bit DPX instructions"
+    ],
+    "basis": "paper: serial dependences named in Sec. 5.1, DPX in Fig. 2 and Sec. 5.2; wavefront is our judgment"
+   },
+   "hpcagent_bench": {
+    "selector": "nussinov",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov",
+    "level": 2,
+    "xl_sizes": {
+     "N": 4020
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py",
+      "sha256": "e9b4f80396a117c475738d8cc78f05dbf96670a810c99777baf2ab8984f61de4",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml",
+      "sha256": "10d69298c1a07d02d5c92bad559488b3af845ec3b5979141e35ad74e836d9037",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py",
+      "sha256": "25c15b9c5339eb87c2c9432a4eff73e05e3667fa3cf4df670162029c64a6e388",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_triton.py",
+      "sha256": "40acdbdae4987ab75499a76432a692ff86e181dc62b8bd936c46cabdd61fae32",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_triton.py"
+     },
+     {
+      "role": "C reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_reference.c",
+      "sha256": "2117a42868b44e0cacae35023b091b8eec1a49a23b70a1dc315f50644649ad21",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dynamic_programming/nussinov/nussinov_reference.c"
+     }
+    ],
+    "results": {
+     "runs": 9,
+     "solved": 9,
+     "min_speedup": 12.391,
+     "max_speedup": 84.563
+    }
+   },
+   "omokage": {
+    "kernel": "nussinov",
+    "figure2_row": "nussinov",
+    "passed": 22,
+    "models": 28,
+    "median_passed_percent": 5.5,
+    "best": "1.3x",
+    "best_model": "GPT-6.2 Astra",
+    "bound_type": "C",
+    "table2_ops": "n^3 / 3",
+    "table2_bytes": "4 (n^2 + 2n - 1)",
+    "dtype": "INT32"
+   },
+   "notes": [
+    "Integer task: the output must match exactly.",
+    "16-bit arithmetic needs a fallback once scores can exceed its range."
+   ]
+  },
+  {
+   "id": "OH8",
+   "name": "trisolv",
+   "tier": "hard",
+   "core_six": false,
+   "upstream": "PolyBench/C 4.2.1 trisolv (via NPBench)",
+   "technique": {
+    "main": "fine-grained synchronization",
+    "also": [
+     "block inversion",
+     "fewer launches"
+    ],
+    "basis": "judgment: from the code"
+   },
+   "hpcagent_bench": {
+    "selector": "trisolv",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv",
+    "level": 2,
+    "xl_sizes": {
+     "N": 23169
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py",
+      "sha256": "e9312d7769ae19247e3bfeba1a0b3af95af2a80de423dc98761a2683ad4445b4",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml",
+      "sha256": "a374281d6762796bd4cefa928ed91d44e33fc615e88db973ebccf2b6441f2839",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py",
+      "sha256": "22209b7a6fb7cdfa657fcdea985836bad9905f893e012e8dda3acee3ef1dc0e2",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_triton.py",
+      "sha256": "420ba1446d2d34eb9f0bcb2878a7bbf2719091f695355d663ec8fb65b64c4188",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_triton.py"
+     },
+     {
+      "role": "C reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_reference.c",
+      "sha256": "4fdab9de26b77d1b1a501e2e464a81eeafd7b6a6064008cddb648df844f699db",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/dense_linear_algebra/trisolv/trisolv_reference.c"
+     }
+    ],
+    "results": null
+   },
+   "omokage": {
+    "kernel": "trisolv",
+    "figure2_row": "trisolv",
+    "passed": 24,
+    "models": 28,
+    "median_passed_percent": 5.0,
+    "best": "25%",
+    "best_model": "Sonnet 5.5",
+    "bound_type": "M",
+    "table2_ops": "n^2",
+    "table2_bytes": "2 n (n + 5)",
+    "dtype": "FP32"
+   },
+   "notes": [
+    "The generator makes L strongly diagonally dominant, which could let an iterative method replace the solve. Omokage saw that shortcut on ludcmp (Sec. 5.4). The prompt does not mention it; check the sampler.",
+    "The bound ignores the chain of n dependent steps, so it may be unreachable.",
+    "Related to AKOL's earlier P7 (sparse triangular solve)."
+   ]
+  },
+  {
+   "id": "OH9",
+   "name": "spgemm_hash",
+   "tier": "hard",
+   "core_six": true,
+   "upstream": "cuBool / nsparse boolean SpGEMM (via SpBench)",
+   "technique": {
+    "main": "load balancing by row size",
+    "also": [
+     "hash tables",
+     "atomics",
+     "size-dependent paths"
+    ],
+    "basis": "source: described in the HPCAgent-Bench kernel file"
+   },
+   "hpcagent_bench": {
+    "selector": "spgemm_hash",
+    "folder": "hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash",
+    "level": 3,
+    "xl_sizes": {
+     "M": 262144,
+     "K": 262144,
+     "N": 262144,
+     "nnz_A": 3670016,
+     "nnz_B": 4194304,
+     "nnz_C_cap": 73819750
+    },
+    "files": [
+     {
+      "role": "kernel definition",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py",
+      "sha256": "5421006a8be3da8c7cd74cef71c79c316176f150eeb6f846d169e3690230c5c2",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_numpy.py"
+     },
+     {
+      "role": "manifest (sizes, outputs)",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml",
+      "sha256": "05f43633fbe9eb58ac15fae96d8f2ef415c43272224b07ec9c7f8614df5a51c4",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.yaml"
+     },
+     {
+      "role": "input generator",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py",
+      "sha256": "4c4c93d1e1f4a24cbbef63b195809346329328a3170d602990436f065d3174b9",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash.py"
+     },
+     {
+      "role": "optimized Triton reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_triton.py",
+      "sha256": "1470acd958e668b682e97e4d9cf7d5fbde074579c6c1451cfa3de4c3bdd94472",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_triton.py"
+     },
+     {
+      "role": "CUDA reference",
+      "path": "hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_reference.cu",
+      "sha256": "0cfeff9b27bd284c1fcfb9bf5684ecef6aa52d02ad27a8e4ec609d01b9e39135",
+      "url": "https://github.com/spcl/HPCAgent-Bench/blob/8cf7e4bc0ca71f30e0f3a0337cb9f81ab1afb0ff/hpcagent_bench/benchmarks/scientific_computing/sparse_linear_algebra/spgemm_hash/spgemm_hash_reference.cu"
+     }
+    ],
+    "results": {
+     "runs": 9,
+     "solved": 9,
+     "min_speedup": 12.78,
+     "max_speedup": 38.124
+    }
+   },
+   "omokage": null,
+   "notes": [
+    "An AKOL bound is needed: neither source gives one.",
+    "The repo ships a CUDA reference. Its Triton version is marked 'written without a GPU. To be tested.'"
+   ]
+  }
+ ]
+}
