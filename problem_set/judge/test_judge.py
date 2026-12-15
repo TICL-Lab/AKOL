@@ -52,26 +52,36 @@ def check_arguments(tmp):
         f = next(x for x in ref.body if isinstance(x, ast.FunctionDef) and x.name == k["pyname"]); assert [x.arg for x in f.args.args] == k["pyargs"].split(), kernel
     print(f"arguments: {n} kernels ok")
 
+def use_judge_reader():
+    """Put the copied sandbox's own path functions where front.py imports them from."""
+    import os, stat
+    tree = ast.parse((REPO / "harness/sandbox.py").read_text()); tree.body = [n for n in tree.body if getattr(n, "name", "") in ("resolve_shared", "read_resolved")]; assert len(tree.body) == 2
+    m = types.ModuleType("hpcagent_bench.harness.sandbox"); m.__dict__.update(os=os, stat=stat, pathlib=pathlib, shared_dir=lambda: "/nowhere"); exec(compile(tree, "sandbox", "exec"), m.__dict__)
+    for n in ("hpcagent_bench", "hpcagent_bench.harness"): sys.modules[n] = types.ModuleType(n)
+    sys.modules["hpcagent_bench.harness.sandbox"] = m
+
 def check_front(tmp):
+    use_judge_reader()
     seen = []
     class Judge(http.server.BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def do_POST(self):
-            seen.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"]))))); self.send_response(200); self.end_headers(); self.wfile.write(b'{"correct": true}')
+            seen.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"]))), dict(self.headers))); self.send_response(200); self.end_headers(); self.wfile.write(b'{"correct": true}')
     up = http.server.HTTPServer(("127.0.0.1", 0), Judge); threading.Thread(target=up.serve_forever, daemon=True).start()
     def session(track, good, bad):
         agent = tmp / track; agent.mkdir(); (agent / "good").write_text(good); (agent / "bad").write_text(bad); (tmp / "secret").write_text(good)
         s = front.make(track, agent, f"http://127.0.0.1:{up.server_port}", tmp / f"log-{track}", 0); threading.Thread(target=s.serve_forever, daemon=True).start()
         def post(route="/score", **b):
             b = {"kernel": "gemm", "language": track, "rank": 0, "episode_id": "e", "source_file": str(agent / "good"), **b}
-            try: return urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{s.server_port}{route}", json.dumps(b).encode(), {"Content-Type": "application/json"})).status
+            try: return urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{s.server_port}{route}", json.dumps(b).encode(), {"Content-Type": "application/json", "X-HPCAgent-Bench-Defer": "1"})).status
             except urllib.error.HTTPError as e: return e.code
         assert post() == 200 and post("/submit", library="/x.so", build=["-lfoo"], workspace_bytes="99") == 200
         assert set(seen[-1][1]) == {"kernel", "language", "rank", "episode_id", "build", "source"} and seen[-1][1]["build"] == [] and seen[-1][0] == "/submit"
-        n = len(seen)
-        assert post(source_file=str(agent / "bad")) == post(language="cuda" if track != "cpp_cuda" else "python") == post(source_file=str(tmp / "secret")) == post(source_file=str(agent / "../secret")) == post(kernel="nope") == 400
+        assert not any(h.lower().startswith("x-") for h in seen[-1][2])
+        (agent / "link").symlink_to(tmp / "secret"); n = len(seen)
+        assert post(source_file=str(agent / "bad")) == post(language="cuda" if track != "cpp_cuda" else "python") == post(source_file=str(tmp / "secret")) == post(source_file=str(agent / "../secret")) == post(source_file=str(agent / "link")) == post(kernel="nope") == 400
         assert post("/profile") == 404 and len(seen) == n
-        assert len((tmp / f"log-{track}" / "requests.jsonl").read_text().splitlines()) == 7
+        assert len((tmp / f"log-{track}" / "requests.jsonl").read_text().splitlines()) == 8
         return seen[-1][1]
     G = HERE.parent / "gemm"
     for track, f in (("cpp_cuda", "candidate.cu"), ("python_triton", "candidate.py"), ("python_warp", "candidate.py"), ("julia_cuda", "candidate.jl"), ("julia_ka", "candidate.jl")):

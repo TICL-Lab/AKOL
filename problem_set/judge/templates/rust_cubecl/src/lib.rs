@@ -1,6 +1,6 @@
 //! CubeCL allocates its own buffers and has no public way to use outside memory. The patched cubecl-cuda (see
 //! ../../cubecl-cuda.patch) redirects a buffer to the judge's array, so nothing is copied inside the timed call.
-use cubecl::{client::Client, cuda::{adopted, CudaRuntime}, server::Handle, Runtime};
+use cubecl::{client::Client, cuda::{adopted, CudaRuntime}, server::Handle, __private::Runtime};
 use std::sync::OnceLock;
 mod candidate;
 include!("entry.rs");

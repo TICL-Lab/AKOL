@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Install the toolchains the adapted tracks need into /opt/akol. Linux with CUDA 12+, inside the judge's environment.
 #   setup.sh [warp] [julia] [kokkos] [cubecl] [rust_cuda]      default: all
-# rust_cuda also needs LLVM 7 (set LLVM_CONFIG); rust-cuda's own container images include it.
+# rust_cuda also needs LLVM 7 (set LLVM_CONFIG); rust-cuda's own container images include it. CubeCL's build
+# fetches its own LLVM, so the first build needs a network.
 # Versions are pinned. Cargo.lock and the Julia manifest are made on the first run: commit them before a study starts.
 set -euo pipefail
-H=/opt/akol; here=$(cd "$(dirname "$0")" && pwd); mkdir -p $H/{work,target,builds,vendor}
+H=/opt/akol; here=$(cd "$(dirname "$0")" && pwd); W=${AKOL_WORK:-/var/akol}; mkdir -p $H/{builds,vendor} $W
 want=" ${*:-warp julia kokkos cubecl rust_cuda} "; has() { [[ $want == *" $1 "* ]]; }
 pip_() { if command -v uv >/dev/null; then uv pip install "$@"; else python3 -m pip install "$@"; fi; }
 export CARGO_HOME=$H/cargo RUSTUP_HOME=$H/rustup PATH=$H/cargo/bin:$PATH
 
+pip_ hpcagent-agent==1.1.7   # the judge asks for this version or later; we fix it
 if has warp; then pip_ warp-lang==1.20.1; fi
 if has julia; then
   pip_ juliacall==0.9.37
@@ -35,10 +37,10 @@ fi
 for t in cubecl rust_cuda; do has $t || continue
   [[ $t == cubecl ]] && t=rust_cubecl
   python3 - "$here" $t <<'PY'
-import pathlib, shutil, sys
+import sys
 sys.path.insert(0, sys.argv[1]); import wrap
-track = sys.argv[2]; work = wrap.HOME / "work" / track; shutil.copytree(wrap.HERE / "templates" / track, work, dirs_exist_ok=True)
-for name, text in wrap.plan(track, "gemm", (wrap.HERE.parent / "gemm" / track / "candidate.rs").read_text(), work)[0].items(): (work / name).write_text(text)
+track = sys.argv[2]; work = wrap.WORK / track
+wrap.stage(track, wrap.plan(track, "gemm", (wrap.HERE.parent / "gemm" / track / "candidate.rs").read_text(), work)[0], work)
 PY
-  (cd $H/work/$t && CARGO_TARGET_DIR=$H/target/$t cargo build --release && cp Cargo.lock "$here/templates/$t/")
+  (cd $W/$t && CARGO_TARGET_DIR=$W/$t/target cargo build --release && cp Cargo.lock "$here/templates/$t/")
 done

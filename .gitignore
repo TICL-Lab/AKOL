@@ -27,3 +27,6 @@ results/*
 
 julia/LocalPreferences.toml
 julia/test/results/
+
+# The judge's secret seeds (upstream ignores them too)
+secret_seeds.json

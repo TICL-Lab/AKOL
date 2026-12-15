@@ -119,7 +119,7 @@ After the session, the judge grades every saved version in one batch with the `s
 
 Model time depends on provider speed and load, so report it separately. Compile time is part of a language's real cost, so keep it in active time and also show it alone.
 
-The judge's front end logs every `score` and `submit` with its time, build time, source and answer.
+The judge records every grade in its own database. The front end logs every `score` and `submit` with its time, build time, source and answer.
 
 ## 6. Budgets needed to reach a result
 
@@ -201,7 +201,9 @@ The test cases, hidden inputs, checks, timing and scoring are the same for every
 **What differs between tracks**
 
 - **Call cost:** wrapped tracks pay for one Python-to-native call, and CubeCL also waits for its own queue. This should matter only for very short kernels, but it must be measured.
-- **Library check:** the judge inspects CUDA libraries for clocks and sleeps. It does not see inside wrapped libraries, so `check_source.py` bans them in the source.
+- **Library check:** the judge inspects CUDA libraries for clocks and sleeps, and we run the same check on Kokkos libraries. Rust cannot pass it, because Rust's standard library imports some of those functions. For Rust and Julia, `check_source.py` bans them in the source. That is a text check which a determined agent could evade, so read the top solutions by hand.
+- **Memory checker:** the judge's sanitizer step covers CUDA and not the wrapped tracks.
+- **Slow calls:** the judge normally stops calls after 1 s or twice the baseline time. Julia could use that up just starting and compiling, so every track gets at least 20 s.
 - **Scratch memory:** their judge can give CUDA untimed scratch memory. We turn this off, because the other tracks cannot have it.
 
 **Still open**
@@ -209,7 +211,9 @@ The test cases, hidden inputs, checks, timing and scoring are the same for every
 | Item | Detail |
 |---|---|
 | GPU test | No track has been built or graded on a GPU. Start with the `gemm` starting versions |
-| Seeds | Each deployment must create its own secret seeds. The ones in the copy are public |
+| Agent isolation | The agent must reach the front end but not the judge behind it. Run it in its own network namespace. This is not set up yet |
+| Seeds | Each deployment must create its own secret seeds. The judge refuses to record grades with the public ones |
+| Version locks | `setup.sh` creates the Rust lock files on its first run. Commit them, and record the Triton version, before the study |
 | Platform | Their judge needs Linux and DaCe, and has not been run by us |
 | rust-cuda | Needs LLVM 7 and a fixed nightly compiler. It is the likeliest track to need more work |
 | Other kernels | Only our nine were copied. Code that lists the full set may need a check |
