@@ -10,3 +10,4 @@ judge: wrapper
 - Write the kernels in Rust with rust-cuda. Do not compile CUDA C strings at run time.
 - `workspace` is always null.
 - Do not use clocks, sleeps, files, threads, processes or foreign function calls in this file. The judge rejects them.
+- `build/` is the project the judge compiles your file in, for your own builds. The judge uses its own copy.

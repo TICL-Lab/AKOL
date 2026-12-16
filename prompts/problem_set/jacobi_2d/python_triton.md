@@ -20,6 +20,7 @@ Repeat TSTEPS times, for all interior cells `1 <= i, j <= N-2`:
 - Define `kernel(TSTEPS, A, B)`. Arrays are CuPy arrays already on the GPU; `torch.as_tensor(a)` wraps one without copying.
 - Write the outputs (`A`, `B`) in place and return `None`.
 - Write the kernels with `@triton.jit`. Use PyTorch only to allocate and copy buffers.
+- Import only `torch`, `triton`, `cupy`, `numpy`, `math`, `functools`, `typing` and `dataclasses`. Do not use files, `getattr`, `eval` or `exec` in this file. The judge rejects them.
 - Two-dimensional arrays are row-major and keep their two-dimensional shape.
 - Keep this name and argument order.
 

@@ -20,6 +20,7 @@ Compute the pattern of `C = A * B`, where `A` is M x K, `B` is K x N, and both a
 - Define `spgemm_hash(A_indices, A_indptr, B_indices, B_indptr, N, M, C_indices, C_indptr)`. Arrays are CuPy arrays already on the GPU; `torch.as_tensor(a)` wraps one without copying.
 - Write the outputs (`C_indices`, `C_indptr`) in place and return `None`.
 - Write the kernels with `@triton.jit`. Use PyTorch only to allocate and copy buffers.
+- Import only `torch`, `triton`, `cupy`, `numpy`, `math`, `functools`, `typing` and `dataclasses`. Do not use files, `getattr`, `eval` or `exec` in this file. The judge rejects them.
 - Two-dimensional arrays are row-major and keep their two-dimensional shape.
 - Keep this name and argument order.
 

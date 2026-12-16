@@ -23,6 +23,7 @@ Factorize the M x N matrix `A` (M >= N) into `Q` and `R`. For `k = 0 .. N-1`, in
 - Write the kernels with Kokkos parallel patterns on its CUDA backend. Do not write CUDA kernels or use CUDA-only intrinsics.
 - `workspace` is always null.
 - Do not use clocks, sleeps, files, threads, processes or foreign function calls in this file. The judge rejects them.
+- `build/` is the project the judge compiles your file in, for your own builds. The judge uses its own copy.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 

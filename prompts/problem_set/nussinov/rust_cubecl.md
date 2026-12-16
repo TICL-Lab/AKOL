@@ -25,6 +25,7 @@ Fill the part of the N x N table above the diagonal. For `i = N-1 .. 0`, and for
 - Define `pub fn nussinov_fp64(client: &Client, seq: &Handle, table: &Handle, N: i64, complement_sum: i64, pair_bonus: i64)`. `Client` and `Handle` come from `cubecl::client` and `cubecl::server`. The handles refer to arrays already on the GPU.
 - Write the kernels with `#[cube]`. Do not add a separate CUDA C kernel.
 - Do not use clocks, sleeps, files, threads, processes or foreign function calls in this file. The judge rejects them.
+- `build/` is the project the judge compiles your file in, for your own builds. The judge uses its own copy.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 

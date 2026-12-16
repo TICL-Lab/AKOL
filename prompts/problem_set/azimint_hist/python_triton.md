@@ -22,6 +22,7 @@ Average `data` over equal-width bins of `radius`:
 - Define `azimint_hist(data, radius, npt, out)`. Arrays are CuPy arrays already on the GPU; `torch.as_tensor(a)` wraps one without copying.
 - Write the outputs (`out`) in place and return `None`.
 - Write the kernels with `@triton.jit`. Use PyTorch only to allocate and copy buffers.
+- Import only `torch`, `triton`, `cupy`, `numpy`, `math`, `functools`, `typing` and `dataclasses`. Do not use files, `getattr`, `eval` or `exec` in this file. The judge rejects them.
 - Two-dimensional arrays are row-major and keep their two-dimensional shape.
 - Keep this name and argument order.
 

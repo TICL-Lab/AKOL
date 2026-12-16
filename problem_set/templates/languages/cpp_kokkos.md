@@ -9,3 +9,4 @@ judge: wrapper
 - Write the kernels with Kokkos parallel patterns on its CUDA backend. Do not write CUDA kernels or use CUDA-only intrinsics.
 - `workspace` is always null.
 - Do not use clocks, sleeps, files, threads, processes or foreign function calls in this file. The judge rejects them.
+- `build/` is the project the judge compiles your file in, for your own builds. The judge uses its own copy.

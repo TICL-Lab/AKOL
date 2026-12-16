@@ -1,6 +1,6 @@
 # Study design: languages, abstraction levels, native harnesses and budgets
 
-Status: draft, 16 Dec 2026. Items marked **[decide]** are open. Nothing has been run.
+Status: draft, 16 Dec 2026. Items marked **[decide]** are open. Nothing has been run on a GPU. [harness/](harness) implements Sections 3 to 6 and 8.
 
 ## 0. What each paper did, and what we take
 
@@ -103,6 +103,7 @@ The session follows Omokage and the testing follows HPCAgent-Bench, unless marke
 - **This differs from Omokage,** whose agents never saw the judge's result. HPCAgent-Bench found that removing `score` makes agents slower, so our results are not directly comparable with Omokage's.
 - *AKOL:* one prompt per kernel, with only the interface section and file name changed per track.
 - *AKOL:* the harness saves a timestamped copy of the solution file each time it changes. The agent is not told, so its behaviour is not affected.
+- *AKOL:* only web tools are turned off in each agent's tool, because the session has no network.
 
 ## 5. Tracking time
 
@@ -165,8 +166,8 @@ These are rough estimates from Omokage's four large Claude models: 75% of $7,128
 ## 8. Analysis
 
 - **Main outcome:** HPCAgent-Bench's task score. Its CPU baseline is the same for every track, so the score compares languages directly.
-- **Also reported:** raw GPU time, and share of the hardware bound as in Omokage.
-- **Same timing in every track.** The judge's GPU events time them all. Measure the wrapper's fixed cost with an empty kernel in each track, and report it.
+- **Also reported:** raw GPU time, and share of the hardware bound as in Omokage. `harness/bounds.py` has the H200 bounds. Three are ours: `gemver`, `azimint_hist` and `spgemm_hash`, whose bound is loose.
+- **Same timing in every track.** The judge's GPU events time them all. `judge/overhead.py` measures each track's fixed cost per call. Report it.
 - **Pairing:** compare tracks within the same kernel and agent.
 - **Failures:** report the pass rate beside every speed summary, so a track cannot look fast by failing the hard kernels.
 - **Techniques:** label what each solution used with Omokage's goal G1 families, and compare them by language and level.
@@ -212,8 +213,11 @@ The test cases, hidden inputs, checks, timing and scoring are the same for every
 |---|---|
 | GPU test | No track has been built or graded on a GPU. Start with the `gemm` starting versions |
 | Starting versions | Same algorithm in every track, so no language starts ahead. `test_starters.py` checked the results on a CPU with small inputs. The CubeCL files, our wrapper and the patch also type-check against the real CubeCL crate with its CUDA backend. Real GPU compilers, full sizes and speed are untested |
-| Agent isolation | The agent must reach the front end but not the judge behind it. Run it in its own network namespace. This is not set up yet |
-| Seeds | Each deployment must create its own secret seeds. The judge refuses to record grades with the public ones |
+| Agent isolation | Written (`harness/isolate.py`) but never run, because it needs Linux. `harness/session.py check` tests it |
+| Agent records | Only the Claude reader was checked against a full real session. See the table in `harness/README.md` |
+| `trisolv` shortcut | The benchmark's inputs let an iterative method converge in 10 passes over the matrix, at every size tried (500 to 6,000). Ten passes cost at least ten times the bound, so this can reach at most 10% of it. Omokage's median was 5% and its best 25%. The method is allowed by our rules: label it when it appears **[decide]** |
+| Reference speed | The benchmark's Triton versions use another calling convention, so no expert version is graded yet |
+| Seeds | `setup.sh` creates them. Keep a private copy, because results from different seeds are not the same test |
 | Version locks | CubeCL's lock file is committed, because a newer `llvm-sys` release (231.0.6) breaks CubeCL 0.11.4. `setup.sh` creates the `rust_cuda` lock and the Julia manifest on its first run. Commit them, and record the Triton version, before the study |
 | Platform | Their judge needs Linux and DaCe, and has not been run by us |
 | rust-cuda | Needs LLVM 7 and a fixed nightly compiler. It is the likeliest track to need more work |

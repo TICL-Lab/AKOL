@@ -22,6 +22,7 @@ Factorize the M x N matrix `A` (M >= N) into `Q` and `R`. For `k = 0 .. N-1`, in
 - Define `kernel(A, Q, R, N)`. Arrays are CuPy arrays already on the GPU; wrap them in Warp arrays without copying.
 - Write the outputs (`A`, `Q`, `R`) in place and return `None`.
 - Write the kernels with `@wp.kernel`. Do not embed native CUDA code.
+- Import only `warp`, `cupy`, `numpy`, `math`, `functools`, `typing` and `dataclasses`. Do not use files, `getattr`, `eval` or `exec` in this file. The judge rejects them.
 - Two-dimensional arrays are row-major and keep their two-dimensional shape.
 - Keep this name and argument order.
 

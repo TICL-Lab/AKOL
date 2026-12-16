@@ -19,6 +19,7 @@ Compute, for all `0 <= i < NI` and `0 <= j < NJ`:
 - Define `extern "C" void gemm_fp64(const double *__restrict__ A, const double *__restrict__ B, double *__restrict__ C, const int64_t NI, const int64_t NJ, const int64_t NK, const double alpha, const double beta, uint8_t *__restrict__ workspace, const int64_t workspace_size)`. Pointers are device pointers, and the arrays do not overlap.
 - Write the kernels yourself, strictly in CUDA C++. Inline PTX and SASS are not allowed: no `asm` statements. Documented CUDA C++ intrinsics are allowed.
 - `workspace` is always null.
+- Do not use files, processes or run-time loading in this file. The judge rejects them.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 

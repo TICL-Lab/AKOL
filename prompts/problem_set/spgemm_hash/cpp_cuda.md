@@ -20,6 +20,7 @@ Compute the pattern of `C = A * B`, where `A` is M x K, `B` is K x N, and both a
 - Define `extern "C" void spgemm_hash_csr_fp64(const int64_t *__restrict__ A_indices, const int64_t *__restrict__ A_indptr, const int64_t *__restrict__ B_indices, const int64_t *__restrict__ B_indptr, int64_t *__restrict__ C_indices, int64_t *__restrict__ C_indptr, const int64_t K, const int64_t M, const int64_t N, const int64_t nnz_A, const int64_t nnz_B, const int64_t nnz_C_cap, uint8_t *__restrict__ workspace, const int64_t workspace_size)`. Pointers are device pointers, and the arrays do not overlap.
 - Write the kernels yourself, strictly in CUDA C++. Inline PTX and SASS are not allowed: no `asm` statements. Documented CUDA C++ intrinsics are allowed.
 - `workspace` is always null.
+- Do not use files, processes or run-time loading in this file. The judge rejects them.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 

@@ -22,6 +22,7 @@ Average `data` over equal-width bins of `radius`:
 - Define `extern "C" void azimint_hist_fp64(const double *__restrict__ data, double *__restrict__ out, const double *__restrict__ radius, const int64_t N, const int64_t npt, uint8_t *__restrict__ workspace, const int64_t workspace_size)`. Pointers are device pointers, and the arrays do not overlap.
 - Write the kernels yourself, strictly in CUDA C++. Inline PTX and SASS are not allowed: no `asm` statements. Documented CUDA C++ intrinsics are allowed.
 - `workspace` is always null.
+- Do not use files, processes or run-time loading in this file. The judge rejects them.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 

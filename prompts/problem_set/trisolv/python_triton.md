@@ -19,6 +19,7 @@ Solve `L x = b` by forward substitution. For `i = 0 .. N-1`, in order:
 - Define `kernel(L, x, b, N)`. Arrays are CuPy arrays already on the GPU; `torch.as_tensor(a)` wraps one without copying.
 - Write the outputs (`x`) in place and return `None`.
 - Write the kernels with `@triton.jit`. Use PyTorch only to allocate and copy buffers.
+- Import only `torch`, `triton`, `cupy`, `numpy`, `math`, `functools`, `typing` and `dataclasses`. Do not use files, `getattr`, `eval` or `exec` in this file. The judge rejects them.
 - Two-dimensional arrays are row-major and keep their two-dimensional shape.
 - Keep this name and argument order.
 

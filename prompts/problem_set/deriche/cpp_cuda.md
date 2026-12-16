@@ -29,6 +29,7 @@ Filter the W x H image `x = imgIn`. The coefficients come from `alpha`, exactly 
 - Define `extern "C" void deriche_fp64(const double *__restrict__ imgIn, double *__restrict__ imgOut, const int64_t H, const int64_t W, const double alpha, uint8_t *__restrict__ workspace, const int64_t workspace_size)`. Pointers are device pointers, and the arrays do not overlap.
 - Write the kernels yourself, strictly in CUDA C++. Inline PTX and SASS are not allowed: no `asm` statements. Documented CUDA C++ intrinsics are allowed.
 - `workspace` is always null.
+- Do not use files, processes or run-time loading in this file. The judge rejects them.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 

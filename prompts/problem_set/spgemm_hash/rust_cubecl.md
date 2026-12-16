@@ -20,6 +20,7 @@ Compute the pattern of `C = A * B`, where `A` is M x K, `B` is K x N, and both a
 - Define `pub fn spgemm_hash_csr_fp64(client: &Client, A_indices: &Handle, A_indptr: &Handle, B_indices: &Handle, B_indptr: &Handle, C_indices: &Handle, C_indptr: &Handle, K: i64, M: i64, N: i64, nnz_A: i64, nnz_B: i64, nnz_C_cap: i64)`. `Client` and `Handle` come from `cubecl::client` and `cubecl::server`. The handles refer to arrays already on the GPU.
 - Write the kernels with `#[cube]`. Do not add a separate CUDA C kernel.
 - Do not use clocks, sleeps, files, threads, processes or foreign function calls in this file. The judge rejects them.
+- `build/` is the project the judge compiles your file in, for your own builds. The judge uses its own copy.
 - Two-dimensional arrays are flat and row-major in every language: element `[i,j]` of an array with `n` columns is at 0-based position `i*n + j`.
 - Keep this name and argument order.
 
