@@ -1,1 +1,0 @@
-../../stencil3d/base/cpp/baseline_opencl.hpp

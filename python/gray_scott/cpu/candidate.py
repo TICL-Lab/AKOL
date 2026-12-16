@@ -1,1 +1,0 @@
-../../../stencil2d/optimized/python/cpu/candidate.py

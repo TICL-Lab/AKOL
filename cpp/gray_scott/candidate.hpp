@@ -1,1 +1,0 @@
-../../stencil2d/optimized/cpp/candidate.hpp

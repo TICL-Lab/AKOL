@@ -175,6 +175,8 @@ These are rough estimates from Omokage's four large Claude models: 75% of $7,128
 
 ## 9. What this changes in the 2 December design
 
+That design is `EXPERIMENT_DESIGN.md`, which is not on this branch.
+
 | Topic | `EXPERIMENT_DESIGN.md` | Here | Why |
 |---|---|---|---|
 | Harness | mini-SWE-agent for every model | Native harness per model | User decision, 16 Dec |

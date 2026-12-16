@@ -1,1 +1,0 @@
-../../stencil2d/base/cpp/baseline_kernel.cl

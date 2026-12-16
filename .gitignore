@@ -1,32 +1,8 @@
 .env
 .venv/
-/KernelAgentBench/
 .DS_Store
-
-# Local copies of example configs (may contain host paths / job ids).
-config/study.yaml
-config/orcd.yaml
-
 __pycache__/
-.pytest_cache/
 .ruff_cache/
-.mypy_cache/
-.coverage
-*.pyc
-.build/
-
-rust/gray_scott_3d/target/
-
-.kernel-agent-bench/
-candidates/
-results/*
-!results/.gitkeep
-# Committed trial records. The harness still writes the live copies under results/.
-!results/trials/
-!results/trials/**
-
-julia/LocalPreferences.toml
-julia/test/results/
 
 # The judge's secret seeds (upstream ignores them too)
 secret_seeds.json

@@ -1,1 +1,0 @@
-../../../stencil3d/optimized/julia/ka/candidate.jl

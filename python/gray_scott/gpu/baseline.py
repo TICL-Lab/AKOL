@@ -1,1 +1,0 @@
-../../../stencil2d/base/python/gpu/baseline.py

@@ -1,1 +1,0 @@
-../../../stencil3d/optimized/rust/candidate.rs

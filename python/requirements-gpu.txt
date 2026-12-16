@@ -1,3 +1,0 @@
-# ORCD python-triton evaluator environment. Linux torch wheels bundle Triton.
-numpy>=1.26
-torch>=2.6

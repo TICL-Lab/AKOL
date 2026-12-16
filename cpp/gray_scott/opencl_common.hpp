@@ -1,1 +1,0 @@
-../../stencil2d/base/cpp/opencl_common.hpp

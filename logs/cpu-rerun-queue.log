@@ -1,9 +1,0 @@
-2026-11-08 22:09:48 start gray-scott-julia-backends-v2-julia-cpu-opus-5.5-r2 baseline=3cdfaf227f90ba3b95a9b319497be6cf15b61a20
-2026-11-08 23:58:40 exit=0 gray-scott-julia-backends-v2-julia-cpu-opus-5.5-r2
-2026-11-08 23:58:40 start gray-scott-julia-backends-v2-cpp-cpu-composer-2.5-r2 baseline=3cdfaf227f90ba3b95a9b319497be6cf15b61a20
-2026-11-09 00:07:42 exit=0 gray-scott-julia-backends-v2-cpp-cpu-composer-2.5-r2
-2026-11-09 00:07:42 start gray-scott-julia-backends-v2-cpp-cpu-opus-5.5-r2 baseline=3cdfaf227f90ba3b95a9b319497be6cf15b61a20
-2026-11-09 01:17:14 exit=0 gray-scott-julia-backends-v2-cpp-cpu-opus-5.5-r2
-2026-11-09 01:17:14 start gray-scott-julia-backends-v2-cpp-cpu-kimi-k3-r2 baseline=3cdfaf227f90ba3b95a9b319497be6cf15b61a20
-2026-11-09 01:32:52 exit=0 gray-scott-julia-backends-v2-cpp-cpu-kimi-k3-r2
-2026-11-09 01:32:52 cpu-rerun queue done

@@ -1,1 +1,0 @@
-../../../stencil2d/base/julia/cpu/baseline.jl

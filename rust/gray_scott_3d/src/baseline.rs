@@ -1,1 +1,0 @@
-../../../stencil3d/base/rust/baseline.rs
